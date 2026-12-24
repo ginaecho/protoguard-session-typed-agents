@@ -1,0 +1,109 @@
+{
+  "case_id": "finance",
+  "checked_at": "2026-08-21T16:01:24.219732+02:00",
+  "failures": [],
+  "goals_sha256": "093d64687b85f04129b0b4a337310f0b573cdfb7d4d745c5e42c0729bf5aba4a",
+  "goals_yaml": "experiments\\cases\\finance\\protocols\\llm_drafts\\valid\\goals.yaml",
+  "n_goals": 14,
+  "per_goal": {
+    "G1": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G10": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G11": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G12": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G13": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G14": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G2": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G3": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G4": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G5": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G6": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G7": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G8": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G9": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "_completeness": {
+      "covered": 7,
+      "success_path_edges": 7,
+      "uncovered": []
+    },
+    "_policy_integrity": {
+      "failures": [],
+      "n_policies": 4,
+      "source": "protocols\\v1.policy"
+    }
+  },
+  "policy_sha256": "ef5d553ded6c92a4e26e5c13b684d88f055114e3b9dbbb1ea33da581bb1ae646",
+  "policy_source": "protocols\\v1.policy",
+  "protocol": "experiments\\cases\\finance\\protocols\\llm_drafts\\valid\\v1.scr",
+  "schema_version": 1,
+  "verdict": "pass"
+}

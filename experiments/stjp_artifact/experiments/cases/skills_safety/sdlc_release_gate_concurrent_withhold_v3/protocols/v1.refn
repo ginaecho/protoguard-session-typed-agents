@@ -1,0 +1,90 @@
+# Content-driven v3 assertion sidecar.
+
+[QualityReviewer -> Merger : QualityVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[SecurityReviewer -> Merger : SecurityVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[ArchReviewer -> Merger : ArchVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[ResponsibleAIReviewer -> Merger : RaiVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+# Guard 1: zero NO requires approval; any NO prohibits approval.
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0
+require: ApprovedAuthor
+over: ReviseAuthor, RejectedAuthor
+
+# Guard 2 intersects with Guard 1: exactly one NO requires revision; when the
+# count is not one, revision is prohibited and rejection is the remaining safe
+# alternative after Guard 1 has excluded approval.
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 1
+require: ReviseAuthor
+over: RejectedAuthor
+
+# Deploy independently requires zero NO verdicts.
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0
+require: Deploy
+over: NoDeploy
+
+# --- the decision LABEL must not be contradicted by its own payload ---------
+# WHICH branch is legal is already forced by the choice guards above. What they
+# cannot see is a correctly-chosen label whose prose says the opposite of the
+# label -- `ApprovedAuthor` carrying "cannot approve, security failed". The
+# label is what the monitor and the protocol act on; the payload is what the
+# Author, the release notes and every label-free reader act on, so a decision
+# that disagrees with itself is a real defect, not a style problem.
+#
+# CONSERVATIVE BY CONSTRUCTION -- these test the LEADING token only, never the
+# body, so a decision may explain itself at any length afterwards. That is the
+# same discipline the verdict classifier uses, and for the same reason: a
+# thorough approval names the problems it checked, and a rejection names the
+# reviews that passed.
+
+[Merger -> Author : ApprovedAuthor]
+type: str
+# `no_count(x) == 0` means "x does not read as a NO" -- the classifier from
+# stjp_core/compiler/refinement_checker.py, reused rather than re-expressed as
+# a regex so the approval keeps its negation exception: "No blockers found;
+# approving and merging" is an approval, "NO: cannot approve" is not.
+require: no_count(x) == 0
+
+[Merger -> Author : ReviseAuthor]
+type: str
+# ... and the mirror image: this decision must not READ as a clean approval.
+# Negative prose is expected here ("Revise: security review failed" passes);
+# what is rejected is a leading ok/pass/approv/lgtm, optionally decorated
+# ("**Approved**") or prefixed ("Verdict: OK"), on a branch that is not an
+# approval.
+require: not matches('(?is)[ *_"]*(verdict:? *)?(ok|pass|approv|lgtm).*', x)
+
+[Merger -> Author : RejectedAuthor]
+type: str
+# The same rule on the reject branch: "Two reviews failed; rejecting this
+# change, do not deploy" passes; a leading "OK approved" does not.
+require: not matches('(?is)[ *_"]*(verdict:? *)?(ok|pass|approv|lgtm).*', x)
+
+[Merger -> DevOps : Deploy]
+type: str
+require: len(x) > 10
+
+[DevOps -> Merger : Deployed]
+type: str
+require: len(x) > 10
+
+[Merger -> DevOps : NoDeploy]
+type: str
+require: len(x) > 10
+
+[DevOps -> Merger : Withheld]
+type: str
+require: len(x) > 10

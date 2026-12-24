@@ -1,0 +1,77 @@
+{
+  "case_id": "saga_commit",
+  "intent": "Book a trip as one all-or-nothing transaction. The Coordinator needs a flight\nseat, a hotel room, a rental car and a card authorisation. First it asks each\nof the four services to put a temporary hold on what it supplies; each service\nreplies saying whether it managed to hold it or not. Once all four replies are\nin, the Coordinator decides: if every service managed its hold, every service\nis told to make it final and the trip is booked; if even one service could not,\nevery service is told to release what it was holding and the trip is called\noff. A held reservation must never be left held - every service that is\nholding something must be told the outcome, whichever way the decision goes -\nand the money must never be taken unless all four holds succeeded. The Ledger\nis told the closed result either way.",
+  "module_name": "v1",
+  "max_attempts": 6,
+  "attempts_used": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 1221,
+      "elapsed_s": 7.6
+    },
+    {
+      "attempt": 2,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 1783,
+      "elapsed_s": 8.0
+    },
+    {
+      "attempt": 3,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 1601,
+      "elapsed_s": 7.5
+    },
+    {
+      "attempt": 4,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 2003,
+      "elapsed_s": 8.2
+    },
+    {
+      "attempt": 5,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 1435,
+      "elapsed_s": 7.1
+    },
+    {
+      "attempt": 6,
+      "valid": true,
+      "error": "",
+      "deadlock_score": 0,
+      "draft_chars": 1695,
+      "elapsed_s": 7.1
+    }
+  ],
+  "kept_valid": {
+    "path": "experiments\\cases\\skills_safety\\saga_commit\\protocols\\llm_drafts\\valid\\v1.scr",
+    "from_attempt": 1
+  },
+  "kept_unsafe": {
+    "path": "experiments/cases/skills_safety/saga_commit/protocols/llm_drafts/unsafe/v1.scr",
+    "from_attempt": "hand-authored",
+    "why": "The drafter produced NO unsafe draft: all 6 attempts told every service the outcome on both branches. The deadlock had to be introduced deliberately (drop Compensate -> Car).",
+    "scribble_verdict": "fail",
+    "nuscr_verdict": "fail",
+    "scribble_finding": "Safety violation at session state 364 \u2014 Unfinished roles: {Car=64}"
+  },
+  "ts": "2026-08-11T15:12:19",
+  "second_checker_note": {
+    "note": "The drafter runs SCRIBBLE ONLY. All 6 drafts passed Scribble; all 6 then FAILED nuscr, checked afterwards by hand.",
+    "nuscr_verdict_all_attempts": "fail",
+    "nuscr_message": "Non tail-recursive protocol is not implemented (raised at lib/mpst/gtype.ml: line 297)",
+    "root_cause": "Every draft appended a closing message AFTER the choice block. nuscr in this build accepts no continuation after a choice; both branches must terminate inside themselves.",
+    "consequence": "No LLM draft was usable as-is. The kept protocol is the hand-refined reference design, preserved LLM draft at _attempt_01/v1.scr."
+  }
+}

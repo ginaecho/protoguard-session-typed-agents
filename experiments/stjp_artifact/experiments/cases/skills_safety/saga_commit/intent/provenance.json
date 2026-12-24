@@ -1,0 +1,70 @@
+{
+  "approved_at": "2026-08-11T15:40:10",
+  "approved_by": "auto-llm",
+  "author_meter": {
+    "approx_tokens": 6421,
+    "completion_chars": 18106,
+    "llm_calls": 2,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 7579
+  },
+  "author_model": "gpt-5-mini",
+  "authored_at": "2026-08-11T15:39:13",
+  "auto_coverage": {
+    "approx_tokens": 921,
+    "completion_chars": 263,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 3424,
+    "verdicts": {
+      "G1": true,
+      "G10": true,
+      "G11": true,
+      "G12": true,
+      "G13": true,
+      "G14": true,
+      "G15": true,
+      "G16": true,
+      "G17": true,
+      "G18": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6": true,
+      "G7": true,
+      "G8": true,
+      "G9": true
+    }
+  },
+  "distill": {
+    "approx_tokens": 4192,
+    "brief_chars": {
+      "Car": 407,
+      "Coordinator": 493,
+      "Flight": 393,
+      "Hotel": 397,
+      "Ledger": 361,
+      "Payment": 408
+    },
+    "briefs_sha256": "796eedb089a412f765d04bef425eedb36d7442a1ba9f153942bdfcb0a89eebf6",
+    "completion_chars": 4113,
+    "distilled_at": "2026-08-11T15:39:48",
+    "distilled_sha256": "3a9a50992a0b1730dca04159bcc58888cb73e4d7ea0a65e3d0fddb81f65e8640",
+    "llm_calls": 2,
+    "max_brief_chars": 700,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 12656
+  },
+  "goals_coverage_approved": true,
+  "intent_chars": 9123,
+  "intent_sha256": "d350debc8a55192e2c519e223bd06edd3c910a82a0f943982e71c8b2fec5dae7",
+  "protocol_validation": {
+    "artifact": "protocols\\llm_drafts\\valid\\protocol_validation.json",
+    "nuscr_verdict": "pass",
+    "protocol_sha256": "6c3d6810e44b0e100251246d6fcebc62750cf3fd26e4752d728099ca5f9e572e",
+    "scribble_verdict": "pass",
+    "validated_at": "2026-08-11T13:40:23.118234+00:00"
+  },
+  "source": "llm_authored"
+}

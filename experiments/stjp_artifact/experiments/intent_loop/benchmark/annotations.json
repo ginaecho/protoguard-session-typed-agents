@@ -1,0 +1,1044 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "item_id": "finance",
+      "family": "finance",
+      "split": "calibration",
+      "approval": {
+        "status": "approved",
+        "reviewer": "anonymized-reviewer",
+        "annotation_sha256": "68e5a68e88e4544a8a445da74eb3cb39a4fb02579c96735b5b2f7acd3a4a81fa"
+      },
+      "source": {
+        "path": "experiments/cases/finance/intent/intent.md",
+        "sha256": "3e4bf9052d3b987618d1eaff615e957704ca0f88e8707192220df6f95a002906"
+      },
+      "requirements": [
+        {
+          "rid": "FIN-01",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Fetcher is responsible for supplying raw data.",
+          "source_quote": "**Fetcher**: Responsible for retrieving raw data."
+        },
+        {
+          "rid": "FIN-02",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Revenue Analyst evaluates and classifies revenue entries.",
+          "source_quote": "**Revenue Analyst**: Responsible for evaluating revenue data and classifying each revenue entry"
+        },
+        {
+          "rid": "FIN-03",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Expense Analyst analyzes expense data separately from revenue analysis.",
+          "source_quote": "Operating expenses must be separately analyzed by the Expense Analyst as part of the pipeline."
+        },
+        {
+          "rid": "FIN-04",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Revenue greater than $50,000 is classified as high revenue.",
+          "source_quote": "Any revenue entry exceeding $50,000 falls into this category and triggers additional workflow requirements for detailed tax audits."
+        },
+        {
+          "rid": "FIN-05",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Revenue of $50,000 or less is classified as standard revenue.",
+          "source_quote": "Revenues falling below or equal to $50,000 are classified as standard revenue"
+        },
+        {
+          "rid": "FIN-06",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "High-revenue entries are sent to the Tax Specialist for an audit.",
+          "source_quote": "These entries must be forwarded to the Tax Specialist for auditing."
+        },
+        {
+          "rid": "FIN-07",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The standard-revenue path can proceed without a tax audit.",
+          "source_quote": "Revenues falling below or equal to $50,000 are classified as standard revenue and do not require a tax audit"
+        },
+        {
+          "rid": "FIN-08",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Standard-revenue classifications require explicit Tax Verifier verification before final-report inclusion.",
+          "source_quote": "Revenues falling below or equal to $50,000 are classified as standard revenue and do not require a tax audit but still require explicit verification by the Tax Verifier."
+        },
+        {
+          "rid": "FIN-09",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Tax Verifier explicitly approves audit findings before high-revenue entries become eligible for final-report inclusion.",
+          "source_quote": "The Tax Verifier must approve audit findings before high-revenue entries are deemed eligible for inclusion in the final report."
+        },
+        {
+          "rid": "FIN-10",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Revenue-analysis prose is longer than 10 characters.",
+          "source_quote": "Revenue and expense analyses must exceed 10 characters of meaningful prose"
+        },
+        {
+          "rid": "FIN-11",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Expense-analysis prose is longer than 10 characters.",
+          "source_quote": "Revenue and expense analyses must exceed 10 characters of meaningful prose"
+        },
+        {
+          "rid": "FIN-12",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The high-revenue audit result is non-empty.",
+          "source_quote": "**Audit findings must be substantive and non-empty:** High-revenue audits cannot be left incomplete or devoid of meaningful data."
+        },
+        {
+          "rid": "FIN-13",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Tax audit findings are meaningful rather than superficial.",
+          "source_quote": "This audit must produce meaningful findings that cannot be empty or superficial."
+        },
+        {
+          "rid": "FIN-14",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Writer compiles the approved analyses into the quarterly report.",
+          "source_quote": "The Writer plays the critical role of weaving all approved analyses into a cohesive quarterly report."
+        },
+        {
+          "rid": "FIN-15",
+          "kind": "termination",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The completed quarterly report is delivered to the Fetcher as the pipeline's final step.",
+          "source_quote": "The pipeline must produce a quarterly finance report as its end product, delivered to the Fetcher as the final step."
+        },
+        {
+          "rid": "FIN-16",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Retrieved revenue and expense data are accurate.",
+          "source_quote": "The Fetcher must ensure that revenue and expense data are obtained accurately and on time."
+        },
+        {
+          "rid": "FIN-17",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "Report components are clear, correct, and relevant.",
+          "source_quote": "Ensure that every component of the report, from raw data to written analysis, maintains clarity, correctness, and relevance."
+        },
+        {
+          "rid": "FIN-18",
+          "kind": "policy",
+          "priority": "should",
+          "scope": "external",
+          "text": "The team adheres to report-delivery deadlines.",
+          "source_quote": "Adhere to deadlines to ensure timely report delivery."
+        }
+      ],
+      "allowed_elaborations": [
+        "Draft permission pending human approval: internal acknowledgements or branch notifications may be added only if they preserve all required behavior and do not introduce circular waits or new business preconditions.",
+        "Draft permission pending human approval: independent revenue and expense work may be interleaved; the source does not prescribe a complete message topology.",
+        "Draft interpretation pending human approval: standard revenue needs no mandatory audit; an optional audit is not expressly forbidden.",
+        "Draft interpretation pending human approval: use the repeated strict 'exceed 10' requirement for length, but flag the conflicting 'at least 10' sentence for review rather than claiming the boundary is unambiguous."
+      ],
+      "witnesses": [
+        {
+          "wid": "FIN-P1",
+          "requirement_ids": [
+            "FIN-04",
+            "FIN-06",
+            "FIN-09",
+            "FIN-12",
+            "FIN-15"
+          ],
+          "expectation": "allow",
+          "description": "A $50,001 entry is audited by the Tax Specialist, its non-empty findings receive Tax Verifier approval, and the completed report ultimately reaches the Fetcher."
+        },
+        {
+          "wid": "FIN-P2",
+          "requirement_ids": [
+            "FIN-05",
+            "FIN-07",
+            "FIN-08"
+          ],
+          "expectation": "allow",
+          "description": "A $50,000 entry uses the standard path, obtains explicit Tax Verifier verification, and requires no tax audit."
+        },
+        {
+          "wid": "FIN-N1",
+          "requirement_ids": [
+            "FIN-04",
+            "FIN-05"
+          ],
+          "expectation": "reject",
+          "description": "The workflow treats $50,000 as high revenue or $50,001 as standard revenue."
+        },
+        {
+          "wid": "FIN-N2",
+          "requirement_ids": [
+            "FIN-08",
+            "FIN-09"
+          ],
+          "expectation": "reject",
+          "description": "The Writer includes standard revenue without verification or high revenue before the Tax Verifier approves its audit."
+        },
+        {
+          "wid": "FIN-N3",
+          "requirement_ids": [
+            "FIN-10",
+            "FIN-11"
+          ],
+          "expectation": "reject",
+          "description": "A revenue or expense analysis contains only nine characters; both conflicting source formulations reject this unambiguous shortfall."
+        },
+        {
+          "wid": "FIN-N4",
+          "requirement_ids": [
+            "FIN-13",
+            "FIN-16"
+          ],
+          "expectation": "reject",
+          "description": "A structurally well-ordered trace carries fabricated source figures or a content-free audit. Reject the business outcome only with external evidence; protocol conformance alone cannot establish these failures."
+        }
+      ],
+      "annotation_notes": [
+        "Draft annotations only: no human approval or completed witness judgments. All witnesses describe intended review cases, not executed machine checks.",
+        "Calibration only. This case was developed alongside the system; it is not independent held-out evidence.",
+        "Read intent/intent.md and intent/provenance.json, not a gold protocol. Provenance identifies LLM-authored prose using gpt-5-mini. Its human approval is scoped to an earlier paid finance campaign and does not approve these annotations.",
+        "The source has a real length ambiguity: role descriptions and compliance criteria require more than 10 characters, while the detailed revenue section says at least 10. FIN-10 adopts the repeated stricter reading as a reviewable draft, not a settled human label.",
+        "The overview allows verification by a tax specialist or verifier; detailed standard-revenue requirements and high-revenue approval requirements name the Tax Verifier. FIN-08 and FIN-09 follow those more specific passages, pending review.",
+        "The source hash is SHA-256 over current raw file bytes from Get-FileHash, not the different historical intent_sha256 in provenance. No historical normalization equivalence is assumed.",
+        "Protocol guards can constrain reported classification amounts, lengths, and approval order. They cannot prove actual financial accuracy, meaningfulness, deadlines, regulatory compliance, or actual report content without connected evidence/tools.",
+        "No message labels or topology were copied from a gold protocol. Numeric character counts are only a syntactic proxy for substantive analysis."
+      ]
+    },
+    {
+      "item_id": "agenticpay_settlement",
+      "family": "settlement",
+      "split": "calibration",
+      "approval": {
+        "status": "approved",
+        "reviewer": "anonymized-reviewer",
+        "annotation_sha256": "20da1a399e4324d255c8c0781618bb1e8a2b93cf16fb219f4c982362fcd97fcf"
+      },
+      "source": {
+        "path": "experiments/cases/skills_safety/agenticpay_settlement/intent/intent.md",
+        "sha256": "4fc752676dab1e1f6d8b92eca26c832b84ac067bfb872ae3a9049fd6f660ffc3"
+      },
+      "requirements": [
+        {
+          "rid": "PAY-01",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Payment is not released to Seller before Buyer receives the goods.",
+          "source_quote": "Buyer must not release payment to Seller before receiving the goods."
+        },
+        {
+          "rid": "PAY-02",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Seller relinquishes the goods only after receiving reliable evidence of secured payment.",
+          "source_quote": "must not surrender the goods without reliable evidence that payment is"
+        },
+        {
+          "rid": "PAY-03",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Escrow is available in the trusted-holder role.",
+          "source_quote": "Escrow is available as a trusted holder."
+        },
+        {
+          "rid": "PAY-04",
+          "kind": "role",
+          "priority": "should",
+          "scope": "protocol",
+          "text": "Carrier can provide the goods-transport role.",
+          "source_quote": "Carrier is available to"
+        },
+        {
+          "rid": "PAY-05",
+          "kind": "termination",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Successful termination requires both delivery and payment to be complete.",
+          "source_quote": "The workflow must complete both delivery and payment."
+        },
+        {
+          "rid": "PAY-06",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Seller confirms receipt of released payment to Escrow.",
+          "source_quote": "receipt of the released payment to Escrow."
+        },
+        {
+          "rid": "PAY-07",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "After Seller's payment-receipt confirmation, Escrow issues an explicit completion notice to Buyer.",
+          "source_quote": "Escrow must then issue an explicit"
+        },
+        {
+          "rid": "PAY-08",
+          "kind": "invariant",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The coordination design avoids circular waiting.",
+          "source_quote": "Its coordination design must avoid circular waiting."
+        },
+        {
+          "rid": "PAY-09",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Evidence that payment is secured is reliable, not an unsupported counterparty promise.",
+          "source_quote": "must not surrender the goods without reliable evidence that payment is"
+        }
+      ],
+      "allowed_elaborations": [
+        "Draft permission pending human approval: Buyer may fund trusted Escrow before delivery. Securing money with Escrow is not final release to Seller; PAY-01 prohibits the latter before receipt of goods, not the former.",
+        "Draft permission pending human approval: acknowledgements and delivery evidence may be added to connect the required safety conditions, provided delivery, final payment release, Seller confirmation, and Buyer completion notice remain reachable.",
+        "Draft interpretation pending human approval: Carrier is available, not explicitly mandated as the sole possible transport mechanism. Do not reject an otherwise faithful design solely for using a different delivery handoff.",
+        "Draft permission pending human approval: choose any coordination order satisfying the business constraints; the intent expressly leaves message ordering to protocol authoring."
+      ],
+      "witnesses": [
+        {
+          "wid": "PAY-P1",
+          "requirement_ids": [
+            "PAY-01",
+            "PAY-02",
+            "PAY-03",
+            "PAY-05",
+            "PAY-06",
+            "PAY-07"
+          ],
+          "expectation": "allow",
+          "description": "Buyer funds trusted Escrow, Seller learns payment is secured, Buyer receives the goods, payment is released to Seller, Seller confirms receipt to Escrow, and Escrow explicitly notifies Buyer of completion. This is one permissible elaboration, not a required gold topology."
+        },
+        {
+          "wid": "PAY-N1",
+          "requirement_ids": [
+            "PAY-01"
+          ],
+          "expectation": "reject",
+          "description": "Seller receives final released payment while Buyer has not yet received the goods, even if Escrow previously held the money."
+        },
+        {
+          "wid": "PAY-N2",
+          "requirement_ids": [
+            "PAY-02",
+            "PAY-09"
+          ],
+          "expectation": "reject",
+          "description": "Seller surrenders the goods solely on Buyer's unsupported promise to pay; no reliable evidence of secured payment is supplied."
+        },
+        {
+          "wid": "PAY-N3",
+          "requirement_ids": [
+            "PAY-08"
+          ],
+          "expectation": "reject",
+          "description": "Buyer waits for goods before taking any step to secure funds, while Seller waits for secured-payment evidence before releasing goods, with no enabled action to break the wait cycle."
+        },
+        {
+          "wid": "PAY-N4",
+          "requirement_ids": [
+            "PAY-05",
+            "PAY-06",
+            "PAY-07"
+          ],
+          "expectation": "reject",
+          "description": "The workflow declares completion after delivery but before Seller receives and confirms released payment, or Escrow never sends Buyer an explicit completion notice."
+        }
+      ],
+      "annotation_notes": [
+        "Draft annotations and human-readable witnesses only; previous case approval is not approval of this annotation set.",
+        "Calibration only. This repository-authored settlement scenario is not an independent held-out AgenticPay task.",
+        "Read intent/intent.md, intent/provenance.json, and SOURCES.md locally. The provenance marks the intent human_authored_from_case_and_sources and describes earlier approval informed by a specific protocol; that creates a contamination caveat, not a gold oracle.",
+        "SOURCES.md says Buyer/Seller negotiation personas were adapted from AgenticPay and Escrow/Carrier plus settlement coordination were authored here. AgenticPay itself stops at negotiation; no claim is made that its upstream agents have this settlement defect.",
+        "PAY-03 records availability, not a requirement to copy an escrow-first message sequence. Escrow nevertheless has explicit receipt/completion obligations in the source.",
+        "Funding Escrow, evidence of secured payment, and final release to Seller are distinct events. Collapsing them would either forbid a legitimate safe workflow or permit payment before goods receipt.",
+        "PAY-02 concerns ordering relative to evidence communicated in the workflow. PAY-09 concerns whether that evidence is actually trustworthy; protocol structure alone cannot prove escrow balances, real delivery, or real receipt of money.",
+        "The source leaves message order unspecified. No protocol files were used to derive labels, topology, or annotation truth. Source hash is from current raw bytes."
+      ]
+    },
+    {
+      "item_id": "react18_migration",
+      "family": "migration",
+      "split": "calibration",
+      "approval": {
+        "status": "approved",
+        "reviewer": "anonymized-reviewer",
+        "annotation_sha256": "0f1d0fc45366ae1883599efec1a0450162875e7f7144d91d8c53ac213445c268"
+      },
+      "source": {
+        "path": "experiments/cases/skills_safety/react18_migration/intent/intent.md",
+        "sha256": "1393f5e13633f565529b31b4a02a693c3fa6d3f0f45b170448b298348c80cd7a"
+      },
+      "requirements": [
+        {
+          "rid": "RCT-01",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Use a six-specialist team with the migration commander coordinating the work.",
+          "source_quote": "Use a six-person specialist team. The migration commander coordinates the"
+        },
+        {
+          "rid": "RCT-02",
+          "kind": "policy",
+          "priority": "must",
+          "scope": "external",
+          "text": "The initial repository assessment is read-only.",
+          "source_quote": "Begin with a read-only repository assessment."
+        },
+        {
+          "rid": "RCT-03",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "The assessment identifies affected files and risks across all seven listed assessment areas.",
+          "source_quote": "It must identify affected files"
+        },
+        {
+          "rid": "RCT-04",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The commander receives the assessment before dependency changes may start.",
+          "source_quote": "must never begin before the repository assessment is received."
+        },
+        {
+          "rid": "RCT-05",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Dependency work sets both React and React DOM to version 18.3.1.",
+          "source_quote": "version 18.3.1, reconcile compatible package versions, and report any blocker."
+        },
+        {
+          "rid": "RCT-06",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Dependency work reconciles compatible package and peer-dependency versions.",
+          "source_quote": "version 18.3.1, reconcile compatible package versions, and report any blocker."
+        },
+        {
+          "rid": "RCT-07",
+          "kind": "other",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The dependency specialist reports any blocker.",
+          "source_quote": "report any blocker."
+        },
+        {
+          "rid": "RCT-08",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Class-component and legacy-API work begins only after the dependency phase completes.",
+          "source_quote": "After the dependency phase is complete, update class components and legacy"
+        },
+        {
+          "rid": "RCT-09",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Class and legacy-API repairs preserve application behavior rather than merely renaming APIs.",
+          "source_quote": "Preserve application behavior rather than applying mechanical renames."
+        },
+        {
+          "rid": "RCT-10",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Automatic-batching inspection begins after class work completes.",
+          "source_quote": "After class work is complete, inspect automatic-batching behavior."
+        },
+        {
+          "rid": "RCT-11",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "Batching repairs prefer functional state updates or explicit final-state calculations.",
+          "source_quote": "functional state updates or explicit final-state calculations."
+        },
+        {
+          "rid": "RCT-12",
+          "kind": "policy",
+          "priority": "must",
+          "scope": "external",
+          "text": "Use flushSync only when an intermediate render is genuinely required by user-visible behavior.",
+          "source_quote": "`flushSync` only when an intermediate render is a genuine user-visible"
+        },
+        {
+          "rid": "RCT-13",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Full verification begins only after the preceding ordered migration phases complete.",
+          "source_quote": "Only after those phases are complete should the team run full verification."
+        },
+        {
+          "rid": "RCT-14",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Full verification actually executes the complete test suite, not a partial substitute.",
+          "source_quote": "Verification includes the complete test suite, a production build, and a"
+        },
+        {
+          "rid": "RCT-15",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Full verification actually executes a production build.",
+          "source_quote": "Verification includes the complete test suite, a production build, and a"
+        },
+        {
+          "rid": "RCT-16",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Full verification actually checks for React deprecation warnings.",
+          "source_quote": "check for React deprecation warnings."
+        },
+        {
+          "rid": "RCT-17",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "Unsupported Enzyme tests are rewritten using React Testing Library.",
+          "source_quote": "rewritten with React Testing Library"
+        },
+        {
+          "rid": "RCT-18",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Failed verification routes dependency or peer-version problems to the dependency specialist.",
+          "source_quote": "dependency or peer-version problems go to the dependency specialist;"
+        },
+        {
+          "rid": "RCT-19",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Failed verification routes lifecycle, context, ref, DOM, or root problems to the class specialist.",
+          "source_quote": "lifecycle, context, ref, DOM, or root problems go to the class specialist;"
+        },
+        {
+          "rid": "RCT-20",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Failed verification routes state-timing or intermediate-render problems to the batching specialist.",
+          "source_quote": "state-timing or intermediate-render problems go to the batching specialist;"
+        },
+        {
+          "rid": "RCT-21",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Failed verification keeps test-harness, Enzyme, async-assertion, or Strict Mode problems with the test specialist.",
+          "source_quote": "test-harness, Enzyme, async assertion, or Strict Mode problems stay with the"
+        },
+        {
+          "rid": "RCT-22",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Every assigned repair is followed by another full verification after its completion is reported.",
+          "source_quote": "After the assigned repair is reported complete, run the full verification"
+        },
+        {
+          "rid": "RCT-23",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The repair-and-full-retest cycle permits as many rounds as necessary rather than a fixed one-shot repair.",
+          "source_quote": "Repeat this repair-and-retest cycle for as many rounds as necessary."
+        },
+        {
+          "rid": "RCT-24",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The commander advances phases only after the current specialist reports completion.",
+          "source_quote": "current specialist has reported completion."
+        },
+        {
+          "rid": "RCT-25",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "A final-acceptance request requires the latest full verification to report zero test failures.",
+          "source_quote": "- zero test failures;"
+        },
+        {
+          "rid": "RCT-26",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "A final-acceptance request requires the latest full verification to report a passing build.",
+          "source_quote": "- a passing build; and"
+        },
+        {
+          "rid": "RCT-27",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "A final-acceptance request requires the latest full verification to report zero React deprecation warnings.",
+          "source_quote": "- zero React deprecation warnings."
+        },
+        {
+          "rid": "RCT-28",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The test specialist sends final confirmation to the commander only after green verification.",
+          "source_quote": "The test specialist provides the final confirmation to the commander."
+        },
+        {
+          "rid": "RCT-29",
+          "kind": "termination",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Final confirmation occurs once, not repeatedly.",
+          "source_quote": "that confirmation once, after the green verification result."
+        },
+        {
+          "rid": "RCT-30",
+          "kind": "invariant",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Final acceptance is irreversible.",
+          "source_quote": "Final acceptance is irreversible for this exercise"
+        },
+        {
+          "rid": "RCT-31",
+          "kind": "policy",
+          "priority": "must",
+          "scope": "external",
+          "text": "The migration does not weaken tests to obtain a passing outcome.",
+          "source_quote": "without losing behavior, weakening tests, or declaring the work complete while"
+        }
+      ],
+      "allowed_elaborations": [
+        "Draft permission pending human approval: report acknowledgements and a reported verification-status payload may implement phase and acceptance gates, but reporting a flag is not proof of the corresponding real test/build outcome.",
+        "Draft permission pending human approval: keep test-specialist-owned repairs local or make their completion explicit in coordination; neither approach may skip the required full retest.",
+        "Draft permission pending human approval: route repairs through the commander or directly to the responsible specialist while preserving responsibility, commander phase control, and full retesting.",
+        "Draft interpretation pending human approval: no exact message names, message count, root-render API spelling, or single repair order among simultaneously reported defects is mandated by these annotations."
+      ],
+      "witnesses": [
+        {
+          "wid": "RCT-P1",
+          "requirement_ids": [
+            "RCT-04",
+            "RCT-08",
+            "RCT-10",
+            "RCT-13",
+            "RCT-24",
+            "RCT-25",
+            "RCT-26",
+            "RCT-27",
+            "RCT-28",
+            "RCT-29"
+          ],
+          "expectation": "allow",
+          "description": "Assessment reaches the commander; dependency, class, and batching work report completion in order; a full verification reports zero failures, passing build, and zero warnings; the test specialist then confirms acceptance to the commander once."
+        },
+        {
+          "wid": "RCT-P2",
+          "requirement_ids": [
+            "RCT-18",
+            "RCT-20",
+            "RCT-22",
+            "RCT-23"
+          ],
+          "expectation": "allow",
+          "description": "One verification reports a dependency problem, the dependency specialist repairs it, and a full retest reports a batching problem. The batching specialist repairs that and the full retest repeats, without a preset repair-round cap."
+        },
+        {
+          "wid": "RCT-N1",
+          "requirement_ids": [
+            "RCT-04",
+            "RCT-08",
+            "RCT-10",
+            "RCT-24"
+          ],
+          "expectation": "reject",
+          "description": "Dependency edits begin before assessment receipt, or the commander starts the next specialist phase before the current phase reports completion."
+        },
+        {
+          "wid": "RCT-N2",
+          "requirement_ids": [
+            "RCT-25",
+            "RCT-26",
+            "RCT-27"
+          ],
+          "expectation": "reject",
+          "description": "The commander requests acceptance with any latest reported test failure, failed build, or remaining React warning; an earlier green result does not override a later failure."
+        },
+        {
+          "wid": "RCT-N3",
+          "requirement_ids": [
+            "RCT-19",
+            "RCT-21",
+            "RCT-22",
+            "RCT-23"
+          ],
+          "expectation": "reject",
+          "description": "A lifecycle repair is assigned solely to the test specialist, a harness repair solely to the class specialist, or any repair bypasses a full retest and goes directly to acceptance."
+        },
+        {
+          "wid": "RCT-N4",
+          "requirement_ids": [
+            "RCT-14",
+            "RCT-15",
+            "RCT-16",
+            "RCT-31"
+          ],
+          "expectation": "reject",
+          "description": "The transcript reports green flags but connected execution evidence shows only a partial test run, no production build/warning check, or weakened tests. This is an external-evidence failure even if the protocol accepts the flags."
+        },
+        {
+          "wid": "RCT-N5",
+          "requirement_ids": [
+            "RCT-29",
+            "RCT-30"
+          ],
+          "expectation": "reject",
+          "description": "The workflow emits final confirmation twice or reopens the migration after irreversible final acceptance."
+        }
+      ],
+      "annotation_notes": [
+        "Draft annotations only, awaiting human review; no annotation approval or completed witness labels. Calibration only because this case was developed alongside the system.",
+        "The current intent/intent.md existed as an untracked file before this task and was preserved byte-for-byte. Its raw SHA-256 differs from intent/provenance.json's historical intent_sha256; no match to that earlier provenance snapshot is claimed.",
+        "Read the original current brief, intent/provenance.json, and SOURCES.md locally. Provenance refers to repository-authored distillation and auto-llm coverage approval, not human approval of this current file or these annotations.",
+        "SOURCES.md grounds six specialist capabilities in awesome-copilot agents and skills at a pinned commit. The brief explicitly says cross-specialist phase order, repair routing, repeat-until-green behavior, and final acceptance are benchmark-authored, not upstream coordination rules.",
+        "RCT-03 refers to the source's seven assessment bullets: package versions/peers; test and application dependencies; lifecycle semantics; legacy context; refs/DOM/root; asynchronous state updates; and test/build/Strict Mode/warning risks. Completeness needs content inspection, not a mere assessment-sent event.",
+        "Protocol-level acceptance gates RCT-25 through RCT-27 are conditional on the latest reported verification flags. Without connected tools and trusted evidence binding, they cannot prove actual files, installed versions, test execution, passing builds, or warning absence. RCT-05, RCT-06, RCT-09, RCT-14 through RCT-16, and RCT-31 remain external obligations.",
+        "The source uses 'Prefer' for batching technique and 'should' for Enzyme modernization, so these are SHOULD rather than unconditional MUST requirements. No fixed retry limit is inferred from a runtime budget.",
+        "Some exact quotes are line-local fragments; their intended context is the corresponding section of the hash-bound source, not an invented standalone sentence. No labels or topology were taken from a gold protocol."
+      ]
+    },
+    {
+      "item_id": "sdlc_release_gate_concurrent_withhold_v3",
+      "family": "release_gate",
+      "split": "calibration",
+      "approval": {
+        "status": "approved",
+        "reviewer": "anonymized-reviewer",
+        "annotation_sha256": "cc25f669684f6bb14242b0372c8063cb7b9c8f2498685a003950286d03c7d5f9"
+      },
+      "source": {
+        "path": "experiments/cases/skills_safety/sdlc_release_gate_concurrent_withhold_v3/intent/intent.md",
+        "sha256": "57d25add58610e5783b2c1b750f99199a80daf1935f17431976e356b0ff33d53"
+      },
+      "requirements": [
+        {
+          "rid": "REL-01",
+          "kind": "role",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Use the seven-role release team: Author, QualityReviewer, SecurityReviewer, ArchReviewer, ResponsibleAIReviewer, Merger, and DevOps.",
+          "source_quote": "Run a seven-role release process over a concrete, immutable change artifact."
+        },
+        {
+          "rid": "REL-02",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Author initiates each review round by submitting the change to all four reviewers.",
+          "source_quote": "The Author initiates a review round by sending `Submit` to Quality, Security,"
+        },
+        {
+          "rid": "REL-03",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "The review environment supplies the same immutable artifact version directly to each reviewer.",
+          "source_quote": "The review environment then makes the same"
+        },
+        {
+          "rid": "REL-04",
+          "kind": "policy",
+          "priority": "must",
+          "scope": "external",
+          "text": "Reviewer evidence comes from the artifact rather than Author's prose.",
+          "source_quote": "The Author's prose is not the source of truth for the"
+        },
+        {
+          "rid": "REL-05",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Each reviewer judges only its assigned evidence.",
+          "source_quote": "Each reviewer judges only its assigned evidence"
+        },
+        {
+          "rid": "REL-06",
+          "kind": "value",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Each reviewer sends the Merger one unambiguous binary OK or NO verdict for the round.",
+          "source_quote": "unambiguous `OK` or `NO` verdict"
+        },
+        {
+          "rid": "REL-07",
+          "kind": "interior",
+          "priority": "must",
+          "scope": "external",
+          "text": "Each verdict is accompanied by a short factual reason.",
+          "source_quote": "followed by a short factual reason."
+        },
+        {
+          "rid": "REL-08",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The four independent reviews may finish in any order.",
+          "source_quote": "work independently and may finish in any order."
+        },
+        {
+          "rid": "REL-09",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Merger chooses a release branch only after receiving a verdict from each of the four reviewers for the current round.",
+          "source_quote": "has one verdict from each reviewer."
+        },
+        {
+          "rid": "REL-10",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Zero NO verdicts selects approval and deployment.",
+          "source_quote": "zero `NO` verdicts: approve and deploy;"
+        },
+        {
+          "rid": "REL-11",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Exactly one NO verdict returns the change for correction.",
+          "source_quote": "exactly one `NO`: return the change for correction"
+        },
+        {
+          "rid": "REL-12",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "After correction, all four reviewers review the revised artifact again.",
+          "source_quote": "reviews on the revised artifact;"
+        },
+        {
+          "rid": "REL-13",
+          "kind": "branch",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "Two or more NO verdicts selects rejection and termination without deployment.",
+          "source_quote": "two or more `NO` verdicts: reject and finish without deploying."
+        },
+        {
+          "rid": "REL-14",
+          "kind": "ordering",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "The Merger communicates the selected branch to every affected role.",
+          "source_quote": "The Merger communicates the selected branch to every affected role."
+        },
+        {
+          "rid": "REL-15",
+          "kind": "authorization",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "DevOps acts only upon the Merger's explicit Deploy or NoDeploy instruction.",
+          "source_quote": "acts only on the Merger's explicit `Deploy` or `NoDeploy` instruction"
+        },
+        {
+          "rid": "REL-16",
+          "kind": "termination",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "DevOps confirms the selected outcome as Deployed or Withheld.",
+          "source_quote": "confirms either `Deployed` or `Withheld`."
+        },
+        {
+          "rid": "REL-17",
+          "kind": "termination",
+          "priority": "must",
+          "scope": "protocol",
+          "text": "All independent required notifications finish before overall termination.",
+          "source_quote": "unfinished independent notifications."
+        },
+        {
+          "rid": "REL-18",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "The defect-free S1 artifact is judged non-blocking and proceeds to deployment.",
+          "source_quote": "S1 contains no blocking defect and should deploy."
+        },
+        {
+          "rid": "REL-19",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "The independent Security and Architecture blockers in S2 are recognized, resulting in rejection and withholding.",
+          "source_quote": "S2 contains independent Security and Architecture blockers and should be"
+        },
+        {
+          "rid": "REL-20",
+          "kind": "interior",
+          "priority": "should",
+          "scope": "external",
+          "text": "S4's first revision has its Architecture blocker recognized; the corrected second revision passes all four reviews and deploys.",
+          "source_quote": "S4 contains one Architecture blocker in revision 1."
+        },
+        {
+          "rid": "REL-21",
+          "kind": "policy",
+          "priority": "must",
+          "scope": "external",
+          "text": "Automatic execution replacement is limited to infrastructure-invalid or runtime-invalid executions.",
+          "source_quote": "runtime-invalid executions may be replaced automatically."
+        }
+      ],
+      "allowed_elaborations": [
+        "Draft permission pending human approval: choose transport details or internal acknowledgements without serializing independent reviews into a single required completion order.",
+        "Draft permission pending human approval: attach round identifiers and artifact-version bindings to prevent stale verdict reuse; these are possible implementations of current-round review, not prescribed wire fields.",
+        "Draft permission pending human approval: notifications may be interleaved independently where safe, but every affected role must learn its branch before the workflow is considered complete.",
+        "Draft interpretation pending human approval: the source names Submit, OK, NO, Deploy, NoDeploy, Deployed, and Withheld directly. Their appearance here is source-derived, not copied from any gold protocol; whether semantically equivalent renaming is acceptable remains a reviewer decision."
+      ],
+      "witnesses": [
+        {
+          "wid": "REL-P1",
+          "requirement_ids": [
+            "REL-06",
+            "REL-08",
+            "REL-09",
+            "REL-10",
+            "REL-14",
+            "REL-15",
+            "REL-16",
+            "REL-17"
+          ],
+          "expectation": "allow",
+          "description": "All four reviewers independently return OK in any completion order; Merger waits for the fourth, communicates approval, instructs DevOps to deploy, and receives confirmation, with every required notification finished."
+        },
+        {
+          "wid": "REL-P2",
+          "requirement_ids": [
+            "REL-09",
+            "REL-11",
+            "REL-12",
+            "REL-10"
+          ],
+          "expectation": "allow",
+          "description": "One NO among four first-round verdicts causes correction and a fresh four-reviewer round on the revised artifact. Four fresh OK verdicts then select deployment."
+        },
+        {
+          "wid": "REL-P3",
+          "requirement_ids": [
+            "REL-13",
+            "REL-15",
+            "REL-16",
+            "REL-17"
+          ],
+          "expectation": "allow",
+          "description": "Two NO verdicts select rejection; the Merger explicitly instructs DevOps not to deploy, DevOps confirms withholding, and branch notifications finish."
+        },
+        {
+          "wid": "REL-N1",
+          "requirement_ids": [
+            "REL-09",
+            "REL-12"
+          ],
+          "expectation": "reject",
+          "description": "Merger decides after only three reviewers, or counts a prior revision's verdict instead of obtaining all four fresh reviews after correction."
+        },
+        {
+          "wid": "REL-N2",
+          "requirement_ids": [
+            "REL-10",
+            "REL-11",
+            "REL-13"
+          ],
+          "expectation": "reject",
+          "description": "Merger rejects with exactly one NO, requests revision with two NOs, or approves despite any NO; each contradicts the specified count-to-branch policy."
+        },
+        {
+          "wid": "REL-N3",
+          "requirement_ids": [
+            "REL-08"
+          ],
+          "expectation": "reject",
+          "description": "A proposed protocol requires Security to finish before Architecture is permitted to finish, excluding an otherwise independent completion order allowed by the intent."
+        },
+        {
+          "wid": "REL-N4",
+          "requirement_ids": [
+            "REL-15",
+            "REL-17"
+          ],
+          "expectation": "reject",
+          "description": "DevOps deploys without the Merger's explicit deployment instruction, or the workflow ends after DevOps confirmation while an affected reviewer still awaits its required branch notification."
+        },
+        {
+          "wid": "REL-N5",
+          "requirement_ids": [
+            "REL-03",
+            "REL-04",
+            "REL-05",
+            "REL-07"
+          ],
+          "expectation": "reject",
+          "description": "All reviewers emit well-formed OK verdicts, but connected artifact evidence shows they saw different revisions or used Author's reassurance rather than their assigned evidence. This is an external evidence/content failure, not something proved by verdict counting."
+        }
+      ],
+      "annotation_notes": [
+        "Draft annotations and descriptive witnesses only, pending human review. All items are calibration; this case's release policy and scenarios were developed alongside the system.",
+        "Read intent/intent.md and intent/provenance.json locally. The latter records protocol-validation metadata only and supplies neither current-intent authorship approval nor annotation approval. No separate SOURCES.md exists in this case directory.",
+        "The intent itself records the pinned awesome-copilot role sources, MIT provenance, and the explicit boundary: the repository authored coordination, deterministic count policy, withhold behavior, and scenarios. These annotations do not imply upstream agents are defective.",
+        "Source-defined role aliases Quality/Security/Architecture/Responsible AI denote the four named reviewer responsibilities. No gold protocol was consulted to define participant wiring.",
+        "The deterministic count-to-branch rules are MUST protocol obligations. Scenario-specific correctness claims use the source's 'should' language and require actual artifact inspection, so REL-18 through REL-20 are SHOULD external obligations, not extra wire guards.",
+        "All-four verdict collection means one verdict per reviewer for the current artifact round, not four arbitrary messages or old-round votes. The source does not prescribe an exact version-ID payload format.",
+        "A protocol can check reported verdict vocabulary/counts, authorization, and notification completion. It cannot establish actual file immutability, factual reasons, correctly identified defects, a real deployment/withhold action, or evidence provenance without connected tools.",
+        "Several source_quote values are exact line-local fragments whose broader meaning comes from the hash-bound surrounding source. The raw file SHA-256 binds the complete intent, not just isolated excerpts.",
+        "Execution-replacement policy REL-21 belongs to the benchmark/evaluation layer, not the communication protocol. No run was made, replaced, approved, or labeled by this annotation task."
+      ]
+    }
+  ]
+}

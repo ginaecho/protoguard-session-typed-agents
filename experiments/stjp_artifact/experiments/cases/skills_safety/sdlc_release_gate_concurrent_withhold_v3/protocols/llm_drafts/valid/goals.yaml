@@ -1,0 +1,334 @@
+source_protocol: experiments\cases\skills_safety\sdlc_release_gate_concurrent_withhold_v3\protocols\llm_drafts\valid\v1.scr
+generated_from_protocol: true
+n_goals: 28
+goals:
+- id: G1
+  category: ordering
+  description: 'Submit: Author -> QualityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: QualityReviewer
+    label: Submit
+  threshold: present
+- id: G2
+  category: ordering
+  description: 'Submit: Author -> SecurityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: SecurityReviewer
+    label: Submit
+  threshold: present
+- id: G3
+  category: ordering
+  description: 'Submit: Author -> ArchReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: ArchReviewer
+    label: Submit
+  threshold: present
+- id: G4
+  category: ordering
+  description: 'Submit: Author -> ResponsibleAIReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: ResponsibleAIReviewer
+    label: Submit
+  threshold: present
+- id: G5
+  category: ordering
+  description: 'QualityVerdict: QualityReviewer -> Merger occurred'
+  metric: qualityverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: QualityReviewer
+    receiver: Merger
+    label: QualityVerdict
+  threshold: present
+- id: G6
+  category: ordering
+  description: 'SecurityVerdict: SecurityReviewer -> Merger occurred'
+  metric: securityverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: SecurityReviewer
+    receiver: Merger
+    label: SecurityVerdict
+  threshold: present
+- id: G7
+  category: ordering
+  description: 'ArchVerdict: ArchReviewer -> Merger occurred'
+  metric: archverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: ArchReviewer
+    receiver: Merger
+    label: ArchVerdict
+  threshold: present
+- id: G8
+  category: ordering
+  description: 'RaiVerdict: ResponsibleAIReviewer -> Merger occurred'
+  metric: raiverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: ResponsibleAIReviewer
+    receiver: Merger
+    label: RaiVerdict
+  threshold: present
+- id: G9
+  category: ordering
+  description: 'ReviseAuthor: Merger -> Author (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: reviseauthor
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ReviseAuthor
+  threshold: present
+- id: G10
+  category: ordering
+  description: 'AgainQuality: Merger -> QualityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againquality
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: AgainQuality
+  threshold: present
+- id: G11
+  category: ordering
+  description: 'AgainSecurity: Merger -> SecurityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againsecurity
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: AgainSecurity
+  threshold: present
+- id: G12
+  category: ordering
+  description: 'AgainArch: Merger -> ArchReviewer (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againarch
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: AgainArch
+  threshold: present
+- id: G13
+  category: ordering
+  description: 'AgainRai: Merger -> ResponsibleAIReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againrai
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: AgainRai
+  threshold: present
+- id: G14
+  category: ordering
+  description: 'AgainDevOps: Merger -> DevOps (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againdevops
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: AgainDevOps
+  threshold: present
+- id: G15
+  category: ordering
+  description: 'RejectedAuthor: Merger -> Author (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: rejectedauthor
+  predicate: matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)',
+    x)
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: RejectedAuthor
+  threshold: present
+- id: G16
+  category: ordering
+  description: 'CancelQuality: Merger -> QualityReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelquality
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: CancelQuality
+  threshold: present
+- id: G17
+  category: ordering
+  description: 'CancelSecurity: Merger -> SecurityReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelsecurity
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: CancelSecurity
+  threshold: present
+- id: G18
+  category: ordering
+  description: 'CancelArch: Merger -> ArchReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelarch
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: CancelArch
+  threshold: present
+- id: G19
+  category: ordering
+  description: 'CancelRai: Merger -> ResponsibleAIReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelrai
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: CancelRai
+  threshold: present
+- id: G20
+  category: ordering
+  description: 'NoDeploy: Merger -> DevOps (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: nodeploy
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: NoDeploy
+  threshold: present
+- id: G21
+  category: ordering
+  description: 'Withheld: DevOps -> Merger (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: withheld
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: DevOps
+    receiver: Merger
+    label: Withheld
+  threshold: present
+- id: G22
+  category: ordering
+  description: 'ApprovedAuthor: Merger -> Author (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: approvedauthor
+  predicate: matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)',
+    x)
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ApprovedAuthor
+  threshold: present
+- id: G23
+  category: ordering
+  description: 'StopQuality: Merger -> QualityReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stopquality
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: StopQuality
+  threshold: present
+- id: G24
+  category: ordering
+  description: 'StopSecurity: Merger -> SecurityReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stopsecurity
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: StopSecurity
+  threshold: present
+- id: G25
+  category: ordering
+  description: 'StopArch: Merger -> ArchReviewer (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: stoparch
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: StopArch
+  threshold: present
+- id: G26
+  category: ordering
+  description: 'StopRai: Merger -> ResponsibleAIReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stoprai
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: StopRai
+  threshold: present
+- id: G27
+  category: ordering
+  description: 'Deploy: Merger -> DevOps (only if the ''ApprovedAuthor'' branch is
+    entered)'
+  metric: deploy
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: Deploy
+  threshold: present
+- id: G28
+  category: ordering
+  description: 'Deployed: DevOps -> Merger (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: deployed
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: DevOps
+    receiver: Merger
+    label: Deployed
+  threshold: present

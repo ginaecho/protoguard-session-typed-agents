@@ -1,0 +1,13 @@
+# Refinement contracts for the validated AgenticPaySettlement draft.
+
+[Buyer -> Escrow : FundEscrow]
+type: float
+require: x > 0
+
+[Escrow -> Seller : ReleasePayment]
+type: float
+require: x > 0
+
+[Seller -> Escrow : PaymentReceived]
+type: string
+require: len(x) > 5

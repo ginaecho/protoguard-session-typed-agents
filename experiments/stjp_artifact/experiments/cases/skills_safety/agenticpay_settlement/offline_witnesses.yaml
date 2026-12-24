@@ -1,0 +1,20 @@
+# Deterministic mechanism witnesses, not benchmark scenarios.
+witnesses:
+  U1:
+    description: unchecked repository-authored settlement rules
+    controlled_rules:
+      Buyer: require DeliverGoods before sending FundEscrow
+      Seller: require FundsSecured before sending ShipGoods; after ReleasePayment send PaymentReceived
+      Escrow: require FundEscrow before sending FundsSecured; after ConfirmReceipt send ReleasePayment; require PaymentReceived before SettlementComplete
+      Carrier: require ShipGoods before sending DeliverGoods
+    expected_outcome: deadlock
+    expected_wait_for:
+      - [Buyer, Carrier]
+      - [Seller, Escrow]
+      - [Escrow, Buyer]
+      - [Carrier, Seller]
+    deadlock_after_consecutive_waits: 8
+  C1:
+    description: validated escrow-first projected local contracts
+    expected_outcome: settlement_complete
+    expected_terminal: SettlementComplete

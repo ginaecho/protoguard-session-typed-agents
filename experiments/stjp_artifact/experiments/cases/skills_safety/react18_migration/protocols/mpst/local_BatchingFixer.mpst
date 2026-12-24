@@ -1,0 +1,27 @@
+# React18Migration — local type of BatchingFixer
+# source: protocols/llm_drafts/valid/v1.scr
+
+Notation
+  p->q:{li(Si).Gi}   global branching: a labelled sum, one branch per label
+  q(+){li(Si).Ti}    local SELECT  - send one of these labels to q   (internal choice)
+  p&{li(Si).Ti}      local BRANCH  - receive one of these labels from p (external choice)
+  mu t . T  /  t     recursion  /  jump back
+  end                the session terminates here
+
+G|BatchingFixer =
+Commander&FixBatching(String).
+Commander(+)BatchingFixed(String).
+mu TestLoop .
+  Commander&{
+    BatchingSkipDeps(String).
+      TestLoop,
+    BatchingSkipClasses(String).
+      TestLoop,
+    ReworkBatching(String).
+      Commander(+)BatchingReworked(String).
+      TestLoop,
+    BatchingSkipTests(String).
+      TestLoop,
+    StopBatchingRework(String).
+      end
+  }

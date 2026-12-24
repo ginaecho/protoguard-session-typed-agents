@@ -171,6 +171,10 @@ experiment wrote, unchanged, one line per folder in the file-bundle layout:
 
 Some of these files name folders as they were on the machine that ran the experiment.
 
+`experiments/stjp_artifact/` is the artifact submitted with the paper, unchanged. Its `evidence/` folder holds
+the main-evaluation records as first released; the records in `main_evaluation/traces/` are the same with
+the seconds of every trial and the attempts of AgenticPay added.
+
 ## The grade files
 
 `experiments/fsm/trials.csv` and `experiments/maf_langgraph/trials.csv` have one row per trial:

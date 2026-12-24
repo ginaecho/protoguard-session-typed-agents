@@ -25,6 +25,7 @@ table calls a model.
 | [`workflow_translation`](workflow_translation/) | LLM-written workflows as protocols, checked by nuScr | 88 workflows |
 | [`task_correctness`](task_correctness/) | Did a successful trial also end right? | uses `main_evaluation` |
 | [`figure_protocols`](figure_protocols/) | The small protocols behind Figure 1 | none |
+| [`stjp_artifact`](stjp_artifact/) | The artifact submitted with the paper, unchanged | the main-evaluation records as first released |
 
 Every experiment folder also has `traces/original_run_files.jsonl.gz` where its runs wrote more files than
 the trials themselves: summaries, manifests, and the packets and opinions of the LLM judges.
@@ -84,6 +85,13 @@ the settings.
 | Drafting rounds | `python experiments/drafting_rounds/draft.py run --benchmark finance --model gpt-5.4` |
 
 ## More
+
+- `stjp_artifact/` is the artifact as it was submitted with the paper, kept unchanged as a record. It holds
+  the static tool chain (`stjp_core`), the drafting and faithfulness pipeline (`experiments/intent_loop`,
+  `experiments/seam_bench`), its test cases, the trial records as first released (`evidence`), and its own
+  table and replay scripts (`analysis`, `reference_runtime`). Its README was written for the anonymous
+  submission and says that the runtime is withheld; the runtime is now in [`protoguard/`](../protoguard/).
+  To rebuild the paper's numbers, use the commands above.
 
 - C1-MAF and C1-LangGraph are provided as recorded trials with their grades. The program that ran the two orchestrators is not included.
 - The grades of the baselines come from LLM judges. Each trial holds its `grade.json`.

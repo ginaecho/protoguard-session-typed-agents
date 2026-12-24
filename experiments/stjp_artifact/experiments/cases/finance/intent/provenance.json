@@ -1,0 +1,67 @@
+{
+  "approved_at": "2026-08-21T16:13:16.109+02:00",
+  "approved_by": "anonymized",
+  "approval_scope": "Paid finance campaign: four specified models, five non-MAF arms, n=30",
+  "author_meter": {
+    "approx_tokens": 2790,
+    "completion_chars": 8937,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 2226
+  },
+  "author_model": "gpt-5-mini",
+  "authored_at": "2026-08-05T12:24:52",
+  "auto_coverage": {
+    "approx_tokens": 768,
+    "completion_chars": 72,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 3001,
+    "verdicts": {
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6": true
+    }
+  },
+  "distill": {
+    "approx_tokens": 4387,
+    "brief_chars": {
+      "ExpenseAnalyst": 342,
+      "Fetcher": 438,
+      "RevenueAnalyst": 471,
+      "TaxSpecialist": 358,
+      "TaxVerifier": 351,
+      "Writer": 442
+    },
+    "briefs_sha256": "606c5281aae599d451669199320b6e5666047e400d8fff68da5e15bbdbfb01ba",
+    "completion_chars": 4618,
+    "distilled_at": "2026-08-05T12:25:25",
+    "distilled_sha256": "4357c94cf9f5746cf4a2786ede1a316428f4c1ba358db19e990237ccd0121014",
+    "llm_calls": 2,
+    "max_brief_chars": 700,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 12932
+  },
+  "goals_coverage_approved": true,
+  "goal_integrity": {
+    "artifact": "protocols\\llm_drafts\\valid\\goal_integrity.json",
+    "checked_at": "2026-08-21T16:01:24.219732+02:00",
+    "goals_sha256": "093d64687b85f04129b0b4a337310f0b573cdfb7d4d745c5e42c0729bf5aba4a",
+    "n_goals": 14,
+    "policy_sha256": "ef5d553ded6c92a4e26e5c13b684d88f055114e3b9dbbb1ea33da581bb1ae646",
+    "verdict": "pass"
+  },
+  "intent_chars": 8938,
+  "intent_sha256": "625d8782acd680b5de6db317837b7bd3e36abc8d5d820313297898d28ba7c0a1",
+  "protocol_validation": {
+    "artifact": "protocols\\llm_drafts\\valid\\protocol_validation.json",
+    "nuscr_verdict": "pass",
+    "protocol_sha256": "5c9b03e90875581ad0cf7e32640fe16dd3ccf0420b953957c450a094b747b88a",
+    "scribble_verdict": "pass",
+    "validated_at": "2026-08-21T13:54:26.460131+00:00"
+  },
+  "source": "llm_authored"
+}

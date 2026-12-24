@@ -1,0 +1,25 @@
+{
+  "case_id": "saga_commit",
+  "expected_outcome": "REJECTION. This file is a deliverable: the release branch never tells Car the outcome, so Car is left holding a vehicle forever. The rejection is the deadlock evidence.",
+  "nuscr": {
+    "message": "check: User error: Balance check failed: global type is not balanced: role\n       Car is reachable but not unavoidable from state 7",
+    "verdict": "fail"
+  },
+  "protocol_name": "SagaCommit",
+  "protocol_path": "protocols/llm_drafts/unsafe/v1.scr",
+  "protocol_sha256": "10adca4d9504a514403984c594891436f2910dfda89d65256c0c74d98e8f09b2",
+  "roles": [
+    "Coordinator",
+    "Flight",
+    "Hotel",
+    "Car",
+    "Payment",
+    "Ledger"
+  ],
+  "schema_version": 1,
+  "scribble": {
+    "message": "Safety violation(s) at session state 364:\n    Trace=[Coordinator!Flight:Prepare(String), Flight?Coordinator:Prepare(String), Flight!Coordinator:FlightVote(String), Coordinator!Hotel:Prepare(String), Coordinator!Car:Prepare(String), Coordinator!Payment:Prepare(String), Coordinator?Flight:FlightVote(String), Car?Coordinator:Prepare(String), Car!Coordinator:CarVote(String), Hotel?Coordinator:Prepare(String), Hotel!Coordinator:HotelVote(String), Coordinator?Hotel:HotelVote(String), Coordinator?Car:CarVote(String), Payment?Coordinator:Prepare(String), Payment!Coordinator:PaymentVote(String), Coordinator?Payment:PaymentVote(String), Coordinator!Flight:Compensate(String), Flight?Coordinator:Compensate(String), Coordinator!Hotel:Compensate(String), Coordinator!Payment:Compensate(String), Coordinator!Ledger:Aborted(String), Hotel?Coordinator:Compensate(String), Ledger?Coordinator:Aborted(String), Payment?Coordinator:Compensate(String)]\n    Unfinished roles: {Car=64}",
+    "verdict": "fail"
+  },
+  "validated_at": "2026-08-11T13:43:49.462085+00:00"
+}

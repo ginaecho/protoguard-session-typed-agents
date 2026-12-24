@@ -1,0 +1,43 @@
+# SdlcConcurrentWithhold — global type
+# source: protocols/v1.scr
+
+Notation
+  p->q:{li(Si).Gi}   global branching: a labelled sum, one branch per label
+  q(+){li(Si).Ti}    local SELECT  - send one of these labels to q   (internal choice)
+  p&{li(Si).Ti}      local BRANCH  - receive one of these labels from p (external choice)
+  mu t . T  /  t     recursion  /  jump back
+  end                the session terminates here
+
+G =
+mu ReviewLoop .
+Author->QualityReviewer:Submit(String).
+Author->SecurityReviewer:Submit(String).
+Author->ArchReviewer:Submit(String).
+Author->ResponsibleAIReviewer:Submit(String).
+QualityReviewer->Merger:QualityVerdict(String).
+SecurityReviewer->Merger:SecurityVerdict(String).
+ArchReviewer->Merger:ArchVerdict(String).
+ResponsibleAIReviewer->Merger:RaiVerdict(String).
+Merger->Author:{
+  ReviseAuthor(String).
+    Merger->QualityReviewer:AgainQuality(String).
+    Merger->SecurityReviewer:AgainSecurity(String).
+    Merger->ArchReviewer:AgainArch(String).
+    Merger->ResponsibleAIReviewer:AgainRai(String).
+    Merger->DevOps:AgainDevOps(String).
+    ReviewLoop,
+  RejectedAuthor(String).
+    Merger->QualityReviewer:CancelQuality(String).
+    Merger->SecurityReviewer:CancelSecurity(String).
+    Merger->ArchReviewer:CancelArch(String).
+    Merger->ResponsibleAIReviewer:CancelRai(String).
+    Merger->DevOps:NoDeploy(String).
+    DevOps->Merger:Withheld(String). end,
+  ApprovedAuthor(String).
+    Merger->QualityReviewer:StopQuality(String).
+    Merger->SecurityReviewer:StopSecurity(String).
+    Merger->ArchReviewer:StopArch(String).
+    Merger->ResponsibleAIReviewer:StopRai(String).
+    Merger->DevOps:Deploy(String).
+    DevOps->Merger:Deployed(String). end
+}

@@ -1,0 +1,151 @@
+source_protocol: experiments\cases\finance\protocols\llm_drafts\valid\v1.scr
+generated_from_protocol: true
+n_goals: 14
+goals:
+- id: G1
+  category: ordering
+  description: Fetcher supplies a positive revenue amount to RevenueAnalyst
+  metric: revenue_amount
+  predicate: float(x) > 0
+  anchor:
+    sender: Fetcher
+    receiver: RevenueAnalyst
+    label: RawRevenueData
+  threshold: '> 0'
+- id: G2
+  category: ordering
+  description: Fetcher supplies a nonnegative expense amount to ExpenseAnalyst
+  metric: raw_expense_amount
+  predicate: float(x) >= 0
+  anchor:
+    sender: Fetcher
+    receiver: ExpenseAnalyst
+    label: RawExpenseData
+  threshold: '>= 0'
+- id: G3
+  category: ordering
+  description: ExpenseAnalyst supplies a nonnegative expense amount for combined analysis
+  metric: analyzed_expense_amount
+  predicate: float(x) >= 0
+  anchor:
+    sender: ExpenseAnalyst
+    receiver: RevenueAnalyst
+    label: ExpenseData
+  threshold: '>= 0'
+- id: G4
+  category: ordering
+  description: TaxVerifier explicitly approves the revenue analysis
+  metric: tax_approval
+  predicate: ("approv" in x.lower() or "verified" in x.lower() or x.lower() == "true") and not matches(x, "(?i).*(reject|denied|not approved|false).*")
+  anchor:
+    sender: TaxVerifier
+    receiver: RevenueAnalyst
+    label: Approval
+  threshold: explicit approval
+- id: G5
+  category: ordering
+  description: ExpenseAnalyst supplies a substantive expense analysis to Writer
+  metric: expense_analysis
+  predicate: len(x) > 10
+  anchor:
+    sender: ExpenseAnalyst
+    receiver: Writer
+    label: ExpenseAnalysis
+  threshold: '> 10 chars'
+- id: G6
+  category: ordering
+  description: RevenueAnalyst supplies a substantive approved revenue analysis to Writer
+  metric: revenue_analysis
+  predicate: len(x) > 10
+  anchor:
+    sender: RevenueAnalyst
+    receiver: Writer
+    label: FinalRevenueAnalysis
+  threshold: '> 10 chars'
+- id: G7
+  category: liveness
+  description: Writer delivers a substantive final quarterly report to Fetcher
+  metric: report_delivered
+  predicate: len(x) > 10
+  anchor:
+    sender: Writer
+    receiver: Fetcher
+    label: GenerateReport
+  threshold: terminal report > 10 chars
+- id: G8
+  category: ordering
+  description: TaxVerifier receives the high-revenue branch notice
+  metric: high_verifier_notified
+  predicate: len(x) > 10
+  branch_entry: HighRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: TaxVerifier
+    label: HighRevenueNotification
+  threshold: present
+- id: G9
+  category: ordering
+  description: Writer receives the high-revenue branch notice
+  metric: high_writer_notified
+  predicate: len(x) > 10
+  branch_entry: HighRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: Writer
+    label: HighBranchNotification
+  threshold: present
+- id: G10
+  category: ordering
+  description: TaxSpecialist receives a substantive high-revenue audit request
+  metric: audit_requested
+  predicate: len(x) > 10
+  branch_entry: HighRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: TaxSpecialist
+    label: NotifyTaxSpecialist
+  threshold: present
+- id: G11
+  category: ordering
+  description: TaxSpecialist sends TaxVerifier a substantive high-revenue audit report
+  metric: audit_completed
+  predicate: len(x) > 10
+  branch_entry: HighRevenueNotification
+  anchor:
+    sender: TaxSpecialist
+    receiver: TaxVerifier
+    label: AuditReport
+  threshold: present
+- id: G12
+  category: ordering
+  description: TaxVerifier receives the standard-revenue branch notice
+  metric: standard_verifier_notified
+  predicate: len(x) > 10
+  branch_entry: StandardRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: TaxVerifier
+    label: StandardRevenueNotification
+  threshold: present
+- id: G13
+  category: ordering
+  description: Writer receives the standard-revenue branch notice
+  metric: standard_writer_notified
+  predicate: len(x) > 10
+  branch_entry: StandardRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: Writer
+    label: StandardBranchNotification
+  threshold: present
+- id: G14
+  category: ordering
+  description: TaxSpecialist receives notice that no high-revenue audit is required
+  metric: standard_specialist_notified
+  predicate: len(x) > 10
+  branch_entry: StandardRevenueNotification
+  anchor:
+    sender: RevenueAnalyst
+    receiver: TaxSpecialist
+    label: NotifyStandardRole
+  threshold: present

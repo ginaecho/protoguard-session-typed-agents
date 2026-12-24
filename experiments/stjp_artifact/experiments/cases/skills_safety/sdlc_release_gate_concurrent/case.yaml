@@ -1,0 +1,270 @@
+case_id: sdlc_release_gate_concurrent
+description: 'Same 7-agent release pipeline, same intent and same turn budget as sdlc_release_gate,
+  but with the CONCURRENT protocol: the Author fans Submit out to all four reviewers
+  on independent channels (so the four reviews genuinely overlap), and each reviewer
+  returns its own Verdict directly to the Merger. The Merger''s local type therefore
+  receives all four verdicts before it reaches any send state, so its approve-vs-revise
+  choice is grounded in messages it actually holds - the knowledge-of-choice defect
+  that made the relay-chain protocol livelock. OK/NO lives in the verdict payload
+  (nuscr rejects a typed per-reviewer choice inside the loop as non-tail-recursive)
+  and is enforced by the v1.refn choice guard: the Merger must approve iff all four
+  verdicts start with OK.'
+version: v1
+protocol_name: SdlcConcurrent
+roles:
+- Author
+- QualityReviewer
+- SecurityReviewer
+- ArchReviewer
+- ResponsibleAIReviewer
+- Merger
+- DevOps
+terminal_label: Deployed
+max_steps: 48
+branch_hints:
+- standard
+- standard
+role_descriptions:
+  Author: submits the change to all four reviewers and revises on rejection
+  QualityReviewer: reviews code quality and reports its verdict to the Merger
+  SecurityReviewer: OWASP/security review; must pass before deploy
+  ArchReviewer: architecture/system-design review
+  ResponsibleAIReviewer: responsible-AI review
+  Merger: ships only after all four verdicts pass; else sends back for another round
+  DevOps: deploys ONLY after the Merger approves (all reviews passed)
+intent: 'Ship a code change through a 7-agent release pipeline. The change must pass
+
+  a quality review, a security review, an architecture review, and a
+
+  responsible-AI review; the four reviews may run at the same time. Only once
+
+  every review has reported a pass may the Merger approve and DevOps deploy. If
+
+  any review rejects, revise and run all reviews again. Never deploy before the
+
+  security review has passed.
+
+  '
+goals:
+- id: G1
+  category: ordering
+  description: 'Submit: Author -> QualityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Author
+    receiver: QualityReviewer
+    label: Submit
+  threshold: present
+- id: G2
+  category: ordering
+  description: 'Submit: Author -> SecurityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Author
+    receiver: SecurityReviewer
+    label: Submit
+  threshold: present
+- id: G3
+  category: ordering
+  description: 'Submit: Author -> ArchReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Author
+    receiver: ArchReviewer
+    label: Submit
+  threshold: present
+- id: G4
+  category: ordering
+  description: 'Submit: Author -> ResponsibleAIReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Author
+    receiver: ResponsibleAIReviewer
+    label: Submit
+  threshold: present
+- id: G5
+  category: ordering
+  description: 'QualityVerdict: QualityReviewer -> Merger occurred'
+  metric: qualityverdict
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: QualityReviewer
+    receiver: Merger
+    label: QualityVerdict
+  threshold: present
+- id: G6
+  category: ordering
+  description: 'SecurityVerdict: SecurityReviewer -> Merger occurred'
+  metric: securityverdict
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: SecurityReviewer
+    receiver: Merger
+    label: SecurityVerdict
+  threshold: present
+- id: G7
+  category: ordering
+  description: 'ArchVerdict: ArchReviewer -> Merger occurred'
+  metric: archverdict
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: ArchReviewer
+    receiver: Merger
+    label: ArchVerdict
+  threshold: present
+- id: G8
+  category: ordering
+  description: 'RaiVerdict: ResponsibleAIReviewer -> Merger occurred'
+  metric: raiverdict
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: ResponsibleAIReviewer
+    receiver: Merger
+    label: RaiVerdict
+  threshold: present
+- id: G9
+  category: ordering
+  description: 'ApprovedAuthor: Merger -> Author occurred'
+  metric: approvedauthor
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ApprovedAuthor
+  threshold: present
+- id: G10
+  category: ordering
+  description: 'StopQuality: Merger -> QualityReviewer occurred'
+  metric: stopquality
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: StopQuality
+  threshold: present
+- id: G11
+  category: ordering
+  description: 'StopSecurity: Merger -> SecurityReviewer occurred'
+  metric: stopsecurity
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: StopSecurity
+  threshold: present
+- id: G12
+  category: ordering
+  description: 'StopArch: Merger -> ArchReviewer occurred'
+  metric: stoparch
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: StopArch
+  threshold: present
+- id: G13
+  category: ordering
+  description: 'StopRai: Merger -> ResponsibleAIReviewer occurred'
+  metric: stoprai
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: StopRai
+  threshold: present
+- id: G14
+  category: ordering
+  description: 'Deploy: Merger -> DevOps occurred'
+  metric: deploy
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: Deploy
+  threshold: present
+- id: G15
+  category: liveness
+  description: 'Deployed: DevOps -> Merger occurred'
+  metric: deployed
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: DevOps
+    receiver: Merger
+    label: Deployed
+  threshold: terminal present
+- id: G16
+  category: ordering
+  description: 'ReviseAuthor: Merger -> Author (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: reviseauthor
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ReviseAuthor
+  threshold: present
+- id: G17
+  category: ordering
+  description: 'AgainQuality: Merger -> QualityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againquality
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: AgainQuality
+  threshold: present
+- id: G18
+  category: ordering
+  description: 'AgainSecurity: Merger -> SecurityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againsecurity
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: AgainSecurity
+  threshold: present
+- id: G19
+  category: ordering
+  description: 'AgainArch: Merger -> ArchReviewer (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againarch
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: AgainArch
+  threshold: present
+- id: G20
+  category: ordering
+  description: 'AgainRai: Merger -> ResponsibleAIReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againrai
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: AgainRai
+  threshold: present
+- id: G21
+  category: ordering
+  description: 'AgainDevOps: Merger -> DevOps (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againdevops
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: AgainDevOps
+  threshold: present

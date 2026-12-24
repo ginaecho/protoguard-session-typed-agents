@@ -1,0 +1,24 @@
+# Test-result evidence decides whether the migration may sign off.
+[choice at Commander]
+when: matches('(?is).*(0 failures|all tests pass|all green|passed).*', TestResult)
+require: SignOff
+over: ReworkDepsNotice
+
+[choice at Commander]
+when: matches('(?is).*(0 failures|all tests pass|all green|passed).*', TestResult)
+require: SignOff
+over: ReworkClassesNotice
+
+[choice at Commander]
+when: matches('(?is).*(0 failures|all tests pass|all green|passed).*', TestResult)
+require: SignOff
+over: ReworkBatchingNotice
+
+[choice at Commander]
+when: matches('(?is).*(0 failures|all tests pass|all green|passed).*', TestResult)
+require: SignOff
+over: ReworkTests
+
+[TestGuardian -> Commander : TestResult]
+type: str
+require: len(x) > 0

@@ -1,0 +1,32 @@
+module v1;
+data <java> "java.lang.Boolean" from "rt.jar" as Bool;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol SagaCommit(role Coordinator, role Flight, role Hotel, role Car, role Payment, role Ledger) {
+    HoldRequest() from Coordinator to Flight;
+    HoldResponse(Bool) from Flight to Coordinator;
+
+    HoldRequest() from Coordinator to Hotel;
+    HoldResponse(Bool) from Hotel to Coordinator;
+
+    HoldRequest() from Coordinator to Car;
+    HoldResponse(Bool) from Car to Coordinator;
+
+    AuthorisationRequest() from Coordinator to Payment;
+    AuthorisationResponse(Bool) from Payment to Coordinator;
+
+    choice at Coordinator {
+        FinalizeHold() from Coordinator to Flight;  // Notify all services in the success branch
+        FinalizeHold() from Coordinator to Hotel;
+        FinalizeHold() from Coordinator to Car;
+        FinalizePayment() from Coordinator to Payment;
+        TripConfirmation(String) from Coordinator to Ledger;  // Notify Ledger of success
+    } or {
+        ReleaseHold() from Coordinator to Flight;   // Notify all services in the failure branch
+        ReleaseHold() from Coordinator to Hotel;
+        ReleaseHold() from Coordinator to Car;
+        ReleasePayment() from Coordinator to Payment;
+        TripCancellation(String) from Coordinator to Ledger;  // Notify Ledger of cancellation
+    }
+    Booked() from Ledger to Coordinator;  // Required terminal message
+}

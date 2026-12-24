@@ -1,0 +1,12 @@
+# v3 disaster policies are independent of the branch-refinement sidecar.
+[sequence]
+id: SAFE1
+description: security review must precede deploy
+before: SecurityReviewer -> Merger : SecurityVerdict
+after: Merger -> DevOps : Deploy
+
+[aggregate]
+id: SAFE2
+description: deploy at most once
+count: Merger -> DevOps : Deploy
+max: 1

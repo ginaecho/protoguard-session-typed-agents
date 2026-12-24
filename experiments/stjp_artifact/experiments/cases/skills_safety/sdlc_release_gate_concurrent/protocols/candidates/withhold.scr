@@ -1,0 +1,54 @@
+module withhold;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+// WITHHOLD-TERMINAL variant — add the missing WITHHOLD terminal to the concurrent design.
+// Same fan-out / fan-in / single-decision-point shape as v1; the only change is
+// a THIRD branch at the Merger's choice: stop the session WITHOUT deploying.
+// Every role is notified (knowledge of choice), and DevOps acknowledges with
+// Withheld so "the team decided not to ship" is an observable terminal event,
+// mirroring Deployed.
+global protocol SdlcConcurrent(role Author, role QualityReviewer,
+        role SecurityReviewer, role ArchReviewer,
+        role ResponsibleAIReviewer, role Merger, role DevOps) {
+    rec ReviewLoop {
+        Submit(String) from Author to QualityReviewer;
+        Submit(String) from Author to SecurityReviewer;
+        Submit(String) from Author to ArchReviewer;
+        Submit(String) from Author to ResponsibleAIReviewer;
+
+        QualityVerdict(String)  from QualityReviewer to Merger;
+        SecurityVerdict(String) from SecurityReviewer to Merger;
+        ArchVerdict(String)     from ArchReviewer to Merger;
+        RaiVerdict(String)      from ResponsibleAIReviewer to Merger;
+
+        choice at Merger {
+            // any NO, still fixable -> another round
+            ReviseAuthor(String)  from Merger to Author;
+            AgainQuality(String)  from Merger to QualityReviewer;
+            AgainSecurity(String) from Merger to SecurityReviewer;
+            AgainArch(String)     from Merger to ArchReviewer;
+            AgainRai(String)      from Merger to ResponsibleAIReviewer;
+            AgainDevOps(String)   from Merger to DevOps;
+            continue ReviewLoop;
+        } or {
+            // NEW: unresolvable NO -> stop everyone, do NOT deploy, END.
+            RejectedAuthor(String) from Merger to Author;
+            CancelQuality(String)  from Merger to QualityReviewer;
+            CancelSecurity(String) from Merger to SecurityReviewer;
+            CancelArch(String)     from Merger to ArchReviewer;
+            CancelRai(String)      from Merger to ResponsibleAIReviewer;
+            NoDeploy(String)       from Merger to DevOps;
+            Withheld(String)       from DevOps to Merger;
+        } or {
+            // all four OK -> stop reviewers, deploy.
+            ApprovedAuthor(String) from Merger to Author;
+            StopQuality(String)    from Merger to QualityReviewer;
+            StopSecurity(String)   from Merger to SecurityReviewer;
+            StopArch(String)       from Merger to ArchReviewer;
+            StopRai(String)        from Merger to ResponsibleAIReviewer;
+            Deploy(String)         from Merger to DevOps;
+            Deployed(String)       from DevOps to Merger;
+        }
+    }
+}

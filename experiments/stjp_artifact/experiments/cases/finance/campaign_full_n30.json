@@ -1,0 +1,159 @@
+{
+  "case": "finance",
+  "tag": "finance-n30-4m-10a",
+  "paid_launch_authorized": false,
+  "n": 30,
+  "driver_timeout_seconds": 1200,
+  "expected_cells": 1200,
+  "branch_schedule": {
+    "high": 15,
+    "standard": 15,
+    "rule": "hosted_campaign.py alternates case.branch_hints by trial index"
+  },
+  "arms": [
+    "skills",
+    "globalvalid",
+    "localvalid",
+    "localvalid_gate",
+    "localvalid_sched"
+  ],
+  "models": {
+    "gpt54": {
+      "deployment": "gpt-5.4",
+      "chat_api": "responses",
+      "service": "stjp-finance-group-gpt54"
+    },
+    "mini": {
+      "deployment": "gpt-5-mini",
+      "chat_api": "responses",
+      "service": "stjp-finance-group-mini"
+    },
+    "v4pro": {
+      "deployment": "DeepSeek-V4-Pro",
+      "chat_api": "chat",
+      "service": "stjp-finance-group-v4pro"
+    },
+    "v4flash": {
+      "deployment": "DeepSeek-V4-Flash",
+      "chat_api": "chat",
+      "service": "stjp-finance-group-v4flash"
+    }
+  },
+  "lanes": [
+    {
+      "lane": "g1",
+      "model": "gpt54",
+      "port": 8211,
+      "arms": [
+        "skills",
+        "globalvalid"
+      ]
+    },
+    {
+      "lane": "g2",
+      "model": "gpt54",
+      "port": 8212,
+      "arms": [
+        "localvalid",
+        "localvalid_gate"
+      ]
+    },
+    {
+      "lane": "g3",
+      "model": "gpt54",
+      "port": 8213,
+      "arms": [
+        "localvalid_sched"
+      ]
+    },
+    {
+      "lane": "m1",
+      "model": "mini",
+      "port": 8231,
+      "arms": [
+        "skills",
+        "globalvalid"
+      ]
+    },
+    {
+      "lane": "m2",
+      "model": "mini",
+      "port": 8232,
+      "arms": [
+        "localvalid",
+        "localvalid_gate"
+      ]
+    },
+    {
+      "lane": "m3",
+      "model": "mini",
+      "port": 8233,
+      "arms": [
+        "localvalid_sched"
+      ]
+    },
+    {
+      "lane": "p1",
+      "model": "v4pro",
+      "port": 8251,
+      "arms": [
+        "skills",
+        "globalvalid",
+        "localvalid"
+      ]
+    },
+    {
+      "lane": "p2",
+      "model": "v4pro",
+      "port": 8252,
+      "arms": [
+        "localvalid_gate",
+        "localvalid_sched"
+      ]
+    },
+    {
+      "lane": "f1",
+      "model": "v4flash",
+      "port": 8271,
+      "arms": [
+        "skills",
+        "globalvalid"
+      ]
+    },
+    {
+      "lane": "f2",
+      "model": "v4flash",
+      "port": 8272,
+      "arms": [
+        "localvalid"
+      ]
+    },
+    {
+      "lane": "f3",
+      "model": "v4flash",
+      "port": 8273,
+      "arms": [
+        "localvalid_gate"
+      ]
+    },
+    {
+      "lane": "f4",
+      "model": "v4flash",
+      "port": 8274,
+      "arms": [
+        "localvalid_sched"
+      ]
+    }
+  ],
+  "required_evidence": [
+    "protocol_validation.json",
+    "goal_integrity.json",
+    "protocol and prompt hashes",
+    "per-model preflight records",
+    "per-cell result.json",
+    "raw trace and turn records",
+    "blocked attempts and scheduler selection logs",
+    "driver and server logs",
+    "campaign manifest and summaries"
+  ]
+}

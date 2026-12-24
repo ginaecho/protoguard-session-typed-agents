@@ -1,0 +1,31 @@
+module v1;
+data <java> "java.lang.Boolean" from "rt.jar" as Bool;
+
+global protocol SagaCommit(role Coordinator, role Flight, role Hotel, role Car, role Payment, role Ledger) {
+    HoldRequest() from Coordinator to Flight;
+    HoldResponse(Bool) from Flight to Coordinator;
+
+    HoldRequest() from Coordinator to Hotel;
+    HoldResponse(Bool) from Hotel to Coordinator;
+
+    HoldRequest() from Coordinator to Car;
+    HoldResponse(Bool) from Car to Coordinator;
+
+    HoldRequest() from Coordinator to Payment;
+    HoldResponse(Bool) from Payment to Coordinator;
+
+    choice at Coordinator {
+        SuccessNote() from Coordinator to Flight;      // Notify all roles in this branch
+        SuccessNote() from Coordinator to Hotel;
+        SuccessNote() from Coordinator to Car;
+        SuccessNote() from Coordinator to Payment;
+        Result(Bool) from Coordinator to Ledger;
+    } or {
+        FailureNote() from Coordinator to Flight;      // Notify all roles in this branch
+        FailureNote() from Coordinator to Hotel;
+        FailureNote() from Coordinator to Car;
+        FailureNote() from Coordinator to Payment;
+        Result(Bool) from Coordinator to Ledger;
+    }
+    Booked() from Ledger to Coordinator;
+}

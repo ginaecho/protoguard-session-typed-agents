@@ -1,0 +1,42 @@
+module v1;
+
+data <java> "java.lang.Boolean" from "rt.jar" as Bool;
+
+global protocol SagaCommit(role Coordinator, role Flight, role Hotel, role Car, role Payment, role Ledger) {
+    HoldRequest() from Coordinator to Flight;
+    HoldRequest() from Coordinator to Hotel;
+    HoldRequest() from Coordinator to Car;
+    HoldRequest() from Coordinator to Payment;
+    HoldResponse(Bool) from Flight to Coordinator;
+    HoldResponse(Bool) from Hotel to Coordinator;
+    HoldResponse(Bool) from Car to Coordinator;
+    HoldResponse(Bool) from Payment to Coordinator;
+
+    choice at Coordinator {
+        SuccessNotify() from Coordinator to Flight;  // Notify all services in success branch
+        SuccessNotify() from Coordinator to Hotel;
+        SuccessNotify() from Coordinator to Car;
+        SuccessNotify() from Coordinator to Payment;
+        FinalizeReservation() from Coordinator to Flight;
+        FinalizeReservation() from Coordinator to Hotel;
+        FinalizeReservation() from Coordinator to Car;
+        FinalizeReservation() from Coordinator to Payment;
+        LedgerLogSuccess() from Coordinator to Ledger;  // Notify Ledger of successful outcome
+    } or {
+        FailureNotify() from Coordinator to Flight;  // Notify all services in failure branch
+        FailureNotify() from Coordinator to Hotel;
+        FailureNotify() from Coordinator to Car;
+        FailureNotify() from Coordinator to Payment;
+        ReleaseReservation() from Coordinator to Flight;
+        ReleaseReservation() from Coordinator to Hotel;
+        ReleaseReservation() from Coordinator to Car;
+        ReleaseReservation() from Coordinator to Payment;
+        LedgerLogFailure() from Coordinator to Ledger;  // Notify Ledger of failed outcome
+    }
+
+    Booked() from Coordinator to Flight;  // Terminal message to all services confirming final state
+    Booked() from Coordinator to Hotel;
+    Booked() from Coordinator to Car;
+    Booked() from Coordinator to Payment;
+    Booked() from Coordinator to Ledger;
+}

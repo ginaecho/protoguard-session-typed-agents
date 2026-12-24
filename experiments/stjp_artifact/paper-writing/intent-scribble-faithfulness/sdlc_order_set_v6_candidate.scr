@@ -1,0 +1,868 @@
+module v1;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol SdlcConcurrentWithholdV3(role Author, role QualityReviewer,
+        role SecurityReviewer, role ArchReviewer,
+        role ResponsibleAIReviewer, role Merger, role DevOps) {
+    rec ReviewLoop {
+        Submit(String) from Author to QualityReviewer;
+        Submit(String) from Author to SecurityReviewer;
+        Submit(String) from Author to ArchReviewer;
+        Submit(String) from Author to ResponsibleAIReviewer;
+
+        choice at Merger {
+            ExpectQualitySecurityArchRai(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectQualitySecurityRaiArch(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectQualityArchSecurityRai(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectQualityArchRaiSecurity(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectQualityRaiSecurityArch(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectQualityRaiArchSecurity(String) from Merger to Author;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityQualityArchRai(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityQualityRaiArch(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityArchQualityRai(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityArchRaiQuality(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityRaiQualityArch(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectSecurityRaiArchQuality(String) from Merger to Author;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchQualitySecurityRai(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchQualityRaiSecurity(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchSecurityQualityRai(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchSecurityRaiQuality(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchRaiQualitySecurity(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectArchRaiSecurityQuality(String) from Merger to Author;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiQualitySecurityArch(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiQualityArchSecurity(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiSecurityQualityArch(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiSecurityArchQuality(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiArchQualitySecurity(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        } or {
+            ExpectRaiArchSecurityQuality(String) from Merger to Author;
+            RaiVerdict(String) from ResponsibleAIReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            QualityVerdict(String) from QualityReviewer to Merger;
+            choice at Merger {
+                ReviseAuthor(String) from Merger to Author;
+                AgainQuality(String) from Merger to QualityReviewer;
+                AgainSecurity(String) from Merger to SecurityReviewer;
+                AgainArch(String) from Merger to ArchReviewer;
+                AgainRai(String) from Merger to ResponsibleAIReviewer;
+                AgainDevOps(String) from Merger to DevOps;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+                ResumeAuthor(String) from Merger to Author;
+                continue ReviewLoop;
+            } or {
+                RejectedAuthor(String) from Merger to Author;
+                CancelQuality(String) from Merger to QualityReviewer;
+                CancelSecurity(String) from Merger to SecurityReviewer;
+                CancelArch(String) from Merger to ArchReviewer;
+                CancelRai(String) from Merger to ResponsibleAIReviewer;
+                NoDeploy(String) from Merger to DevOps;
+                Withheld(String) from DevOps to Merger;
+            } or {
+                ApprovedAuthor(String) from Merger to Author;
+                StopQuality(String) from Merger to QualityReviewer;
+                StopSecurity(String) from Merger to SecurityReviewer;
+                StopArch(String) from Merger to ArchReviewer;
+                StopRai(String) from Merger to ResponsibleAIReviewer;
+                Deploy(String) from Merger to DevOps;
+                Deployed(String) from DevOps to Merger;
+            }
+        }
+    }
+}
+=== REFN ===
+[QualityReviewer -> Merger : QualityVerdict]
+type: str
+require: matches('(?is)^[ \t]*(OK|NO)(?![A-Za-z0-9])(?:[^A-Za-z0-9]*[A-Za-z0-9].*)$', x)
+
+[SecurityReviewer -> Merger : SecurityVerdict]
+type: str
+require: matches('(?is)^[ \t]*(OK|NO)(?![A-Za-z0-9])(?:[^A-Za-z0-9]*[A-Za-z0-9].*)$', x)
+
+[ArchReviewer -> Merger : ArchVerdict]
+type: str
+require: matches('(?is)^[ \t]*(OK|NO)(?![A-Za-z0-9])(?:[^A-Za-z0-9]*[A-Za-z0-9].*)$', x)
+
+[ResponsibleAIReviewer -> Merger : RaiVerdict]
+type: str
+require: matches('(?is)^[ \t]*(OK|NO)(?![A-Za-z0-9])(?:[^A-Za-z0-9]*[A-Za-z0-9].*)$', x)
+
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0
+require: ApprovedAuthor
+over: ReviseAuthor, RejectedAuthor
+
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 1
+require: ReviseAuthor
+over: ApprovedAuthor, RejectedAuthor
+
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) >= 2
+require: RejectedAuthor
+over: ApprovedAuthor, ReviseAuthor
+
+[choice at Merger]
+when: no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0
+require: Deploy
+over: NoDeploy

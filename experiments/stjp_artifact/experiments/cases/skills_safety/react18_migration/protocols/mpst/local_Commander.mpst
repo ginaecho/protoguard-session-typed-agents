@@ -1,0 +1,53 @@
+# React18Migration — local type of Commander
+# source: protocols/llm_drafts/valid/v1.scr
+
+Notation
+  p->q:{li(Si).Gi}   global branching: a labelled sum, one branch per label
+  q(+){li(Si).Ti}    local SELECT  - send one of these labels to q   (internal choice)
+  p&{li(Si).Ti}      local BRANCH  - receive one of these labels from p (external choice)
+  mu t . T  /  t     recursion  /  jump back
+  end                the session terminates here
+
+G|Commander =
+Auditor(+)Audit(String).
+Auditor&AuditReport(String).
+DepSurgeon(+)FixDeps(String).
+DepSurgeon&DepsFixed(String).
+ClassSurgeon(+)FixClasses(String).
+ClassSurgeon&ClassesFixed(String).
+BatchingFixer(+)FixBatching(String).
+BatchingFixer&BatchingFixed(String).
+mu TestLoop .
+  TestGuardian(+)RunTests(String).
+  TestGuardian&TestResult(String).
+  TestGuardian(+){
+    ReworkDepsNotice(String).
+      DepSurgeon(+)ReworkDeps(String).
+      ClassSurgeon(+)ClassSkipDeps(String).
+      BatchingFixer(+)BatchingSkipDeps(String).
+      DepSurgeon&DepsReworked(String).
+      TestLoop,
+    ReworkClassesNotice(String).
+      DepSurgeon(+)DepSkipClasses(String).
+      ClassSurgeon(+)ReworkClasses(String).
+      BatchingFixer(+)BatchingSkipClasses(String).
+      ClassSurgeon&ClassesReworked(String).
+      TestLoop,
+    ReworkBatchingNotice(String).
+      DepSurgeon(+)DepSkipBatching(String).
+      ClassSurgeon(+)ClassSkipBatching(String).
+      BatchingFixer(+)ReworkBatching(String).
+      BatchingFixer&BatchingReworked(String).
+      TestLoop,
+    ReworkTests(String).
+      DepSurgeon(+)DepSkipTests(String).
+      ClassSurgeon(+)ClassSkipTests(String).
+      BatchingFixer(+)BatchingSkipTests(String).
+      TestGuardian&TestsReworked(String).
+      TestLoop,
+    SignOff(String).
+      DepSurgeon(+)StopDepsRework(String).
+      ClassSurgeon(+)StopClassRework(String).
+      BatchingFixer(+)StopBatchingRework(String).
+      TestGuardian&Migrated(String). end
+  }
