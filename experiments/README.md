@@ -9,30 +9,46 @@ Run every command from the top folder of the repository. None of the commands in
 
 ## Contents
 
-- [What is here](#what-is-here)
+- [The four use cases](#the-four-use-cases)
+- [What was measured on them](#what-was-measured-on-them)
 - [Rebuild the results](#rebuild-the-results)
 - [Look at a trial](#look-at-a-trial)
 - [Run an experiment again](#run-an-experiment-again)
 - [More](#more)
 
-## What is here
+## The four use cases
 
-| Folder | Experiment | Benchmarks | Recorded trials | In the paper |
-|---|---|---|---:|---|
-| [`main_evaluation`](main_evaluation/) | C1 to C5 with four models | SDLC, Finance, AgenticPay, React 18 | 3,566 | Section 5, Appendices D to F |
-| [`fsm`](fsm/) | C1-FSM: a state machine written by an LLM, with the 80 controllers | SDLC, Finance, AgenticPay, React 18 | 720 | Section 5.4, Appendix H |
-| [`maf_langgraph`](maf_langgraph/) | C1-MAF and C1-LangGraph: an LLM orchestrator | SDLC, Finance, AgenticPay, React 18 | 1,440 | Section 5.4, Appendix H |
-| [`workflow_translation`](workflow_translation/) | The LLM-written workflows as protocols, checked by nuScr | SDLC, Finance, AgenticPay, React 18 | 88 workflows | Appendix H |
-| [`defective_protocols`](defective_protocols/) | Protocols with a planted fault, given to a team as text | SDLC, Finance, AgenticPay, React 18 | 900 | Appendix H |
-| [`react18_build_test`](react18_build_test/) | Real code with a real build and real tests | React 18 | 120 | Appendix I |
-| [`task_correctness`](task_correctness/) | Did a successful trial also end right? | SDLC, Finance, AgenticPay (React 18 from `react18_build_test`) | uses `main_evaluation` | Appendix J |
-| [`analyses.py`](analyses.py) | Uncertainty, cost with equal weights, cost per attempt | SDLC, Finance, AgenticPay, React 18 | uses `main_evaluation` | Appendix J |
-| [`figure_protocols`](figure_protocols/) | The small protocols behind Figure 1, cut from the four benchmarks | SDLC, Finance, AgenticPay, React 18 | none | Figure 1, Appendix C |
-| [`drafting_rounds`](drafting_rounds/) | Rounds of nuScr feedback until an LLM's draft of each benchmark protocol is valid | SDLC, Finance, AgenticPay, React 18 | 80 episodes | supports Section 4.1 |
-| [`stjp_artifact`](stjp_artifact/) | The artifact submitted with the paper, reduced to the four benchmarks | SDLC, Finance, AgenticPay, React 18 | the main-evaluation records as first released | Reproducibility Statement |
+Everything in this folder is about these four use cases of the paper, and no other:
 
-Six experiment folders also have a file `original_run_files.jsonl.gz` in their `traces` folder, where its runs wrote more files than
-the trials themselves: summaries, manifests, and the packets and opinions of the LLM judges.
+| Use case | Team definition |
+|---|---|
+| SDLC release gate | [`benchmarks/sdlc`](../benchmarks/sdlc/) |
+| Finance report | [`benchmarks/finance`](../benchmarks/finance/) |
+| AgenticPay settlement | [`benchmarks/agenticpay`](../benchmarks/agenticpay/) |
+| React 18 migration | [`benchmarks/react18`](../benchmarks/react18/) |
+
+## What was measured on them
+
+The paper runs the same four use cases in several ways. Each folder holds the recorded trials of one of
+them. A tick shows which use cases a folder covers.
+
+| Folder | What the paper measures | In the paper | SDLC | Finance | AgenticPay | React 18 | Recorded trials |
+|---|---|---|:-:|:-:|:-:|:-:|---:|
+| [`main_evaluation`](main_evaluation/) | The five configurations C1 to C5 | Section 5, Appendices D to F | ✓ | ✓ | ✓ | ✓ | 3,566 |
+| [`fsm`](fsm/) | Baseline C1-FSM: a state machine written by an LLM | Section 5.4, Appendix H | ✓ | ✓ | ✓ | ✓ | 720 |
+| [`maf_langgraph`](maf_langgraph/) | Baselines C1-MAF and C1-LangGraph: an LLM orchestrator | Section 5.4, Appendix H | ✓ | ✓ | ✓ | ✓ | 1,440 |
+| [`workflow_translation`](workflow_translation/) | Would the C1-FSM state machines pass validation? | Appendix H | ✓ | ✓ | ✓ | ✓ | 88 workflows |
+| [`defective_protocols`](defective_protocols/) | A faulty protocol that a test of one scenario does not expose | Appendix H | ✓ | ✓ | ✓ | ✓ | 900 |
+| [`react18_build_test`](react18_build_test/) | The same team on real code, with a real build and real tests | Appendix I | | | | ✓ | 120 |
+| [`task_correctness`](task_correctness/) | Did a successful trial also end right? | Appendix J | ✓ | ✓ | ✓ | ✓ | uses `main_evaluation` |
+| [`analyses.py`](analyses.py) | Uncertainty, cost with equal weights, cost per attempt | Appendix J | ✓ | ✓ | ✓ | ✓ | uses `main_evaluation` |
+| [`figure_protocols`](figure_protocols/) | The small fault examples of Figure 1, cut from the four use cases | Figure 1, Appendix C | ✓ | ✓ | ✓ | ✓ | none |
+| [`drafting_rounds`](drafting_rounds/) | Rounds of nuScr feedback until an LLM's draft of each use case's protocol is valid | not in the paper; supports Section 4.1 | ✓ | ✓ | ✓ | ✓ | 80 episodes |
+| [`stjp_artifact`](stjp_artifact/) | The artifact submitted with the paper | Reproducibility Statement | ✓ | ✓ | ✓ | ✓ | the first release of the `main_evaluation` records |
+
+Six experiment folders also have a file `original_run_files.jsonl.gz` in their `traces` folder, where
+their runs wrote more files than the trials themselves: summaries, manifests, and the packets and opinions of
+the LLM judges.
 
 [docs/experiments.md](../docs/experiments.md) describes each one: the question, the method and the result.
 
