@@ -17,27 +17,27 @@ roles, and for a **deadlock**, where one agent waits for a message a second
 agent will never send while the second waits on the first. Every other page
 assumes a protocol exists. This page is where the protocol comes from.
 
-**Terms on this page.** [protocol](reference/GLOSSARY.md#protocol) ·
-[global protocol](reference/GLOSSARY.md#global-protocol) ·
-[Scribble](reference/GLOSSARY.md#scribble) ·
-[role](reference/GLOSSARY.md#role) ·
-[label](reference/GLOSSARY.md#label) ·
-[projection](reference/GLOSSARY.md#projection) ·
-[local contract](reference/GLOSSARY.md#local-contract) ·
-[EFSM](reference/GLOSSARY.md#efsm) ·
-[well-formedness](reference/GLOSSARY.md#well-formedness) ·
-[deadlock](reference/GLOSSARY.md#deadlock) ·
-[intent](reference/GLOSSARY.md#intent) ·
-[skills files](reference/GLOSSARY.md#skills-files) ·
-[verdict](reference/GLOSSARY.md#verdict) ·
-[round](reference/GLOSSARY.md#round) ·
-[GCR](reference/GLOSSARY.md#gcr) ·
-[bisimulation](reference/GLOSSARY.md#bisimulation) ·
-[gold](reference/GLOSSARY.md#gold) ·
-[canary](reference/GLOSSARY.md#canary) ·
-[smoke test](reference/GLOSSARY.md#smoke-test) ·
-[SFT](reference/GLOSSARY.md#sft) ·
-[GRPO](reference/GLOSSARY.md#grpo)
+**Terms on this page.** [protocol](../../../docs/glossary.md) ·
+[global protocol](../../../docs/glossary.md) ·
+[Scribble](../../../docs/glossary.md) ·
+[role](../../../docs/glossary.md) ·
+[label](../../../docs/glossary.md) ·
+[projection](../../../docs/glossary.md) ·
+[local contract](../../../docs/glossary.md) ·
+[EFSM](../../../docs/glossary.md) ·
+[well-formedness](../../../docs/glossary.md) ·
+[deadlock](../../../docs/glossary.md) ·
+[intent](../../../docs/glossary.md) ·
+[skills files](../../../docs/glossary.md) ·
+[verdict](../../../docs/glossary.md) ·
+[round](../../../docs/glossary.md) ·
+[GCR](../../../docs/glossary.md) ·
+[bisimulation](../../../docs/glossary.md) ·
+[gold](../../../docs/glossary.md) ·
+[canary](../../../docs/glossary.md) ·
+[smoke test](../../../docs/glossary.md) ·
+[SFT](../../../docs/glossary.md) ·
+[GRPO](../../../docs/glossary.md)
 
 ---
 
@@ -81,7 +81,7 @@ Natural-language intent  ──►  LLM drafts a global protocol (a .scr file)
 We call the step from S1 to S2 the **intent-to-protocol translation step**
 (short: the "S1→S2 seam"): S1 is the intent (what the user actually
 asked for, in plain English), S2 is the validated global protocol (the
-formal plan [`SETUP.md`](SETUP.md) describes). Today a person drafts the intent,
+formal plan `SETUP.md` describes). Today a person drafts the intent,
 an LLM drafts the protocol, Scribble rejects bad drafts, and a human signs
 off on the survivor. The live evidence that this loop is real and not just
 diagrammed: the repo's own banking case took **four rejected drafts before
@@ -143,7 +143,7 @@ Three checks, increasingly strict, all deterministic:
 
 Level 3 uses the same **EFSM bisimulation** idea the equivalence experiment
 (E5) uses: convert each agent's slice of the protocol
-into a small state machine (an [EFSM](reference/GLOSSARY.md#efsm) — endpoint
+into a small state machine (an [EFSM](../../../docs/glossary.md) — endpoint
 finite-state machine), then check that both protocols'
 state machines accept exactly the same conversations (bisimulation — a
 formal equivalence check meaning "these two state machines behave
@@ -184,10 +184,10 @@ over three known-good (intent, protocol) pairs plus one deliberately swapped
 pair, using 14 isolated judge calls. The run below is that record.
 
 - **The swapped pair (canary — a planted check item with a known correct
-  answer):** intent from the [`banking`](../experiments/cases/banking/) case paired with
-  the protocol from the [`travel`](../experiments/cases/travel/) case. Both forward judges correctly said "no
+  answer):** intent from the `banking` case paired with
+  the protocol from the `travel` case. Both forward judges correctly said "no
   match" at 0.99 confidence — proof the panel isn't a rubber stamp.
-- **The interesting catch — [`trade_deadlock`](../experiments/cases/trade_deadlock/):** this case's intent literally
+- **The interesting catch — `trade_deadlock`:** this case's intent literally
   describes a deadlock ("Buyer releases payment only after goods received;
   Seller releases goods only after payment" — each side waiting on the
   other, forever). The protocol on file doesn't implement that deadlock; it
@@ -315,7 +315,7 @@ Every number this training program is allowed to call a "win" — how much
 training helps, how much grammar-constraining costs in output quality,
 whether reinforcement learning clears the bar SFT alone sets — is
 **pre-registered before any run**, exactly like the benchmark predictions
-[`benchmarks/GOALS_AND_GRADING.md`](benchmarks/GOALS_AND_GRADING.md) teaches you
+`benchmarks/GOALS_AND_GRADING.md` teaches you
 to read. The full set of
 committed go/no-go thresholds (what counts as GCD paying for itself, what
 counts as fine-tuning working, when the faithfulness panel is allowed to
@@ -341,8 +341,8 @@ missed.
   `W8_miner.md`, and the live judge run `PANEL_SMOKE_2026-07-11.md`
 - **The idea this program extends** — how STJP's core loop already works
   end-to-end, and the vocabulary this guide assumes (protocol, projection,
-  validator, EFSM): [`SETUP.md`](SETUP.md)
+  validator, EFSM): `SETUP.md`
 - **How to read any benchmark table like the ones this program will
   eventually produce** (GCR, confidence intervals, what makes a comparison
-  fair): [`RUN_REPORTS.md`](RUN_REPORTS.md) and
-  [`benchmarks/GOALS_AND_GRADING.md`](benchmarks/GOALS_AND_GRADING.md)
+  fair): `RUN_REPORTS.md` and
+  `benchmarks/GOALS_AND_GRADING.md`

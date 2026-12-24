@@ -2,7 +2,7 @@
 
 How multiparty session types prove agent-system interactions are efficient and cost-saving *before* anything runs, and how monitors derived from local projection enforce that property at runtime — decentralised, no central observer.
 
-This is the technical heart of `AI_verf` (the project's internal codename; the public name is **STJP**, the Session-Typed Judge Panel — see the [README](README.md)). Drafted 2026-05-02. Companions: [`ROADMAP.md`](https://github.com/<anonymized-for-review>/project-repository/blob/main/ROADMAP.md) (architecture and phases; it superseded the earlier `PROPOSAL.md`), [`RESEARCH.md`](https://github.com/<anonymized-for-review>/project-repository/blob/main/RESEARCH.md) (bibliography).
+This is the technical heart of `AI_verf` (the project's internal codename; the public name is **STJP**, the Session-Typed Judge Panel — see the README). Drafted 2026-05-02. Companions: `ROADMAP.md` (architecture and phases; it superseded the earlier `PROPOSAL.md`), `RESEARCH.md` (bibliography).
 
 ---
 
@@ -100,7 +100,7 @@ Hybrid MPST (PACMPL'23) gives compositional guarantees for systems with multiple
 
 Upstream this section derives a per-role runtime monitor from the projected local
 type. This repository is static-only, so the section is not reproduced. See
-[`<anonymized-for-review>/project-repository`](https://github.com/<anonymized-for-review>/project-repository)
+`<anonymized-for-review>/project-repository`
 for it.
 
 ---

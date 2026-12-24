@@ -675,9 +675,9 @@ existing stop-at-valid control. No condition selects the best final judge score.
 The campaign has no training pack, so existing cases are not used as retrieved
 training examples for other variants during this evaluation.
 
-[annotations_all_cases.json](annotations_all_cases.json) expands the four
+annotations_all_cases.json expands the four
 reviewed cases with AI-drafted checklists for the other case configurations.
-[annotation_inventory.json](annotation_inventory.json) records source choices,
+annotation_inventory.json records source choices,
 families, scope and review blockers. Drafts remain drafts. A provisional run
 does not constitute human approval or held-out generalization.
 

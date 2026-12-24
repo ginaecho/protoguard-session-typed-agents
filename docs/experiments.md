@@ -31,7 +31,8 @@ rebuild each number are listed in [Reproduce the paper](reproduce.md).
 
 ## All experiments at a glance
 
-All folders are under [`experiments/`](../experiments/). "Trials" are recorded runs with a model; you
+All folders are under [`experiments/`](../experiments/). Every experiment is on the four benchmarks of the
+paper (SDLC, Finance, AgenticPay, React 18) and on nothing else. "Trials" are recorded runs with a model; you
 can inspect every one of them offline.
 
 | Folder | Experiment | Trials | In the paper |

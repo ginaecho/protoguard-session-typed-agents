@@ -1,7 +1,7 @@
 # Installing and running the new Scribble (nuscr coinductive fork)
 
 How to install the **latest Scribble** — the coinductive nuscr fork at
-[phou/nuscr_coinduction](https://github.com/phou/nuscr_coinduction) (a
+phou/nuscr_coinduction (a
 **private repository**: the link works only for accounts with access; for
 everyone else it shows GitHub's 404 page — use your own fork, e.g.
 `<anonymized-for-review>/nuscr_coinduction`, as described in the CI-artifact route below),
@@ -28,7 +28,7 @@ unscoped GitHub).
 The latest commit of the fork ships a `Dockerfile`, but its `opam install`
 fails without the protobuf depexts (*depexts* are the system-level packages
 opam pulls in through the OS package manager), so the repo carries a wrapper image at
-[tools/nuscr/Dockerfile](../../tools/nuscr/Dockerfile):
+[tools/nuscr/Dockerfile](../tools/nuscr/Dockerfile):
 
 ```bash
 # 1. vendor the fork (git-ignored, like scribble-java/)
@@ -121,15 +121,15 @@ nuscr --fsm=Role@Proto file.nuscr             # CFSM as Graphviz DOT
 `coinductive-full`, and `coinductive-plain`. The coinductive modes project
 recursive receive-merges that stock projection leaves as a bare `rec` or
 rejects outright — this is the concrete win of the fork for the loop-shaped
-cases ([`retry_loop`](https://github.com/<anonymized-for-review>/project-repository/tree/main/experiments/cases/retry_loop),
-[`iterative_polling`](https://github.com/<anonymized-for-review>/project-repository/tree/main/experiments/cases/iterative_polling),
-[`nested_retry`](https://github.com/<anonymized-for-review>/project-repository/tree/main/experiments/cases/nested_retry)).
+cases (`retry_loop`,
+`iterative_polling`,
+`nested_retry`).
 
 Caveats (unchanged from the original integration):
 
 - nuscr is **not** Scribble-compatible; `.scr` files go through the
   `stjp_core/compiler/nuscr_syntax.py` adapter, and nuscr accepts only a
-  fragment (e.g. the [`finance`](https://github.com/<anonymized-for-review>/project-repository/tree/main/experiments/cases/finance) protocol is rejected: "Non tail-recursive
+  fragment (e.g. the `finance` protocol is rejected: "Non tail-recursive
   protocol not implemented"). The harness default therefore stays
   `scribble`; nuscr is opt-in per run.
 - The binary prints `%%VERSION%%` for `--version` (the CI build skips

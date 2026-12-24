@@ -103,11 +103,11 @@ Other files of the experiment:
 
 | Path | Content |
 |---|---|
-| `controllers/<model>/<benchmark>/epNN.py` | The 80 controllers, as the models wrote them |
-| `author_prompt.md`, `author_inputs/` | What the models were given to write a controller |
-| `traces/controller_reviews.jsonl.gz` | For each controller, three readings of its source against the eight obligations in `controller_checklist.json` |
-| `traces/superseded_token_limit.jsonl.gz` | 80 first runs that stopped on a token limit. They were run again without the limit and are not part of the results |
-| `trials.csv` | One row per trial; see [The grade files](#the-grade-files) |
+| `experiments/fsm/controllers/<model>/<benchmark>/epNN.py` | The 80 controllers, as the models wrote them |
+| `experiments/fsm/author_prompt.md`, `experiments/fsm/author_inputs/` | What the models were given to write a controller |
+| `experiments/fsm/traces/controller_reviews.jsonl.gz` | For each controller, three readings of its source against the eight obligations in `controller_checklist.json` |
+| `experiments/fsm/traces/superseded_token_limit.jsonl.gz` | 80 first runs that stopped on a token limit. They were run again without the limit and are not part of the results |
+| `experiments/fsm/trials.csv` | One row per trial; see [The grade files](#the-grade-files) |
 
 ## C1-MAF and C1-LangGraph
 
@@ -171,7 +171,7 @@ experiment wrote, unchanged, one line per folder in the file-bundle layout:
 
 Some of these files name folders as they were on the machine that ran the experiment.
 
-`experiments/stjp_artifact/` is the artifact submitted with the paper, unchanged. Its `evidence/` folder holds
+`experiments/stjp_artifact/` is the artifact submitted with the paper, reduced to the four benchmarks. Its `evidence/` folder holds
 the main-evaluation records as first released; the records in `main_evaluation/traces/` are the same with
 the seconds of every trial and the attempts of AgenticPay added.
 

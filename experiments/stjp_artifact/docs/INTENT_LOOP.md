@@ -16,22 +16,22 @@ It keeps final annotations separate from the translator's understanding and
 repair feedback. Its four source-linked case families await annotation approval;
 its synthetic smoke is not evidence of measured model improvement.
 
-**Terms on this page.** [intent](reference/GLOSSARY.md#intent) ·
-[protocol](reference/GLOSSARY.md#protocol) ·
-[global protocol](reference/GLOSSARY.md#global-protocol) ·
-[Scribble](reference/GLOSSARY.md#scribble) ·
-[role](reference/GLOSSARY.md#role) ·
-[label](reference/GLOSSARY.md#label) ·
-[payload](reference/GLOSSARY.md#payload) ·
-[refinement](reference/GLOSSARY.md#refinement) ·
-[sidecar file](reference/GLOSSARY.md#sidecar-file) ·
-[deadlock](reference/GLOSSARY.md#deadlock) ·
-[verdict](reference/GLOSSARY.md#verdict) ·
-[round](reference/GLOSSARY.md#round) ·
-[goal](reference/GLOSSARY.md#goal) ·
-[gold](reference/GLOSSARY.md#gold) ·
-[MPST](reference/GLOSSARY.md#mpst) ·
-[SFT](reference/GLOSSARY.md#sft)
+**Terms on this page.** [intent](../../../docs/glossary.md) ·
+[protocol](../../../docs/glossary.md) ·
+[global protocol](../../../docs/glossary.md) ·
+[Scribble](../../../docs/glossary.md) ·
+[role](../../../docs/glossary.md) ·
+[label](../../../docs/glossary.md) ·
+[payload](../../../docs/glossary.md) ·
+[refinement](../../../docs/glossary.md) ·
+[sidecar file](../../../docs/glossary.md) ·
+[deadlock](../../../docs/glossary.md) ·
+[verdict](../../../docs/glossary.md) ·
+[round](../../../docs/glossary.md) ·
+[goal](../../../docs/glossary.md) ·
+[gold](../../../docs/glossary.md) ·
+[MPST](../../../docs/glossary.md) ·
+[SFT](../../../docs/glossary.md)
 
 ---
 
