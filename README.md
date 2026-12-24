@@ -2,6 +2,11 @@
 
 **Safe and token-efficient LLM agent interaction through formal protocols.**
 
+<p align="center">
+  <img src="assets/protoguard_governance_loop.gif" width="900"
+       alt="ProtoGuard coordinates three agents, two processes and two tools. The gate blocks attempts to deliver a result before the checks and the approval are done.">
+</p>
+
 ProtoGuard checks how a team of LLM agents works together before it runs, and enforces it while it
 runs. An LLM drafts a global protocol. nuScr validates it and projects one local contract for each
 role. At run time, plain code does the rest: a **monitor** follows every contract, a **gate** stops
@@ -17,6 +22,17 @@ This repository holds the code, the benchmarks and the recorded trials of the [p
 | [`experiments/`](experiments/) | Every experiment, its recorded trials, and the scripts that rebuild the tables |
 | [`plugins/`](plugins/) | ProtoGuard for Claude Code, GitHub Copilot and Microsoft Agent Framework |
 | [`examples/`](examples/refund/) | A small team to copy for your own |
+
+## How it works
+
+![A global protocol is validated and projected into one local contract per role. At run time the scheduler picks a role that may send, the gate checks its proposal against the contracts, and only an accepted message is delivered. Access to real tools needs its own authorization.](assets/runtime-governance.svg)
+
+1. **Before the run**, nuScr validates the global protocol and projects one contract for each role.
+2. **During the run**, the scheduler picks a role that may send, and the gate tests its proposal on a
+   copy of the state. An accepted message is delivered. A rejected one changes nothing, and the role
+   reads why.
+3. **Real tools need their own permission.** The protocol says when a tool may be asked. It does not
+   grant access to the tool's data.
 
 ## Quick start
 

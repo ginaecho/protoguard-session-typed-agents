@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" role="img" aria-labelledby="title description">
+  <title id="title">ProtoGuard: local contracts, runtime gates, scheduling and tool authorization</title>
+  <desc id="description">Static validation produces a complete local type and executable finite-state machine for each role. The scheduler selects roles with enabled sends. Each proposed sender, receiver, label and value passes through the local monitors before admission. Rejected interactions do not advance committed state. Accepted interactions update the trace and the next frontier. Tool and data access additionally require trusted adapters, credentials and resource permissions. A model-written authorization flag is not permission.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#13707e"/></marker>
+    <marker id="reject-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #203143; }
+      .title { font-size: 28px; font-weight: 700; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; }
+      .code { font-family: Consolas, "Courier New", monospace; font-size: 16px; }
+      .muted { fill: #536577; }
+      .wire { fill: none; stroke: #13707e; stroke-width: 2; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #13707e; stroke-width: 2; }
+      .panel { fill: #fff; stroke: #cbd9e2; stroke-width: 1.5; }
+      .state { fill: #fff; stroke: #13707e; stroke-width: 1.7; }
+      .bad { fill: #b42318; }
+    </style>
+  </defs>
+  <rect width="1200" height="1100" fill="#fff"/>
+  <text x="40" y="42" class="title">ProtoGuard governs interactions</text>
+  <text x="40" y="70" class="body muted">One validated rulebook becomes local code. Runtime code checks every proposed interaction.</text>
+
+  <rect x="20" y="90" width="1160" height="315" rx="14" fill="#f3f8fc" stroke="#d4e2eb"/>
+  <text x="40" y="125" class="heading">1. Static validation and projection</text>
+  <rect x="40" y="150" width="260" height="200" rx="10" class="panel"/>
+  <text x="60" y="182" class="heading">Global protocol</text>
+  <text x="60" y="215" class="code">Query(query: String)</text>
+  <text x="60" y="240" class="code">  Analyst -&gt; Database;</text>
+  <text x="60" y="275" class="code">Rows(content: String)</text>
+  <text x="60" y="300" class="code">  Database -&gt; Analyst;</text>
+  <text x="60" y="333" class="small muted">Schematic global rulebook</text>
+  <path d="M302 245H325V140H965" class="branch"/>
+  <path d="M545 140V148" class="wire"/>
+  <path d="M965 140V148" class="wire"/>
+
+  <rect x="350" y="150" width="390" height="200" rx="10" class="panel"/>
+  <text x="370" y="182" class="heading">Analyst: complete local contract</text>
+  <text x="370" y="212" class="code">Query(query: String) to Database;</text>
+  <text x="370" y="237" class="code">Rows(content: String) from Database;</text>
+  <text x="370" y="262" class="code">end</text>
+  <circle cx="395" cy="310" r="18" class="state"/>
+  <circle cx="520" cy="310" r="18" class="state"/>
+  <circle cx="665" cy="310" r="18" class="state"/>
+  <circle cx="665" cy="310" r="13" class="state"/>
+  <text x="395" y="316" text-anchor="middle" class="small">0</text>
+  <text x="520" y="316" text-anchor="middle" class="small">1</text>
+  <text x="665" y="316" text-anchor="middle" class="small">2</text>
+  <path d="M415 310H498" class="wire"/>
+  <path d="M540 310H643" class="wire"/>
+  <text x="456" y="298" text-anchor="middle" class="small">!Query</text>
+  <text x="590" y="298" text-anchor="middle" class="small">?Rows</text>
+
+  <rect x="770" y="150" width="390" height="200" rx="10" class="panel"/>
+  <text x="790" y="182" class="heading">Database: complete local contract</text>
+  <text x="790" y="212" class="code">Query(query: String) from Analyst;</text>
+  <text x="790" y="237" class="code">Rows(content: String) to Analyst;</text>
+  <text x="790" y="262" class="code">end</text>
+  <circle cx="815" cy="310" r="18" class="state"/>
+  <circle cx="940" cy="310" r="18" class="state"/>
+  <circle cx="1085" cy="310" r="18" class="state"/>
+  <circle cx="1085" cy="310" r="13" class="state"/>
+  <text x="815" y="316" text-anchor="middle" class="small">0</text>
+  <text x="940" y="316" text-anchor="middle" class="small">1</text>
+  <text x="1085" y="316" text-anchor="middle" class="small">2</text>
+  <path d="M835 310H918" class="wire"/>
+  <path d="M960 310H1063" class="wire"/>
+  <text x="875" y="298" text-anchor="middle" class="small">?Query</text>
+  <text x="1010" y="298" text-anchor="middle" class="small">!Rows</text>
+  <path d="M545 351V375H720M965 351V375H720" class="branch"/>
+  <path d="M720 375V487" class="wire"/>
+  <text x="40" y="389" class="small muted">!: send; ?: receive; double circle: end</text>
+  <text x="755" y="435" class="small muted">Full local machines, held in code</text>
+  <text x="40" y="435" class="small muted">EFSM = endpoint finite-state machine</text>
+  <text x="40" y="465" class="heading">2. Runtime verification</text>
+
+  <rect x="40" y="490" width="220" height="180" rx="10" fill="#eaf7f7" stroke="#91c5cc"/>
+  <text x="60" y="524" class="heading">Scheduler</text>
+  <text x="60" y="559" class="body">Reads enabled sends</text>
+  <text x="60" y="587" class="body">Selects next role(s)</text>
+  <text x="60" y="637" class="small muted">Waiting-only roles wait.</text>
+  <path d="M262 575H302" class="wire"/>
+  <rect x="305" y="490" width="220" height="180" rx="10" class="panel"/>
+  <text x="325" y="524" class="heading">Active role</text>
+  <text x="325" y="557" class="body">Proposes an event</text>
+  <text x="320" y="595" class="code">&lt;Analyst, Database,</text>
+  <text x="320" y="620" class="code"> Query, "SELECT..."&gt;</text>
+  <path d="M527 575H567" class="wire"/>
+  <rect x="570" y="490" width="300" height="180" rx="10" fill="#eaf7f7" stroke="#91c5cc"/>
+  <text x="590" y="524" class="heading">Local gates (monitor code)</text>
+  <text x="590" y="557" class="body">Full EFSM + current state</text>
+  <text x="590" y="585" class="body">Sender, receiver and label</text>
+  <text x="590" y="613" class="body">Configured value guards</text>
+  <text x="590" y="645" class="small muted">Probe, then commit only on pass</text>
+  <path d="M872 575H912" class="wire"/>
+  <rect x="915" y="490" width="245" height="180" rx="10" fill="#eef8ef" stroke="#a7cbb0"/>
+  <text x="935" y="524" class="heading">Admitted interaction</text>
+  <text x="935" y="557" class="small">Buffer/deliver to receiver</text>
+  <text x="935" y="585" class="small">Update state and trace</text>
+  <text x="935" y="635" class="small muted">Tool role? Use its adapter.</text>
+
+  <path d="M1040 672V705H150V672" class="wire"/>
+  <text x="40" y="735" class="small muted">Accepted events update the next enabled frontier.</text>
+  <path d="M720 672V755" fill="none" stroke="#b42318" stroke-width="2" marker-end="url(#reject-arrow)"/>
+  <rect x="570" y="758" width="300" height="66" rx="10" fill="#fff1ef" stroke="#e5b3ac"/>
+  <text x="590" y="785" class="heading bad">Rejected interaction</text>
+  <text x="590" y="810" class="small bad">No delivery. State unchanged.</text>
+
+  <rect x="20" y="850" width="1160" height="230" rx="14" fill="#fffaf0" stroke="#e4d6ae"/>
+  <text x="40" y="884" class="heading">3. Tool/data access also needs real authorization</text>
+  <text x="40" y="913" class="small">Preflight checks access before the run. The resource also enforces permissions on each real request.</text>
+  <rect x="40" y="936" width="245" height="94" rx="10" class="panel"/>
+  <text x="60" y="966" class="body">Admitted tool request</text>
+  <text x="60" y="996" class="small muted">Interaction is permitted.</text>
+  <path d="M287 980H342" class="wire"/>
+  <rect x="345" y="936" width="355" height="94" rx="10" class="panel"/>
+  <text x="365" y="966" class="body">Trusted adapter + credentials</text>
+  <text x="365" y="996" class="small muted">Resource identity and permission policy</text>
+  <path d="M702 980H767" class="wire"/>
+  <rect x="770" y="936" width="220" height="94" rx="10" class="panel"/>
+  <text x="790" y="966" class="body">Resource policy check</text>
+  <text x="790" y="996" class="small">Allow: execute request</text>
+  <path d="M992 980H1037" fill="none" stroke="#b42318" stroke-width="2" marker-end="url(#reject-arrow)"/>
+  <text x="999" y="964" class="small bad">deny</text>
+  <rect x="1040" y="936" width="120" height="94" rx="10" fill="#fff1ef" stroke="#e5b3ac"/>
+  <text x="1055" y="966" class="body bad">Denied</text>
+  <text x="1055" y="996" class="small bad">No access</text>
+  <text x="40" y="1062" class="body bad">A model-written authorized=true is not a permission grant.</text>
+</svg>
