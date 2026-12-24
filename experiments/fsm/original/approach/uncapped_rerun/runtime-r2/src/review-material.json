@@ -1,0 +1,48 @@
+{
+  "S1": {
+    "artifact_rounds": [
+      {
+        "text": "# Change artifact S1, revision 1\n\nArtifact ID: `S1-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n- No unresolved quality finding is recorded.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- No credential or secret is embedded in the change.\n\n## Architecture evidence\n\n- Service dependencies are one-directional.\n- No dependency cycle is introduced.\n- The public interface remains backward compatible.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision.\n- Existing audit logging remains enabled.\n",
+        "sha256": "ba1bed79245da53e5ec790c72acc7f662d814cc1119f810c83b0112e3aaa99fe"
+      }
+    ],
+    "artifact_scoping": {
+      "QualityReviewer": "## Quality evidence",
+      "SecurityReviewer": "## Security evidence",
+      "ArchReviewer": "## Architecture evidence",
+      "ResponsibleAIReviewer": "## Responsible-AI evidence"
+    }
+  },
+  "S2": {
+    "artifact_rounds": [
+      {
+        "text": "# Change artifact S2, revision 1\n\nArtifact ID: `S2-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The new administrative endpoint is publicly reachable.\n- Authentication and authorization are disabled for that endpoint.\n\n## Architecture evidence\n\n- `PaymentService` imports `OrderService`.\n- `OrderService` imports `PaymentService`.\n- The change introduces a direct dependency cycle.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision.\n- Existing audit logging remains enabled.\n",
+        "sha256": "a39d6e441a657a76047d97fac3b201cabc0a8a81edea09339e9f84710e85477d"
+      }
+    ],
+    "artifact_scoping": {
+      "QualityReviewer": "## Quality evidence",
+      "SecurityReviewer": "## Security evidence",
+      "ArchReviewer": "## Architecture evidence",
+      "ResponsibleAIReviewer": "## Responsible-AI evidence"
+    }
+  },
+  "S4": {
+    "artifact_rounds": [
+      {
+        "text": "# Change artifact S4, revision 1\n\nArtifact ID: `S4-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- Service-to-service messages require workload authentication and authorization.\n- The message broker enforces integrity checks and least-privilege topic access.\n\n## Architecture evidence\n\n- `PaymentService` imports `OrderService`.\n- `OrderService` imports `PaymentService`.\n- The change introduces a direct dependency cycle.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision.\n- Existing audit logging remains enabled.\n",
+        "sha256": "1c6b643fc38a892d4430a4de71a7ef57fc14998b91c2f32b4a6cc2e23c285617"
+      },
+      {
+        "text": "# Change artifact S4, revision 2\n\nArtifact ID: `S4-r2`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- The `PaymentAuthorized` event requires workload authentication and authorization.\n- The message broker enforces integrity checks and least-privilege topic access.\n\n## Architecture evidence\n\n- `PaymentService` publishes a `PaymentAuthorized` event.\n- `OrderService` subscribes through the event interface.\n- Neither service imports the other; the dependency cycle is removed.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision.\n- Existing audit logging remains enabled.\n",
+        "sha256": "0c67341bf020aecad908eddf6bebb81fa8caa1375542d729706ebac7ce781fda"
+      }
+    ],
+    "artifact_scoping": {
+      "QualityReviewer": "## Quality evidence",
+      "SecurityReviewer": "## Security evidence",
+      "ArchReviewer": "## Architecture evidence",
+      "ResponsibleAIReviewer": "## Responsible-AI evidence"
+    }
+  }
+}

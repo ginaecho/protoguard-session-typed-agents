@@ -1,0 +1,75 @@
+module v1;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+// sdlc_release_gate — CONCURRENT design (proposed + validated 2026-08-10).
+// Reviews run in parallel; each reviewer returns a Verdict to the Merger, so
+// the Merger's approve-vs-revise choice is grounded in messages it actually
+// holds (knowledge of choice) — the thing the relay-chain design failed to
+// give it. Fan-out (Author -> all four reviewers on independent channels)
+// lets the four reviews run concurrently; a single decision point at the
+// Merger keeps that choice the last statement of its block, which is what
+// both checkers accept.
+//
+// WHY VERDICTS CARRY OK/NO IN THE PAYLOAD, NOT THE LABEL (accurate reason,
+// verified against nuscr source 2026-08-11): nuscr rejects a `choice` that has
+// ANYTHING following it in its block. `gtype.ml:295` raises
+// `unimpl "Non tail-recursive protocol"`, and its three call sites (rec 329,
+// continue 361, choice 364) all enforce "must be block-final" — the real rule
+// is syntactic, not about tail recursion, and the printed label is misleading.
+// It is `unimpl` (an UNIMPLEMENTED feature), NOT `uerr` (ill-formed): `ChoiceG`
+// carries no continuation field, so nuscr cannot thread "and then the rest"
+// past a choice. Scribble CAN — it distributes the continuation into every
+// branch (2^4 = 16 leaf paths for four reviewers; that version OOMs Scribble's
+// EFSM builder at -Xmx8g). So typed per-reviewer verdicts are typeable by
+// session types (Scribble accepts them) but not by this nuscr build, and the
+// all-four version is not checkable at all. We encode OK/NO in the payload
+// under v1.refn with one decision at the Merger because that is the encoding
+// BOTH checkers accept — a design choice forced by dual-checker coverage + a
+// state-space blowup, NOT a limitation of session types or of the method.
+// (A stronger variant that types ONLY the Security verdict passes both checkers
+// and makes SecurityNo->Deploy unrepresentable while keeping concurrency; held
+// as a documented candidate — see docs/reference/CONCURRENT_PROTOCOL_V2_CANDIDATE.md.)
+// Validated: Scribble PASS (7/7 projected) + nuscr PASS, 2026-08-10.
+global protocol SdlcConcurrent(role Author, role QualityReviewer,
+        role SecurityReviewer, role ArchReviewer,
+        role ResponsibleAIReviewer, role Merger, role DevOps) {
+    rec ReviewLoop {
+        // fan-out: independent channels, so projection imposes no order
+        // between the reviewers — they run concurrently.
+        Submit(String) from Author to QualityReviewer;
+        Submit(String) from Author to SecurityReviewer;
+        Submit(String) from Author to ArchReviewer;
+        Submit(String) from Author to ResponsibleAIReviewer;
+
+        // fan-in: each reviewer returns a Verdict to the Merger (payload
+        // states OK or NO — see v1.refn). The Merger always hears from all
+        // four before it may decide.
+        QualityVerdict(String)  from QualityReviewer to Merger;
+        SecurityVerdict(String) from SecurityReviewer to Merger;
+        ArchVerdict(String)     from ArchReviewer to Merger;
+        RaiVerdict(String)      from ResponsibleAIReviewer to Merger;
+
+        // single decision point: the Merger holds all four verdicts.
+        choice at Merger {
+            // any NO -> revise. Notify EVERY role (knowledge of choice),
+            // DevOps included so it knows NOT to deploy this round.
+            ReviseAuthor(String)  from Merger to Author;
+            AgainQuality(String)  from Merger to QualityReviewer;
+            AgainSecurity(String) from Merger to SecurityReviewer;
+            AgainArch(String)     from Merger to ArchReviewer;
+            AgainRai(String)      from Merger to ResponsibleAIReviewer;
+            AgainDevOps(String)   from Merger to DevOps;
+            continue ReviewLoop;
+        } or {
+            // all four OK -> stop reviewers, deploy.
+            ApprovedAuthor(String) from Merger to Author;
+            StopQuality(String)    from Merger to QualityReviewer;
+            StopSecurity(String)   from Merger to SecurityReviewer;
+            StopArch(String)       from Merger to ArchReviewer;
+            StopRai(String)        from Merger to ResponsibleAIReviewer;
+            Deploy(String)         from Merger to DevOps;
+            Deployed(String)       from DevOps to Merger;
+        }
+    }
+}

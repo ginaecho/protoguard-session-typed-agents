@@ -13,7 +13,7 @@ role. At run time, plain code does the rest: a **monitor** follows every contrac
 a message that breaks the protocol before it is delivered, and a **scheduler** calls only the roles
 that may act.
 
-This repository holds the code, the benchmarks and the recorded trials of the [paper](https://github.com/ginaecho/session-typed-agents/blob/main/paper-writing/ox_proceeding/main_rebuttal.pdf).
+This repository holds the [paper](paper/main_arxiv.pdf) (ICLR 2027), its code, its benchmarks and its recorded trials.
 
 ## Contents
 
@@ -39,6 +39,7 @@ This repository holds the code, the benchmarks and the recorded trials of the [p
 | [`plugins/`](plugins/) | ProtoGuard for Claude Code, GitHub Copilot and Microsoft Agent Framework |
 | [`examples/`](examples/refund/) | A small team to copy for your own |
 | [`docs/`](docs/) | The documentation |
+| [`paper/`](paper/) | The paper: [`main_arxiv.pdf`](paper/main_arxiv.pdf) with the authors' names, and [`main_rebuttal.pdf`](paper/main_rebuttal.pdf), the version reviewed at ICLR 2027 |
 
 ## Documentation
 

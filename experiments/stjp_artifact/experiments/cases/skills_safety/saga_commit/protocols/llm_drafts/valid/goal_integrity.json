@@ -1,0 +1,126 @@
+{
+  "case_id": "skills_safety/saga_commit",
+  "checked_at": "2026-08-11T15:42:18.752815+02:00",
+  "failures": [],
+  "goals_sha256": "a8fbb110d02119ed70f324f53062b6c8ea13d4ee3aceee93c626d501b7188525",
+  "goals_yaml": "experiments\\cases\\skills_safety\\saga_commit\\protocols\\llm_drafts\\valid\\goals.yaml",
+  "n_goals": 18,
+  "per_goal": {
+    "G1": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G10": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G11": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G12": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G13": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G14": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G15": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G16": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G17": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G18": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G2": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G3": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G4": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G5": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G6": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G7": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G8": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "G9": {
+      "anchored_in_protocol": true,
+      "satisfied_by_chatter": false,
+      "satisfied_by_real_messages": true,
+      "satisfied_by_refusal": false
+    },
+    "_completeness": {
+      "covered": 18,
+      "success_path_edges": 18,
+      "uncovered": []
+    }
+  },
+  "protocol": "experiments\\cases\\skills_safety\\saga_commit\\protocols\\llm_drafts\\valid\\v1.scr",
+  "schema_version": 1,
+  "verdict": "pass"
+}

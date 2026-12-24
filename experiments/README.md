@@ -25,6 +25,11 @@ table calls a model.
 | [`workflow_translation`](workflow_translation/) | LLM-written workflows as protocols, checked by nuScr | 88 workflows |
 | [`task_correctness`](task_correctness/) | Did a successful trial also end right? | uses `main_evaluation` |
 | [`figure_protocols`](figure_protocols/) | The small protocols behind Figure 1 | none |
+| [`stjp_artifact`](stjp_artifact/) | The artifact submitted with the paper, unchanged: the static tool chain, the drafting and faithfulness pipeline, its test cases and its own analysis scripts | the same main-evaluation records |
+
+Each experiment folder also has an `original/` folder: the scripts, reports and inputs with which the
+experiment was first run and graded, unchanged. They are kept as a record. Their paths refer to the
+place where they were written, so use the commands below to rebuild the results.
 
 [docs/experiments.md](../docs/experiments.md) describes each one: the question, the method and the result.
 
@@ -82,6 +87,6 @@ the settings.
 
 ## More
 
-- C1-MAF and C1-LangGraph are provided as recorded trials with their grades, not as code.
+- C1-MAF and C1-LangGraph are provided as recorded trials with their grades. The scripts that collect and tabulate them are in `maf_langgraph/original/`; the program that ran the two orchestrators is not included.
 - The grades of the baselines come from LLM judges. Each trial holds its `grade.json`.
 - [What is not in this repository](../docs/experiments.md#what-is-not-in-this-repository).

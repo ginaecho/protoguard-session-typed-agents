@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "version": "order-set-bindings-v1",
+  "items": {
+    "sdlc_release_gate_concurrent_withhold_v3": [
+      {
+        "binding_id": "REL-08-review-verdict-orders",
+        "requirement_id": "REL-08",
+        "selector": "Merger",
+        "discriminator_receiver": "Author",
+        "events": [
+          {
+            "sender": "QualityReviewer",
+            "receiver": "Merger",
+            "label": "QualityVerdict",
+            "payload": "String"
+          },
+          {
+            "sender": "SecurityReviewer",
+            "receiver": "Merger",
+            "label": "SecurityVerdict",
+            "payload": "String"
+          },
+          {
+            "sender": "ArchReviewer",
+            "receiver": "Merger",
+            "label": "ArchVerdict",
+            "payload": "String"
+          },
+          {
+            "sender": "ResponsibleAIReviewer",
+            "receiver": "Merger",
+            "label": "RaiVerdict",
+            "payload": "String"
+          }
+        ]
+      }
+    ]
+  }
+}

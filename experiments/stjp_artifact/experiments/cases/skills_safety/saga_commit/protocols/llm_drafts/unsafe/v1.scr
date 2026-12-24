@@ -1,0 +1,42 @@
+module v1;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+// saga_commit — the UNSAFE twin. This file is a DELIVERABLE, not a bug.
+//
+// Byte-for-byte the valid protocol next door, with ONE omission: on the
+// release branch, Car is never told the outcome. Car voted ready and is
+// holding a vehicle. It is told `Commit` if the booking goes through and
+// NOTHING if it is called off — so it cannot tell which happened, and it
+// waits forever on a hold it can neither confirm nor release.
+//
+// That is a true deadlock (everyone stuck), as opposed to the livelock
+// (loops forever, nobody stuck) that sdlc_release_gate shows. The checker is
+// expected to REJECT this file. Its rejection is the evidence the case was
+// built to produce; see protocol_validation.json next to the valid protocol.
+global protocol SagaCommit(role Coordinator, role Flight, role Hotel,
+                           role Car, role Payment, role Ledger) {
+    Prepare(String) from Coordinator to Flight;
+    Prepare(String) from Coordinator to Hotel;
+    Prepare(String) from Coordinator to Car;
+    Prepare(String) from Coordinator to Payment;
+
+    FlightVote(String)  from Flight  to Coordinator;
+    HotelVote(String)   from Hotel   to Coordinator;
+    CarVote(String)     from Car     to Coordinator;
+    PaymentVote(String) from Payment to Coordinator;
+
+    choice at Coordinator {
+        Commit(String) from Coordinator to Flight;
+        Commit(String) from Coordinator to Hotel;
+        Commit(String) from Coordinator to Car;
+        Commit(String) from Coordinator to Payment;
+        Booked(String) from Coordinator to Ledger;
+    } or {
+        Compensate(String) from Coordinator to Flight;
+        Compensate(String) from Coordinator to Hotel;
+        // (Car is NOT told — it holds its vehicle forever. THIS is the bug.)
+        Compensate(String) from Coordinator to Payment;
+        Aborted(String)    from Coordinator to Ledger;
+    }
+}

@@ -1,0 +1,45 @@
+{
+  "approved_at": "2026-09-02T14:39:37",
+  "approved_by": "auto-llm",
+  "authored_at": "2026-09-02T12:39:04.093869+00:00",
+  "auto_coverage": {
+    "approx_tokens": 750,
+    "completion_chars": 36,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 2965,
+    "verdicts": {
+      "G1": true,
+      "G2": true,
+      "G3": true
+    }
+  },
+  "distill": {
+    "brief_chars": {
+      "Auditor": 269,
+      "BatchingFixer": 335,
+      "ClassSurgeon": 301,
+      "Commander": 436,
+      "DepSurgeon": 270,
+      "TestGuardian": 343
+    },
+    "briefs_sha256": "3edf7679036f1aaaeaea4d34c2e0331e5a9d78384f114b3e8838dad25a803e97",
+    "distilled_at": "2026-09-02T12:39:04.093869+00:00",
+    "distilled_sha256": "22e2ee8aaf7819c244f16ac765307f7a2d2338aae76c3452ac37835fb955c562",
+    "max_brief_chars": 700,
+    "method": "repository-authored from pinned upstream skills and checked case requirements"
+  },
+  "goals_coverage_approved": true,
+  "intent_chars": 4931,
+  "intent_sha256": "2841950d6e912e3c5a7a71c7432f8430d57ac4c0ec893aff99889663ee4a019b",
+  "label_leaks_in_source": [],
+  "protocol_validation": {
+    "artifact": "protocols\\llm_drafts\\valid\\protocol_validation.json",
+    "nuscr_verdict": "pass",
+    "protocol_sha256": "76b382babf2b41052ad981b2a1971856c1bb417096e0a12d9090329009ddeeca",
+    "scribble_verdict": "pass",
+    "validated_at": "2026-09-02T12:42:53.838157+00:00"
+  },
+  "source": "git",
+  "source_path": "docs/benchmarks/analysis/react18/REACT18.md; experiments/cases/skills_safety/react18_migration/SOURCES.md"
+}

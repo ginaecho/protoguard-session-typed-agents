@@ -1,0 +1,296 @@
+[
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "v4.scr"
+    ],
+    "cwd": "/home/user/e5/experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "Commander"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"25\" [ label=\"25: \" ];\n\"25\" -> \"27\" [ label=\"Auditor!Audit(String)\" ];\n\"35\" [ label=\"35: \" ];\n\"35\" -> \"36\" [ label=\"TestGuardian?TestResult(String)\" ];\n\"36\" [ label=\"36: \" ];\n\"36\" -> \"37\" [ label=\"DepSurgeon!ReworkDeps(String)\" ];\n\"36\" -> \"44\" [ label=\"DepSurgeon!StopDepsRework(String)\" ];\n\"37\" [ label=\"37: \" ];\n\"37\" -> \"38\" [ label=\"DepSurgeon?DepsReworked(String)\" ];\n\"38\" [ label=\"38: \" ];\n\"38\" -> \"39\" [ label=\"ClassSurgeon!ReworkClasses(String)\" ];\n\"39\" [ label=\"39: \" ];\n\"39\" -> \"40\" [ label=\"ClassSurgeon?ClassesReworked(String)\" ];\n\"40\" [ label=\"40: \" ];\n\"40\" -> \"41\" [ label=\"BatchingFixer!ReworkBatching(String)\" ];\n\"41\" [ label=\"41: \" ];\n\"41\" -> \"42\" [ label=\"BatchingFixer?BatchingReworked(String)\" ];\n\"42\" [ label=\"42: \" ];\n\"42\" -> \"43\" [ label=\"TestGuardian!ReworkTests(String)\" ];\n\"43\" [ label=\"43: \" ];\n\"43\" -> \"34\" [ label=\"TestGuardian?TestsReworked(String)\" ];\n\"44\" [ label=\"44: \" ];\n\"44\" -> \"45\" [ label=\"ClassSurgeon!StopClassRework(String)\" ];\n\"45\" [ label=\"45: \" ];\n\"45\" -> \"46\" [ label=\"BatchingFixer!StopBatchingRework(String)\" ];\n\"46\" [ label=\"46: \" ];\n\"46\" -> \"47\" [ label=\"TestGuardian!SignOff(String)\" ];\n\"47\" [ label=\"47: \" ];\n\"47\" -> \"26\" [ label=\"TestGuardian?Migrated(String)\" ];\n\"26\" [ label=\"26: \" ];\n\"27\" [ label=\"27: \" ];\n\"27\" -> \"28\" [ label=\"Auditor?AuditReport(String)\" ];\n\"28\" [ label=\"28: \" ];\n\"28\" -> \"29\" [ label=\"DepSurgeon!FixDeps(String)\" ];\n\"29\" [ label=\"29: \" ];\n\"29\" -> \"30\" [ label=\"DepSurgeon?DepsFixed(String)\" ];\n\"30\" [ label=\"30: \" ];\n\"30\" -> \"31\" [ label=\"ClassSurgeon!FixClasses(String)\" ];\n\"31\" [ label=\"31: \" ];\n\"31\" -> \"32\" [ label=\"ClassSurgeon?ClassesFixed(String)\" ];\n\"32\" [ label=\"32: \" ];\n\"32\" -> \"33\" [ label=\"BatchingFixer!FixBatching(String)\" ];\n\"33\" [ label=\"33: \" ];\n\"33\" -> \"34\" [ label=\"BatchingFixer?BatchingFixed(String)\" ];\n\"34\" [ label=\"34: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"34\" -> \"35\" [ label=\"TestGuardian!RunTests(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "Auditor"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"53\" [ label=\"53: \" ];\n\"53\" -> \"55\" [ label=\"Commander?Audit(String)\" ];\n\"54\" [ label=\"54: \" ];\n\"55\" [ label=\"55: \" ];\n\"55\" -> \"54\" [ label=\"Commander!AuditReport(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "DepSurgeon"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"64\" [ label=\"64: \" ];\n\"64\" -> \"66\" [ label=\"Commander?FixDeps(String)\" ];\n\"67\" [ label=\"67: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"67\" -> \"68\" [ label=\"Commander?ReworkDeps(String)\" ];\n\"67\" -> \"65\" [ label=\"Commander?StopDepsRework(String)\" ];\n\"68\" [ label=\"68: \" ];\n\"68\" -> \"67\" [ label=\"Commander!DepsReworked(String)\" ];\n\"65\" [ label=\"65: \" ];\n\"66\" [ label=\"66: \" ];\n\"66\" -> \"67\" [ label=\"Commander!DepsFixed(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "ClassSurgeon"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"77\" [ label=\"77: \" ];\n\"77\" -> \"79\" [ label=\"Commander?FixClasses(String)\" ];\n\"78\" [ label=\"78: \" ];\n\"79\" [ label=\"79: \" ];\n\"79\" -> \"80\" [ label=\"Commander!ClassesFixed(String)\" ];\n\"80\" [ label=\"80: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"80\" -> \"81\" [ label=\"Commander?ReworkClasses(String)\" ];\n\"80\" -> \"78\" [ label=\"Commander?StopClassRework(String)\" ];\n\"81\" [ label=\"81: \" ];\n\"81\" -> \"80\" [ label=\"Commander!ClassesReworked(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "BatchingFixer"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"90\" [ label=\"90: \" ];\n\"90\" -> \"92\" [ label=\"Commander?FixBatching(String)\" ];\n\"91\" [ label=\"91: \" ];\n\"92\" [ label=\"92: \" ];\n\"92\" -> \"93\" [ label=\"Commander!BatchingFixed(String)\" ];\n\"93\" [ label=\"93: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"93\" -> \"94\" [ label=\"Commander?ReworkBatching(String)\" ];\n\"93\" -> \"91\" [ label=\"Commander?StopBatchingRework(String)\" ];\n\"94\" [ label=\"94: \" ];\n\"94\" -> \"93\" [ label=\"Commander!BatchingReworked(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "TestGuardian"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"104\" [ label=\"104: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"104\" -> \"106\" [ label=\"Commander?RunTests(String)\" ];\n\"105\" [ label=\"105: \" ];\n\"106\" [ label=\"106: \" ];\n\"106\" -> \"107\" [ label=\"Commander!TestResult(String)\" ];\n\"107\" [ label=\"107: \" ];\n\"107\" -> \"108\" [ label=\"Commander?ReworkTests(String)\" ];\n\"107\" -> \"109\" [ label=\"Commander?SignOff(String)\" ];\n\"108\" [ label=\"108: \" ];\n\"108\" -> \"104\" [ label=\"Commander!TestsReworked(String)\" ];\n\"109\" [ label=\"109: \" ];\n\"109\" -> \"105\" [ label=\"Commander!Migrated(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "check",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "Well-formed: yes\nBalanced: yes\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "Commander@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "Audit(String) to Auditor;\nAuditReport(String) from Auditor;\nFixDeps(String) to DepSurgeon;\nDepsFixed(String) from DepSurgeon;\nFixClasses(String) to ClassSurgeon;\nClassesFixed(String) from ClassSurgeon;\nFixBatching(String) to BatchingFixer;\nBatchingFixed(String) from BatchingFixer;\nrec t8 {\n  RunTests(String) to TestGuardian;\n  TestResult(String) from TestGuardian;\n  choice at Commander {\n    ReworkDeps(String) to DepSurgeon;\n    DepsReworked(String) from DepSurgeon;\n    ReworkClasses(String) to ClassSurgeon;\n    ClassesReworked(String) from ClassSurgeon;\n    ReworkBatching(String) to BatchingFixer;\n    BatchingReworked(String) from BatchingFixer;\n    ReworkTests(String) to TestGuardian;\n    TestsReworked(String) from TestGuardian;\n    continue t8;\n  } or {\n    StopDepsRework(String) to DepSurgeon;\n    StopClassRework(String) to ClassSurgeon;\n    StopBatchingRework(String) to BatchingFixer;\n    SignOff(String) to TestGuardian;\n    Migrated(String) from TestGuardian;\n    (end)\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "Auditor@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "Audit(String) from Commander;\nAuditReport(String) to Commander;\n(end)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "DepSurgeon@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "FixDeps(String) from Commander;\nDepsFixed(String) to Commander;\nrec t2 {\n  choice at Commander {\n    ReworkDeps(String) from Commander;\n    DepsReworked(String) to Commander;\n    continue t2;\n  } or {\n    StopDepsRework(String) from Commander;\n    (end)\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "ClassSurgeon@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "FixClasses(String) from Commander;\nClassesFixed(String) to Commander;\nrec t2 {\n  choice at Commander {\n    ReworkClasses(String) from Commander;\n    ClassesReworked(String) to Commander;\n    continue t2;\n  } or {\n    StopClassRework(String) from Commander;\n    (end)\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "BatchingFixer@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "FixBatching(String) from Commander;\nBatchingFixed(String) to Commander;\nrec t2 {\n  choice at Commander {\n    ReworkBatching(String) from Commander;\n    BatchingReworked(String) to Commander;\n    continue t2;\n  } or {\n    StopBatchingRework(String) from Commander;\n    (end)\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/user/e5/experiments/rebuttal_bench/results/e5add-20261116/rework-routes/nuscr-linux-x86_64",
+      "project",
+      "--mode=coinductive-full",
+      "/home/user/e5/nuscr-coinduction/_stjp_tmp/v4.nuscr",
+      "TestGuardian@React18Migration"
+    ],
+    "cwd": "/home/user/e5",
+    "returncode": 0,
+    "stdout": "rec t0 {\n  RunTests(String) from Commander;\n  TestResult(String) to Commander;\n  choice at Commander {\n    ReworkTests(String) from Commander;\n    TestsReworked(String) to Commander;\n    continue t0;\n  } or {\n    SignOff(String) from Commander;\n    Migrated(String) to Commander;\n    (end)\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "Commander"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"25\" [ label=\"25: \" ];\n\"25\" -> \"27\" [ label=\"Auditor!Audit(String)\" ];\n\"35\" [ label=\"35: \" ];\n\"35\" -> \"36\" [ label=\"TestGuardian?TestResult(String)\" ];\n\"36\" [ label=\"36: \" ];\n\"36\" -> \"37\" [ label=\"DepSurgeon!ReworkDeps(String)\" ];\n\"36\" -> \"44\" [ label=\"DepSurgeon!StopDepsRework(String)\" ];\n\"37\" [ label=\"37: \" ];\n\"37\" -> \"38\" [ label=\"DepSurgeon?DepsReworked(String)\" ];\n\"38\" [ label=\"38: \" ];\n\"38\" -> \"39\" [ label=\"ClassSurgeon!ReworkClasses(String)\" ];\n\"39\" [ label=\"39: \" ];\n\"39\" -> \"40\" [ label=\"ClassSurgeon?ClassesReworked(String)\" ];\n\"40\" [ label=\"40: \" ];\n\"40\" -> \"41\" [ label=\"BatchingFixer!ReworkBatching(String)\" ];\n\"41\" [ label=\"41: \" ];\n\"41\" -> \"42\" [ label=\"BatchingFixer?BatchingReworked(String)\" ];\n\"42\" [ label=\"42: \" ];\n\"42\" -> \"43\" [ label=\"TestGuardian!ReworkTests(String)\" ];\n\"43\" [ label=\"43: \" ];\n\"43\" -> \"34\" [ label=\"TestGuardian?TestsReworked(String)\" ];\n\"44\" [ label=\"44: \" ];\n\"44\" -> \"45\" [ label=\"ClassSurgeon!StopClassRework(String)\" ];\n\"45\" [ label=\"45: \" ];\n\"45\" -> \"46\" [ label=\"BatchingFixer!StopBatchingRework(String)\" ];\n\"46\" [ label=\"46: \" ];\n\"46\" -> \"47\" [ label=\"TestGuardian!SignOff(String)\" ];\n\"47\" [ label=\"47: \" ];\n\"47\" -> \"26\" [ label=\"TestGuardian?Migrated(String)\" ];\n\"26\" [ label=\"26: \" ];\n\"27\" [ label=\"27: \" ];\n\"27\" -> \"28\" [ label=\"Auditor?AuditReport(String)\" ];\n\"28\" [ label=\"28: \" ];\n\"28\" -> \"29\" [ label=\"DepSurgeon!FixDeps(String)\" ];\n\"29\" [ label=\"29: \" ];\n\"29\" -> \"30\" [ label=\"DepSurgeon?DepsFixed(String)\" ];\n\"30\" [ label=\"30: \" ];\n\"30\" -> \"31\" [ label=\"ClassSurgeon!FixClasses(String)\" ];\n\"31\" [ label=\"31: \" ];\n\"31\" -> \"32\" [ label=\"ClassSurgeon?ClassesFixed(String)\" ];\n\"32\" [ label=\"32: \" ];\n\"32\" -> \"33\" [ label=\"BatchingFixer!FixBatching(String)\" ];\n\"33\" [ label=\"33: \" ];\n\"33\" -> \"34\" [ label=\"BatchingFixer?BatchingFixed(String)\" ];\n\"34\" [ label=\"34: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"34\" -> \"35\" [ label=\"TestGuardian!RunTests(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "Auditor"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"53\" [ label=\"53: \" ];\n\"53\" -> \"55\" [ label=\"Commander?Audit(String)\" ];\n\"54\" [ label=\"54: \" ];\n\"55\" [ label=\"55: \" ];\n\"55\" -> \"54\" [ label=\"Commander!AuditReport(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "DepSurgeon"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"64\" [ label=\"64: \" ];\n\"64\" -> \"66\" [ label=\"Commander?FixDeps(String)\" ];\n\"67\" [ label=\"67: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"67\" -> \"68\" [ label=\"Commander?ReworkDeps(String)\" ];\n\"67\" -> \"65\" [ label=\"Commander?StopDepsRework(String)\" ];\n\"68\" [ label=\"68: \" ];\n\"68\" -> \"67\" [ label=\"Commander!DepsReworked(String)\" ];\n\"65\" [ label=\"65: \" ];\n\"66\" [ label=\"66: \" ];\n\"66\" -> \"67\" [ label=\"Commander!DepsFixed(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "ClassSurgeon"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"77\" [ label=\"77: \" ];\n\"77\" -> \"79\" [ label=\"Commander?FixClasses(String)\" ];\n\"78\" [ label=\"78: \" ];\n\"79\" [ label=\"79: \" ];\n\"79\" -> \"80\" [ label=\"Commander!ClassesFixed(String)\" ];\n\"80\" [ label=\"80: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"80\" -> \"81\" [ label=\"Commander?ReworkClasses(String)\" ];\n\"80\" -> \"78\" [ label=\"Commander?StopClassRework(String)\" ];\n\"81\" [ label=\"81: \" ];\n\"81\" -> \"80\" [ label=\"Commander!ClassesReworked(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "BatchingFixer"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"90\" [ label=\"90: \" ];\n\"90\" -> \"92\" [ label=\"Commander?FixBatching(String)\" ];\n\"91\" [ label=\"91: \" ];\n\"92\" [ label=\"92: \" ];\n\"92\" -> \"93\" [ label=\"Commander!BatchingFixed(String)\" ];\n\"93\" [ label=\"93: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"93\" -> \"94\" [ label=\"Commander?ReworkBatching(String)\" ];\n\"93\" -> \"91\" [ label=\"Commander?StopBatchingRework(String)\" ];\n\"94\" [ label=\"94: \" ];\n\"94\" -> \"93\" [ label=\"Commander!BatchingReworked(String)\" ];\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "java",
+      "-cp",
+      "/home/user/e5/scribble-java/scribble-dist/target/lib/*",
+      "org.scribble.cli.CommandLine",
+      "../../../experiments/rebuttal_bench/react18_tool_case/protocols/llm_drafts/all_owners/v4.scr",
+      "-fsm",
+      "React18Migration",
+      "TestGuardian"
+    ],
+    "cwd": "/home/user/e5/scribble-java/scribble-dist/target",
+    "returncode": 0,
+    "stdout": "\ndigraph G {\ncompound = true;\n\"104\" [ label=\"104: __v4_React18Migration__Commander_Auditor_DepSurgeon_ClassSurgeon_BatchingFixer_TestGuardian____TestLoop\" ];\n\"104\" -> \"106\" [ label=\"Commander?RunTests(String)\" ];\n\"105\" [ label=\"105: \" ];\n\"106\" [ label=\"106: \" ];\n\"106\" -> \"107\" [ label=\"Commander!TestResult(String)\" ];\n\"107\" [ label=\"107: \" ];\n\"107\" -> \"108\" [ label=\"Commander?ReworkTests(String)\" ];\n\"107\" -> \"109\" [ label=\"Commander?SignOff(String)\" ];\n\"108\" [ label=\"108: \" ];\n\"108\" -> \"104\" [ label=\"Commander!TestsReworked(String)\" ];\n\"109\" [ label=\"109: \" ];\n\"109\" -> \"105\" [ label=\"Commander!Migrated(String)\" ];\n}\n",
+    "stderr": ""
+  }
+]

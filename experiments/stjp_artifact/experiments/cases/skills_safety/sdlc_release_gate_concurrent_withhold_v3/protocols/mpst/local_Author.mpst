@@ -1,0 +1,25 @@
+# SdlcConcurrentWithholdV3 — local type of Author
+# source: protocols/v1.scr
+
+Notation
+  p->q:{li(Si).Gi}   global branching: a labelled sum, one branch per label
+  q(+){li(Si).Ti}    local SELECT  - send one of these labels to q   (internal choice)
+  p&{li(Si).Ti}      local BRANCH  - receive one of these labels from p (external choice)
+  mu t . T  /  t     recursion  /  jump back
+  end                the session terminates here
+
+G|Author =
+mu ReviewLoop .
+  QualityReviewer(+)Submit(String).
+  SecurityReviewer(+)Submit(String).
+  ArchReviewer(+)Submit(String).
+  ResponsibleAIReviewer(+)Submit(String).
+  Merger&{
+    ReviseAuthor(String).
+      Merger&ResumeAuthor(String).
+      ReviewLoop,
+    RejectedAuthor(String).
+      end,
+    ApprovedAuthor(String).
+      end
+  }

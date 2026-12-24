@@ -1,0 +1,62 @@
+module v1;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+// sdlc_release_gate — CONCURRENT design (proposed + validated 2026-08-10).
+// Reviews run in parallel; each reviewer returns a Verdict to the Merger, so
+// the Merger's approve-vs-revise choice is grounded in messages it actually
+// holds (knowledge of choice) — the thing the relay-chain design failed to
+// give it. Fan-out (Author -> all four reviewers on independent channels)
+// lets the four reviews run concurrently; a single decision point at the
+// Merger keeps the loop tail-recursive so BOTH checkers accept it.
+//
+// WHY VERDICTS CARRY OK/NO IN THE PAYLOAD, NOT THE LABEL: a typed
+// choice at Reviewer { Ok } or { No } inside the loop is well-formed for
+// Scribble but REJECTED by this nuscr build ("Non tail-recursive protocol is
+// not implemented") — nuscr supports only the single loop-carrying choice
+// (the Merger's). So the ok/no distinction moves to the payload, guarded by
+// v1.refn, and the STRUCTURAL fix survives: the Merger receives all four
+// verdicts before it can reach any decision state. Validated: Scribble PASS
+// (7/7 projected) + nuscr PASS, 2026-08-10.
+global protocol SdlcConcurrent(role Author, role QualityReviewer,
+        role SecurityReviewer, role ArchReviewer,
+        role ResponsibleAIReviewer, role Merger, role DevOps) {
+    rec ReviewLoop {
+        // fan-out: independent channels, so projection imposes no order
+        // between the reviewers — they run concurrently.
+        Submit(String) from Author to QualityReviewer;
+        Submit(String) from Author to SecurityReviewer;
+        Submit(String) from Author to ArchReviewer;
+        Submit(String) from Author to ResponsibleAIReviewer;
+
+        // fan-in: each reviewer returns a Verdict to the Merger (payload
+        // states OK or NO — see v1.refn). The Merger always hears from all
+        // four before it may decide.
+        QualityVerdict(String)  from QualityReviewer to Merger;
+        SecurityVerdict(String) from SecurityReviewer to Merger;
+        ArchVerdict(String)     from ArchReviewer to Merger;
+        RaiVerdict(String)      from ResponsibleAIReviewer to Merger;
+
+        // single decision point: the Merger holds all four verdicts.
+        choice at Merger {
+            // any NO -> revise. Notify EVERY role (knowledge of choice),
+            // DevOps included so it knows NOT to deploy this round.
+            ReviseAuthor(String)  from Merger to Author;
+            AgainQuality(String)  from Merger to QualityReviewer;
+            AgainSecurity(String) from Merger to SecurityReviewer;
+            AgainArch(String)     from Merger to ArchReviewer;
+            AgainRai(String)      from Merger to ResponsibleAIReviewer;
+            AgainDevOps(String)   from Merger to DevOps;
+            continue ReviewLoop;
+        } or {
+            // all four OK -> stop reviewers, deploy.
+            ApprovedAuthor(String) from Merger to Author;
+            StopQuality(String)    from Merger to QualityReviewer;
+            StopSecurity(String)   from Merger to SecurityReviewer;
+            StopArch(String)       from Merger to ArchReviewer;
+            StopRai(String)        from Merger to ResponsibleAIReviewer;
+            Deploy(String)         from Merger to DevOps;
+            Deployed(String)       from DevOps to Merger;
+        }
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "original": "../original",
+  "prices": "../price-snapshot.json",
+  "validator": "../shared_validator.py"
+}

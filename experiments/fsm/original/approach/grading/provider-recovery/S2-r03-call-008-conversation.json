@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "route": "/agents/stjp-check-DeepSeek-V4-Flash-192a7d597ce2/endpoint/protocols/openai/conversations/conv_0014563a51223fee00dsk1vU4pk6m7jvgRshuSt0hGVk3PAmgy",
+  "original_call": "results/DeepSeek-V4-Flash/sdlc_release_gate_concurrent_withhold_v3/episode-03/runs/S2-r03/attempt-00/calls/call-008",
+  "response": {
+    "id": "conv_0014563a51223fee00dsk1vU4pk6m7jvgRshuSt0hGVk3PAmgy",
+    "object": "conversation",
+    "metadata": {},
+    "created_at": 1794342926
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "approved_at": "2026-08-05T12:32:11",
+  "approved_by": "auto-llm",
+  "author_meter": {
+    "approx_tokens": 2890,
+    "completion_chars": 9487,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 2073
+  },
+  "author_model": "gpt-5-mini",
+  "authored_at": "2026-08-05T12:31:05",
+  "auto_coverage": {
+    "approx_tokens": 762,
+    "completion_chars": 36,
+    "llm_calls": 1,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 3015,
+    "verdicts": {
+      "G1": true,
+      "G2": true,
+      "G3": true
+    }
+  },
+  "distill": {
+    "approx_tokens": 6375,
+    "brief_chars": {
+      "ArchReviewer": 458,
+      "Author": 669,
+      "DevOps": 518,
+      "Merger": 529,
+      "QualityReviewer": 476,
+      "ResponsibleAIReviewer": 493,
+      "SecurityReviewer": 462
+    },
+    "briefs_sha256": "d6ff49af0dedae771a89808ad50849a8c1a87d69a7599d1fb3a1c341f559b1b1",
+    "completion_chars": 8250,
+    "distilled_at": "2026-08-05T12:31:50",
+    "distilled_sha256": "5b22928d3cf1072ae0e927ccb1b185eefd11072758c67fd07b4ababed570f72a",
+    "llm_calls": 3,
+    "max_brief_chars": 700,
+    "metering_note": "chars/4 approximation; Foundry utility path exposes no usage counts",
+    "prompt_chars": 17251
+  },
+  "goals_coverage_approved": true,
+  "intent_chars": 9943,
+  "intent_sha256": "aa4621ae9da5a034137c0f26cd21b95925a3a5e97aabd0fe9c668d333bb8fa57",
+  "protocol_validation": {
+    "artifact": "protocols\\llm_drafts\\valid\\protocol_validation.json",
+    "nuscr_verdict": "pass",
+    "protocol_sha256": "b5be5cddcebf8a4c46f6e58be6bfcc0534c2a9ffee3b0559815de4b3851d1bad",
+    "scribble_verdict": "pass",
+    "validated_at": "2026-08-10T16:24:43.055274+00:00"
+  },
+  "source": "llm_authored",
+  "revision": {
+    "revised_at": "2026-08-15",
+    "revised_by": "human-directive",
+    "reason": "align intent + briefs with the concurrent protocol (relay-chain language predated the concurrent redesign); prose-only change, roles/goals unchanged"
+  }
+}

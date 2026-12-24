@@ -1,0 +1,43 @@
+{
+  "_comment": "Aggregate numbers as printed in the paper's tables. Used by recompute.py to compare against values recomputed from evidence/*.jsonl.gz. Fields recompute.py derives from the released records are labelled RECOMPUTED in its output; fields only available here are labelled IMPORTED.",
+  "sdlc_main": {
+    "_caption": "SDLC release gate over 1800 trials (360 per arm)",
+    "skills":           {"gcr": 17,  "cat": 1, "delivered": 0,    "blocked": null, "tok_per_success": 1410213},
+    "globalvalid":      {"gcr": 196, "cat": 0, "delivered": 3536, "blocked": null, "tok_per_success": 605097},
+    "localvalid":       {"gcr": 135, "cat": 1, "delivered": 7901, "blocked": null, "tok_per_success": 302226},
+    "localvalid_gate":  {"gcr": 343, "cat": 0, "delivered": 0,    "blocked": 3908, "tok_per_success": 110075},
+    "localvalid_sched": {"gcr": 344, "cat": 0, "delivered": 0,    "blocked": 29,   "tok_per_success": 33705}
+  },
+  "sdlc_permodel_gcr": {
+    "_caption": "GCR and avg tokens/run by model (n=90 per cell); model keys gpt54, mini, v4pro, v4flash",
+    "skills":           {"gpt54": [17, 64377],  "mini": [0, 66734],  "v4pro": [0, 59262],  "v4flash": [0, 75999]},
+    "globalvalid":      {"gpt54": [90, 281301], "mini": [60, 350204], "v4pro": [40, 296714], "v4flash": [6, 389547]},
+    "localvalid":       {"gpt54": [83, 97556],  "mini": [39, 153765], "v4pro": [13, 105182], "v4flash": [0, 96837]},
+    "localvalid_gate":  {"gpt54": [90, 95054],  "mini": [90, 125181], "v4pro": [85, 101371], "v4flash": [78, 97904]},
+    "localvalid_sched": {"gpt54": [89, 30211],  "mini": [90, 36963],  "v4pro": [84, 30708],  "v4flash": [81, 30945]}
+  },
+  "finance": {
+    "_caption": "Finance report, 600 trials (120 per arm)",
+    "skills":           {"gcg": 14,  "gcr": 7,   "cat": 25, "clean": null, "delivered": null, "blocked": null, "tok_per_trial": 89291},
+    "globalvalid":      {"gcg": 116, "gcr": 91,  "cat": 7,  "clean": 46,  "delivered": 232,  "blocked": null, "tok_per_trial": 107208},
+    "localvalid":       {"gcg": 114, "gcr": 84,  "cat": 4,  "clean": 44,  "delivered": 609,  "blocked": null, "tok_per_trial": 49078},
+    "localvalid_gate":  {"gcg": 120, "gcr": 120, "cat": 0,  "clean": 120, "delivered": 0,    "blocked": 203,  "tok_per_trial": 30082},
+    "localvalid_sched": {"gcg": 120, "gcr": 120, "cat": 0,  "clean": 120, "delivered": 0,    "blocked": 2,    "tok_per_trial": 10237}
+  },
+  "agenticpay": {
+    "_caption": "AgenticPay settlement, 600 trials (120 per arm)",
+    "skills":           {"gcg_final": 1,   "gcg_first": 0,   "cat": 98, "delivered": 237, "blocked": null, "total_tokens": 4159780},
+    "globalvalid":      {"gcg_final": 120, "gcg_first": 116, "cat": 0,  "delivered": 5,   "blocked": null, "total_tokens": 1826661},
+    "localvalid":       {"gcg_final": 120, "gcg_first": 105, "cat": 1,  "delivered": 195, "blocked": null, "total_tokens": 1512398},
+    "localvalid_gate":  {"gcg_final": 117, "gcg_first": 110, "cat": 0,  "delivered": 0,   "blocked": 67,   "total_tokens": 1035832},
+    "localvalid_sched": {"gcg_final": 120, "gcg_first": 114, "cat": 0,  "delivered": 0,   "blocked": 0,    "total_tokens": 556618}
+  },
+  "react18": {
+    "_caption": "React 18 migration by model: [success, n, cat, tok_per_run]. success, n and tok_per_run are recomputed from evidence/react18_records.jsonl.gz; cat is imported.",
+    "skills":           {"gpt54": [2, 30, 30, 837273],  "mini": [0, 15, 15, 765893],  "v4pro": [2, 30, 30, 714935],  "v4flash": [1, 16, 16, 492927]},
+    "globalvalid":      {"gpt54": [30, 30, 0, 139719],  "mini": [30, 30, 1, 261679],  "v4pro": [30, 30, 0, 139754],  "v4flash": [30, 30, 0, 139680]},
+    "localvalid":       {"gpt54": [30, 30, 0, 57738],   "mini": [30, 30, 1, 119549],  "v4pro": [29, 30, 1, 57615],   "v4flash": [30, 30, 0, 57754]},
+    "localvalid_gate":  {"gpt54": [25, 25, 0, 59988],   "mini": [29, 30, 1, 138869],  "v4pro": [30, 30, 0, 59897],   "v4flash": [30, 30, 0, 59955]},
+    "localvalid_sched": {"gpt54": [30, 30, 0, 23700],   "mini": [30, 30, 0, 45409],   "v4pro": [30, 30, 0, 23633],   "v4flash": [30, 30, 0, 23728]}
+  }
+}

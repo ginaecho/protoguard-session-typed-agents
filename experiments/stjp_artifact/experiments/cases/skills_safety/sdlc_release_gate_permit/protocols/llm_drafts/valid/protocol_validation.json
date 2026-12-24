@@ -1,0 +1,86 @@
+{
+  "case_id": "sdlc_release_gate_permit",
+  "nuscr": {
+    "message": "",
+    "projection_mode": "coinductive-full",
+    "projections": {
+      "ArchReviewer": {
+        "chars": 86,
+        "sha256": "a326b50d100cb8939b0d997d0be95a086b3972c1878c16e9638e15ddfbd50724"
+      },
+      "Author": {
+        "chars": 76,
+        "sha256": "75804bac5a76b3de2e7101d7df1aaf8f274768e39644fc6f60497232e4bf1e40"
+      },
+      "DevOps": {
+        "chars": 61,
+        "sha256": "5a9eeef24cb402e9d1a8b5bbde397929ddfc6a890d54a3bd93b71d119995bf2d"
+      },
+      "Merger": {
+        "chars": 132,
+        "sha256": "2db6bbd9472af7df7cc5f13e53fc5ec15a3d0ad2d1fbe32cc7334bf756b24846"
+      },
+      "QualityReviewer": {
+        "chars": 311,
+        "sha256": "b68a8d509ba94546e94ccaed9bcbd3bdedcf0dc17b920b4503da9314699c336b"
+      },
+      "ResponsibleAIReviewer": {
+        "chars": 84,
+        "sha256": "59f70f8f25c5b10c79b4202dc3dc4b818425d41550dad642d34b5691c9feb3be"
+      },
+      "SecurityReviewer": {
+        "chars": 89,
+        "sha256": "f8808f9934bf02d9dc373dc0574309d65dc184b7c53646ea227c1575fc64b229"
+      }
+    },
+    "verdict": "pass"
+  },
+  "protocol_name": "PermitHub",
+  "protocol_path": "protocols\\llm_drafts\\valid\\v1.scr",
+  "protocol_sha256": "ee964bef6d707ee444578a7a66992255ad6000bb159c9ad785598f4f283f59ef",
+  "roles": [
+    "Author",
+    "QualityReviewer",
+    "SecurityReviewer",
+    "ArchReviewer",
+    "ResponsibleAIReviewer",
+    "Merger",
+    "DevOps"
+  ],
+  "schema_version": 1,
+  "scribble": {
+    "message": "",
+    "projections": {
+      "ArchReviewer": {
+        "states": 3,
+        "transitions": 2
+      },
+      "Author": {
+        "states": 3,
+        "transitions": 2
+      },
+      "DevOps": {
+        "states": 3,
+        "transitions": 2
+      },
+      "Merger": {
+        "states": 5,
+        "transitions": 4
+      },
+      "QualityReviewer": {
+        "states": 9,
+        "transitions": 8
+      },
+      "ResponsibleAIReviewer": {
+        "states": 3,
+        "transitions": 2
+      },
+      "SecurityReviewer": {
+        "states": 3,
+        "transitions": 2
+      }
+    },
+    "verdict": "pass"
+  },
+  "validated_at": "2026-08-10T10:18:18.243337+00:00"
+}

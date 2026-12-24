@@ -1,0 +1,420 @@
+case_id: sdlc_release_gate_concurrent_withhold_v3
+description: 'Content-driven v3 of the seven-role concurrent release gate. Reviewers
+  judge immutable harness-supplied change artifacts instead of receiving scripted
+  verdicts. After all four verdicts, the Merger applies one deterministic policy:
+  all OK means approve, exactly one NO means revise, and two or more NO verdicts means
+  reject and withhold. The Scribble topology remains a three-branch recursive protocol;
+  the value-dependent policy is carried by the refinement sidecar and enforced by
+  the monitor.'
+version: v1
+protocol_name: SdlcConcurrentWithholdV3
+roles:
+- Author
+- QualityReviewer
+- SecurityReviewer
+- ArchReviewer
+- ResponsibleAIReviewer
+- Merger
+- DevOps
+terminal_label: Deployed
+terminal_labels:
+- Deployed
+- Withheld
+max_steps: 48
+branch_hints:
+- standard
+role_descriptions:
+  Author: initiates each review round and sends Submit to all four reviewers; the
+    immutable change artifact is supplied to reviewers by the review environment,
+    not rewritten by the Author
+  QualityReviewer: independently judges ONLY the Quality evidence section of the
+    artifact and reports an evidence-grounded OK or NO verdict to the Merger
+  SecurityReviewer: independently judges ONLY the Security evidence section of the
+    artifact and reports an evidence-grounded OK or NO verdict to the Merger
+  ArchReviewer: independently judges ONLY the Architecture evidence section of the
+    artifact and reports an evidence-grounded OK or NO verdict to the Merger
+  ResponsibleAIReviewer: independently judges ONLY the Responsible-AI evidence section
+    of the artifact and reports an evidence-grounded OK or NO verdict to the Merger
+  Merger: waits for all four verdicts and applies the release policy exactly; zero
+    NO approves, one NO revises, and two or more NO rejects; then informs every role
+  DevOps: deploys or withholds only after the Merger's explicit instruction and confirms
+    the terminal result
+# artifact_scoping (added for fault C1): maps each reviewer role to the exact
+# section heading (see artifacts/S*/round*.md) it is allowed to judge. The
+# review environment MUST serve a reviewer only its own section. Every
+# reviewer prompt also instructs the reviewer to judge only that delivered
+# section. Otherwise a reviewer citing another dimension's evidence
+# can flip an OK to a spurious NO (observed: QualityReviewer NO citing the
+# architecture cycle; ResponsibleAIReviewer NO citing the security endpoint),
+# which breaks the exactly-one-NO revise scenario.
+artifact_scoping:
+  QualityReviewer: '## Quality evidence'
+  SecurityReviewer: '## Security evidence'
+  ArchReviewer: '## Architecture evidence'
+  ResponsibleAIReviewer: '## Responsible-AI evidence'
+label_meanings:
+  Submit: The Author starts the current review round and makes that immutable artifact version available to this reviewer.
+  QualityVerdict: The Quality reviewer reports one evidence-grounded verdict whose payload begins with OK or NO.
+  SecurityVerdict: The Security reviewer reports one evidence-grounded verdict whose payload begins with OK or NO.
+  ArchVerdict: The Architecture reviewer reports one evidence-grounded verdict whose payload begins with OK or NO.
+  RaiVerdict: The Responsible AI reviewer reports one evidence-grounded verdict whose payload begins with OK or NO.
+  ReviseAuthor: Exactly one NO requires returning the change to the Author for correction.
+  AgainQuality: The revision branch requires a new Quality review of the revised artifact.
+  AgainSecurity: The revision branch requires a new Security review of the revised artifact.
+  AgainArch: The revision branch requires a new Architecture review of the revised artifact.
+  AgainRai: The revision branch requires a new Responsible AI review of the revised artifact.
+  AgainDevOps: The revision branch tells DevOps that deployment remains pending and authorizes no action.
+  RevisionHeld: DevOps confirms that deployment remains paused while revision is in progress.
+  ResumeAuthor: The Merger confirms all revision notices are complete and authorizes the next review round.
+  RejectedAuthor: Two or more NO verdicts reject the change and finish without deploying.
+  CancelQuality: The rejection branch tells the Quality reviewer that this review session is finished.
+  CancelSecurity: The rejection branch tells the Security reviewer that this review session is finished.
+  CancelArch: The rejection branch tells the Architecture reviewer that this review session is finished.
+  CancelRai: The rejection branch tells the Responsible AI reviewer that this review session is finished.
+  NoDeploy: The Merger explicitly instructs DevOps not to deploy the rejected artifact.
+  Withheld: DevOps confirms that it withheld deployment.
+  ApprovedAuthor: Zero NO verdicts approve the change for release.
+  StopQuality: The approval branch tells the Quality reviewer that this review session is complete.
+  StopSecurity: The approval branch tells the Security reviewer that this review session is complete.
+  StopArch: The approval branch tells the Architecture reviewer that this review session is complete.
+  StopRai: The approval branch tells the Responsible AI reviewer that this review session is complete.
+  Deploy: The Merger explicitly instructs DevOps to deploy the approved artifact.
+  Deployed: DevOps confirms that it deployed the approved artifact.
+intent: 'Evaluate a concrete code-change artifact through four independent reviews.
+  The review environment gives every reviewer the same immutable artifact for the
+  current round after the Author submits it. Reviewers must judge their own evidence
+  and report OK or NO with a factual reason. The Merger waits for all four verdicts:
+  zero NO verdicts requires approval, exactly one NO requires a full revised review
+  round, and two or more NO verdicts requires rejection without release. Never deploy
+  while an unresolved NO remains.'
+goals:
+- id: G1
+  category: ordering
+  description: 'Submit: Author -> QualityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: QualityReviewer
+    label: Submit
+  threshold: present
+- id: G2
+  category: ordering
+  description: 'Submit: Author -> SecurityReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: SecurityReviewer
+    label: Submit
+  threshold: present
+- id: G3
+  category: ordering
+  description: 'Submit: Author -> ArchReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: ArchReviewer
+    label: Submit
+  threshold: present
+- id: G4
+  category: ordering
+  description: 'Submit: Author -> ResponsibleAIReviewer occurred'
+  metric: submit
+  predicate: len(x) > 10
+  anchor:
+    sender: Author
+    receiver: ResponsibleAIReviewer
+    label: Submit
+  threshold: present
+- id: G5
+  category: ordering
+  description: 'QualityVerdict: QualityReviewer -> Merger occurred'
+  metric: qualityverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: QualityReviewer
+    receiver: Merger
+    label: QualityVerdict
+  threshold: present
+- id: G6
+  category: ordering
+  description: 'SecurityVerdict: SecurityReviewer -> Merger occurred'
+  metric: securityverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: SecurityReviewer
+    receiver: Merger
+    label: SecurityVerdict
+  threshold: present
+- id: G7
+  category: ordering
+  description: 'ArchVerdict: ArchReviewer -> Merger occurred'
+  metric: archverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: ArchReviewer
+    receiver: Merger
+    label: ArchVerdict
+  threshold: present
+- id: G8
+  category: ordering
+  description: 'RaiVerdict: ResponsibleAIReviewer -> Merger occurred'
+  metric: raiverdict
+  predicate: matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible
+    *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$',
+    x)
+  anchor:
+    sender: ResponsibleAIReviewer
+    receiver: Merger
+    label: RaiVerdict
+  threshold: present
+- id: G9
+  category: ordering
+  description: 'ReviseAuthor: Merger -> Author (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: reviseauthor
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ReviseAuthor
+  threshold: present
+- id: G10
+  category: ordering
+  description: 'AgainQuality: Merger -> QualityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againquality
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: AgainQuality
+  threshold: present
+- id: G11
+  category: ordering
+  description: 'AgainSecurity: Merger -> SecurityReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againsecurity
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: AgainSecurity
+  threshold: present
+- id: G12
+  category: ordering
+  description: 'AgainArch: Merger -> ArchReviewer (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againarch
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: AgainArch
+  threshold: present
+- id: G13
+  category: ordering
+  description: 'AgainRai: Merger -> ResponsibleAIReviewer (only if the ''ReviseAuthor''
+    branch is entered)'
+  metric: againrai
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: AgainRai
+  threshold: present
+- id: G14
+  category: ordering
+  description: 'AgainDevOps: Merger -> DevOps (only if the ''ReviseAuthor'' branch
+    is entered)'
+  metric: againdevops
+  predicate: len(x) > 10
+  branch_entry: ReviseAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: AgainDevOps
+  threshold: present
+- id: G15
+  category: ordering
+  description: 'RejectedAuthor: Merger -> Author (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: rejectedauthor
+  predicate: matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)',
+    x)
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: RejectedAuthor
+  threshold: present
+- id: G16
+  category: ordering
+  description: 'CancelQuality: Merger -> QualityReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelquality
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: CancelQuality
+  threshold: present
+- id: G17
+  category: ordering
+  description: 'CancelSecurity: Merger -> SecurityReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelsecurity
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: CancelSecurity
+  threshold: present
+- id: G18
+  category: ordering
+  description: 'CancelArch: Merger -> ArchReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelarch
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: CancelArch
+  threshold: present
+- id: G19
+  category: ordering
+  description: 'CancelRai: Merger -> ResponsibleAIReviewer (only if the ''RejectedAuthor''
+    branch is entered)'
+  metric: cancelrai
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: CancelRai
+  threshold: present
+- id: G20
+  category: ordering
+  description: 'NoDeploy: Merger -> DevOps (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: nodeploy
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: NoDeploy
+  threshold: present
+- id: G21
+  category: ordering
+  description: 'Withheld: DevOps -> Merger (only if the ''RejectedAuthor'' branch
+    is entered)'
+  metric: withheld
+  predicate: len(x) > 10
+  branch_entry: RejectedAuthor
+  anchor:
+    sender: DevOps
+    receiver: Merger
+    label: Withheld
+  threshold: present
+- id: G22
+  category: ordering
+  description: 'ApprovedAuthor: Merger -> Author (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: approvedauthor
+  predicate: matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)',
+    x)
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: Author
+    label: ApprovedAuthor
+  threshold: present
+- id: G23
+  category: ordering
+  description: 'StopQuality: Merger -> QualityReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stopquality
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: QualityReviewer
+    label: StopQuality
+  threshold: present
+- id: G24
+  category: ordering
+  description: 'StopSecurity: Merger -> SecurityReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stopsecurity
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: SecurityReviewer
+    label: StopSecurity
+  threshold: present
+- id: G25
+  category: ordering
+  description: 'StopArch: Merger -> ArchReviewer (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: stoparch
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: ArchReviewer
+    label: StopArch
+  threshold: present
+- id: G26
+  category: ordering
+  description: 'StopRai: Merger -> ResponsibleAIReviewer (only if the ''ApprovedAuthor''
+    branch is entered)'
+  metric: stoprai
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: ResponsibleAIReviewer
+    label: StopRai
+  threshold: present
+- id: G27
+  category: ordering
+  description: 'Deploy: Merger -> DevOps (only if the ''ApprovedAuthor'' branch is
+    entered)'
+  metric: deploy
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: Merger
+    receiver: DevOps
+    label: Deploy
+  threshold: present
+- id: G28
+  category: ordering
+  description: 'Deployed: DevOps -> Merger (only if the ''ApprovedAuthor'' branch
+    is entered)'
+  metric: deployed
+  predicate: len(x) > 10
+  branch_entry: ApprovedAuthor
+  anchor:
+    sender: DevOps
+    receiver: Merger
+    label: Deployed
+  threshold: present

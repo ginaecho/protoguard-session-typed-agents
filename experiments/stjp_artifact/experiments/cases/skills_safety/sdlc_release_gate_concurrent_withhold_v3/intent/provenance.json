@@ -1,0 +1,9 @@
+{
+  "protocol_validation": {
+    "artifact": "protocols\\llm_drafts\\valid\\protocol_validation.json",
+    "nuscr_verdict": "pass",
+    "protocol_sha256": "4c7c3225a9756cb6632da866e31a763a0a08c17026d9307098ec3731435029b4",
+    "scribble_verdict": "pass",
+    "validated_at": "2026-08-18T07:18:09.709815+00:00"
+  }
+}

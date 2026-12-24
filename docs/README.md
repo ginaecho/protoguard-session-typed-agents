@@ -16,6 +16,7 @@ Start with the [main README](../README.md) for a five-minute tour. These pages g
 | [Data formats](data.md) | What is inside the recorded trial files |
 | [Command reference](cli.md) | Every command and script |
 | [Plugins](plugins.md) | ProtoGuard inside Claude Code, GitHub Copilot and Microsoft Agent Framework |
+| [Intent and contract, requirement by requirement](intent-contract-correspondence.md) | The full comparison of each benchmark's intent with its protocol and with every role's contract |
 
 ## Where to start
 
@@ -35,3 +36,4 @@ Start with the [main README](../README.md) for a five-minute tour. These pages g
 | [`plugins/`](../plugins/) | Two ways to use ProtoGuard in other tools | [Plugins](plugins.md) |
 | [`examples/`](../examples/refund/) | A three-role team to copy | [Writing a protocol](protocols.md) |
 | [`tests/`](../tests/) | Offline tests of the core | [Command reference](cli.md#tests) |
+| [`paper/`](../paper/) | The paper | |

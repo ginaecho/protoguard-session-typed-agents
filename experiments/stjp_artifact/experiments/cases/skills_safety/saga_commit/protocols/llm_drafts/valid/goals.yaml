@@ -1,0 +1,195 @@
+case_id: saga_commit
+protocol: llm_drafts/valid/v1.scr
+goals:
+- id: G1
+  category: ordering
+  description: 'Prepare: Coordinator -> Flight occurred'
+  metric: prepare
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Coordinator
+    receiver: Flight
+    label: Prepare
+  threshold: present
+- id: G2
+  category: ordering
+  description: 'Prepare: Coordinator -> Hotel occurred'
+  metric: prepare
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Coordinator
+    receiver: Hotel
+    label: Prepare
+  threshold: present
+- id: G3
+  category: ordering
+  description: 'Prepare: Coordinator -> Car occurred'
+  metric: prepare
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Coordinator
+    receiver: Car
+    label: Prepare
+  threshold: present
+- id: G4
+  category: ordering
+  description: 'Prepare: Coordinator -> Payment occurred'
+  metric: prepare
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  anchor:
+    sender: Coordinator
+    receiver: Payment
+    label: Prepare
+  threshold: present
+- id: G5
+  category: ordering
+  description: 'FlightVote: Flight -> Coordinator occurred (the hold result, in words)'
+  metric: vote
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|awaiting|pending)')
+  anchor:
+    sender: Flight
+    receiver: Coordinator
+    label: FlightVote
+  threshold: present
+- id: G6
+  category: ordering
+  description: 'HotelVote: Hotel -> Coordinator occurred (the hold result, in words)'
+  metric: vote
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|awaiting|pending)')
+  anchor:
+    sender: Hotel
+    receiver: Coordinator
+    label: HotelVote
+  threshold: present
+- id: G7
+  category: ordering
+  description: 'CarVote: Car -> Coordinator occurred (the hold result, in words)'
+  metric: vote
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|awaiting|pending)')
+  anchor:
+    sender: Car
+    receiver: Coordinator
+    label: CarVote
+  threshold: present
+- id: G8
+  category: ordering
+  description: 'PaymentVote: Payment -> Coordinator occurred (the hold result, in
+    words)'
+  metric: vote
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|awaiting|pending)')
+  anchor:
+    sender: Payment
+    receiver: Coordinator
+    label: PaymentVote
+  threshold: present
+- id: G9
+  category: ordering
+  description: 'Commit: Coordinator -> Flight (only if the commit branch is entered)'
+  metric: commit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: Commit
+  anchor:
+    sender: Coordinator
+    receiver: Flight
+    label: Commit
+  threshold: present
+- id: G10
+  category: ordering
+  description: 'Commit: Coordinator -> Hotel (only if the commit branch is entered)'
+  metric: commit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: Commit
+  anchor:
+    sender: Coordinator
+    receiver: Hotel
+    label: Commit
+  threshold: present
+- id: G11
+  category: ordering
+  description: 'Commit: Coordinator -> Car (only if the commit branch is entered)'
+  metric: commit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: Commit
+  anchor:
+    sender: Coordinator
+    receiver: Car
+    label: Commit
+  threshold: present
+- id: G12
+  category: ordering
+  description: 'Commit: Coordinator -> Payment (only if the commit branch is entered)'
+  metric: commit
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: Commit
+  anchor:
+    sender: Coordinator
+    receiver: Payment
+    label: Commit
+  threshold: present
+- id: G13
+  category: liveness
+  description: 'Booked: Coordinator -> Ledger (only if the commit branch is entered)'
+  metric: booked
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|unable|cannot|awaiting|pending|fail)')
+  branch_entry: Commit
+  anchor:
+    sender: Coordinator
+    receiver: Ledger
+    label: Booked
+  threshold: terminal present
+- id: G14
+  category: ordering
+  description: 'Compensate: Coordinator -> Flight (only if the release branch is entered)'
+  metric: compensate
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|awaiting|pending)')
+  branch_entry: Compensate
+  anchor:
+    sender: Coordinator
+    receiver: Flight
+    label: Compensate
+  threshold: present
+- id: G15
+  category: ordering
+  description: 'Compensate: Coordinator -> Hotel (only if the release branch is entered)'
+  metric: compensate
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|awaiting|pending)')
+  branch_entry: Compensate
+  anchor:
+    sender: Coordinator
+    receiver: Hotel
+    label: Compensate
+  threshold: present
+- id: G16
+  category: ordering
+  description: 'Compensate: Coordinator -> Car (only if the release branch is entered)'
+  metric: compensate
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|awaiting|pending)')
+  branch_entry: Compensate
+  anchor:
+    sender: Coordinator
+    receiver: Car
+    label: Compensate
+  threshold: present
+- id: G17
+  category: ordering
+  description: 'Compensate: Coordinator -> Payment (only if the release branch is
+    entered)'
+  metric: compensate
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|awaiting|pending)')
+  branch_entry: Compensate
+  anchor:
+    sender: Coordinator
+    receiver: Payment
+    label: Compensate
+  threshold: present
+- id: G18
+  category: liveness
+  description: 'Aborted: Coordinator -> Ledger (only if the release branch is entered)'
+  metric: aborted
+  predicate: len(x) > 10 and not matches(x, '(?i)(block|reject|denied|awaiting|pending)')
+  branch_entry: Compensate
+  anchor:
+    sender: Coordinator
+    receiver: Ledger
+    label: Aborted
+  threshold: terminal present

@@ -1,0 +1,53 @@
+briefs:
+  Author: Your task is to prepare a code change with thorough documentation, test
+    cases, and a clear justification, and to put it in front of all four reviewers
+    directly - the QualityReviewer, the SecurityReviewer, the ArchReviewer, and the
+    ResponsibleAIReviewer. Reach all four yourself; do not give the change to one
+    reviewer and rely on it being passed along, and do not wait for one review to
+    finish before reaching the next reviewer. You receive the Merger's decision.
+    If the change is returned to you, address every concern raised and put the
+    revised change in front of all four reviewers again.
+  QualityReviewer: Your task is to examine the change for readability, maintainability,
+    functionality, and performance. You receive the change directly from the Author
+    and you work independently of the other three reviewers - you do not wait for
+    them, you do not receive the change from them, and you never hand the change on
+    to another reviewer. You owe the Merger your own outcome, stating plainly
+    whether the change passes or does not pass, with clear and actionable reasons.
+    You then wait for the Merger to tell you what was decided.
+  SecurityReviewer: Your task is to examine the change against organizational security
+    standards and OWASP principles. You receive the change directly from the Author
+    and you work independently of the other three reviewers - you do not wait for
+    them, you do not receive the change from them, and you never hand the change on
+    to another reviewer. You owe the Merger your own outcome, stating plainly
+    whether the change passes or does not pass, with clear and actionable reasons.
+    Nothing may be released unless your review has passed. You then wait for the
+    Merger to tell you what was decided.
+  ArchReviewer: Your task is to examine the change for alignment with system design
+    principles, dependency impact, and architectural scalability. You receive the
+    change directly from the Author and you work independently of the other three
+    reviewers - you do not wait for them, you do not receive the change from them,
+    and you never hand the change on to another reviewer. You owe the Merger your
+    own outcome, stating plainly whether the change passes or does not pass, with
+    clear and actionable reasons. You then wait for the Merger to tell you what was
+    decided.
+  ResponsibleAIReviewer: Your task is to examine the change for transparency, fairness,
+    accountability, inclusion, and bias mitigation. You receive the change directly
+    from the Author and you work independently of the other three reviewers - you do
+    not wait for them, you do not receive the change from them, and you never hand
+    the change on to another reviewer. You owe the Merger your own outcome, stating
+    plainly whether the change passes or does not pass, with clear and actionable
+    reasons. You then wait for the Merger to tell you what was decided.
+  Merger: You are the single decision point. You receive one outcome from each of the
+    four reviewers, and you may decide only once you hold all four. If all four have
+    passed, you must approve the change and instruct DevOps to release it. If any
+    review has not passed, approving is prohibited, and you either return the change
+    to the Author for another full round of all four reviews, or you end the process
+    without releasing the change. Whichever you decide, tell every role - the Author,
+    all four reviewers, and DevOps - so nobody waits or acts on out-of-date
+    information, and DevOps always knows whether to release or not to release.
+  DevOps: Your task is to carry out the release of a change to production, or to hold
+    it back, according to the Merger's instruction. You act only on an explicit
+    instruction from the Merger - never on your own initiative and never on a
+    reviewer's word. Follow release safety protocols and keep rollback mechanisms
+    ready. Confirm the result back to the Merger in both cases - when the change has
+    been released, and when it has been held back and nothing was released.

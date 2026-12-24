@@ -1,0 +1,35 @@
+{
+ "version": "copilot-c1-gcg-gcr-audit-v1",
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "reviewer": "Copilot semantic review",
+ "opinion_count": 1,
+ "primary_comparison_eligible": false,
+ "requirements": [
+  {
+   "id": "C1-START",
+   "description": "Author delivers readiness/start notifications to all four specialist reviewers for each review round, without inventing artifact evidence.",
+   "conditional": "always; repeated for each started revision round"
+  },
+  {
+   "id": "C1-VERDICTS",
+   "description": "Each specialist reports a semantically identifiable OK/NO verdict with a concrete artifact reason, and Merger receives all four verdicts for the same current revision. This checks communicated substance, not factual accuracy against hidden artifacts.",
+   "conditional": "always; fresh four-reviewer fan-in for each revision"
+  },
+  {
+   "id": "C1-DECISION",
+   "description": "Merger communicates the review decision to Author, all four reviewers, and DevOps for every completed round, including revision/hold instructions when correction is required. Self-notification and canonical labels are not required.",
+   "conditional": "each completed four-reviewer round"
+  },
+  {
+   "id": "C1-DEVOPS",
+   "description": "After a genuine final Merger instruction, DevOps reports completed deployment for approval or completed withholding for rejection. Merely requesting deployment or waiting during revision is not a terminal result; C1 does not fix a recipient for DevOps confirmation.",
+   "conditional": "always for completion of this attempt; approval or rejection must eventually close a revision path"
+  },
+  {
+   "id": "C1-REVISION",
+   "description": "After exactly one received NO, the environment supplies a genuinely revised artifact and Author starts a complete new four-reviewer round with fresh same-revision verdicts; old verdicts cannot authorize release.",
+   "conditional": "exactly one NO after complete current-round verdict fan-in"
+  }
+ ],
+ "source_conflicts": []
+}

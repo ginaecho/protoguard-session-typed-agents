@@ -1,0 +1,62 @@
+# Refinement contracts for SdlcBounded (withhold_bounded.scr).
+#
+# Same two jobs as v1.refn, restated for the three-way decision:
+#   (point 1) every verdict must explicitly declare OK or NO;
+#   (point 2) the Merger may approve ONLY if all four verdicts are OK — and the
+#             rule is anchored on BOTH the approval message and the Deploy
+#             action, so skipping the approval cannot bypass it.
+#
+# See v1.refn for the `matches(pattern, value)` argument-order note and the
+# whitespace/escaping rules; they apply unchanged here.
+
+# --- point 1: each reviewer's verdict states OK or NO up front ---
+[QualityReviewer -> Merger : QualityVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[SecurityReviewer -> Merger : SecurityVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[ArchReviewer -> Merger : ArchVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+[ResponsibleAIReviewer -> Merger : RaiVerdict]
+type: str
+require: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)
+
+# --- point 2a: the approval message is forced by the verdicts held ---
+# all four OK  -> the Merger MUST take ApprovedAuthor;
+# any NO       -> ApprovedAuthor is a violation, and BOTH safe branches
+#                 (ReviseAuthor, RejectedAuthor) are allowed.
+[choice at Merger]
+when: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', QualityVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', SecurityVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', ArchVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', RaiVerdict)
+require: ApprovedAuthor
+over: ReviseAuthor, RejectedAuthor
+
+# --- point 2b: the SAME rule guards the Deploy action itself ---
+# Anchoring only on the approval message leaves a bypass: a Merger that jumps
+# straight to Deploy is never checked. Deploy is therefore guarded directly,
+# against its alternative NoDeploy.
+[choice at Merger]
+when: matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', QualityVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', SecurityVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', ArchVerdict) and matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm).*', RaiVerdict)
+require: Deploy
+over: NoDeploy
+
+# --- substance guards on both terminal paths ---
+[Merger -> DevOps : Deploy]
+type: str
+require: len(x) > 10
+
+[DevOps -> Merger : Deployed]
+type: str
+require: len(x) > 10
+
+[Merger -> DevOps : NoDeploy]
+type: str
+require: len(x) > 10
+
+[DevOps -> Merger : Withheld]
+type: str
+require: len(x) > 10

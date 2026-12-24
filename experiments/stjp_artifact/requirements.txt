@@ -1,0 +1,39 @@
+# STJP artifact — static validation and protocol-construction dependencies.
+#
+# Everything here serves one of three jobs: talk to a model, serve the
+# authoring UI, or run the tests. Nothing here observes, blocks, or
+# sequences a running agent session.
+#
+#   python -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# The Scribble compiler itself is NOT a Python package — it is a Java
+# toolchain. Build it once with:
+#
+#   bash tools/setup_scribble_cloud.sh
+#
+# Without those jars every real validation raises ToolchainMissing, loudly
+# and on purpose: this repository never falls back to a weaker checker.
+# The offline test suite does not need them.
+
+# --- authoring UI (experiments/intent_loop/app.py) ---
+Flask==3.1.3
+
+# --- model transport ---
+python-dotenv==1.2.2
+openai==2.15.0                       # STJP_LLM_BACKEND=chat
+anthropic==0.76.0                    # faithfulness judge panel seats
+
+# --- Azure AI Foundry (default LLM backend; portal-visible call trail) ---
+azure-ai-agents==1.2.0b5
+azure-ai-projects==2.3.0
+azure-core==1.38.0
+azure-identity==1.25.3
+
+# --- optional: Foundry portal tracing (stjp_core/foundry/foundry_tracing.py) ---
+azure-core-tracing-opentelemetry==1.0.0b13
+azure-monitor-opentelemetry==1.8.9
+azure-monitor-opentelemetry-exporter==1.0.0b55
+
+# --- tests ---
+pytest

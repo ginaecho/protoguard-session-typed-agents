@@ -1,0 +1,37 @@
+briefs:
+  Commander: >-
+    Coordinate a React 16/17 to React 18.3.1 migration. Require a completed
+    audit before dependency work, then complete dependency, class-component,
+    and automatic-batching phases in order. Run the full test and build
+    verification after the fixes. If tests, build, or React warnings are not
+    green, assign rework to the responsible specialist and retest. Sign off
+    only after zero test failures, a passing build, and zero deprecation
+    warnings.
+  Auditor: >-
+    Inspect the codebase before any fixes. Report React 18 migration risks in
+    dependencies, unsafe lifecycle methods, legacy context, refs and root
+    APIs, automatic batching, and tests. Identify affected files and the
+    specialist responsible for each finding. Change no code.
+  DepSurgeon: >-
+    After the audit, upgrade and reconcile the dependency graph for exactly
+    React and React DOM 18.3.1. Address Testing Library, Enzyme, Apollo,
+    Emotion, router, Redux, and peer compatibility. Report exact versions,
+    conflicts, and blockers before the class migration begins.
+  ClassSurgeon: >-
+    After dependencies are ready, migrate unsafe class lifecycle methods,
+    legacy context providers and consumers, string refs, findDOMNode, and
+    legacy React DOM root APIs. Preserve behavior and leave tests to the test
+    specialist. Repair assigned class or API regressions when verification
+    sends work back.
+  BatchingFixer: >-
+    After class migration, repair React 18 automatic-batching behavior in
+    async methods, Promise callbacks, timers, and native handlers. Prefer
+    functional updates or explicit final-state computation; use flushSync
+    only when an intermediate render is a real user-visible requirement.
+    Repair assigned batching regressions after verification.
+  TestGuardian: >-
+    After all migration phases, run the full test suite, build, and React
+    warning checks. Rewrite unsupported Enzyme tests with React Testing
+    Library and update valid React 18 async and StrictMode expectations.
+    Report failures with the responsible specialist, repeat verification
+    after rework, and confirm migration only when all checks are green.
