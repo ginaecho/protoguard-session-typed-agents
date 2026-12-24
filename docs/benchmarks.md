@@ -262,8 +262,7 @@ build needs one more message. See [Which nuScr](protocols.md#which-nuscr).
 
 A validated protocol cannot get stuck, but does it say what the user asked for? Each requirement of
 each intent was compared with the protocol and with every role's contract. The tables list the
-coordination requirements and where each one is stated. The full comparison, role by role, is in
-[Intent and contract, requirement by requirement](intent-contract-correspondence.md).
+coordination requirements and where each one is stated.
 
 **SDLC**
 

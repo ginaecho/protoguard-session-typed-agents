@@ -352,14 +352,11 @@ the four fault examples of Figure 1, and a script that checks them. See
 
 ## What is not in this repository
 
-- **The program that ran the two orchestrators (C1-MAF, C1-LangGraph).** Their trials, grades and
-  the scripts that tabulate them are here.
-- **The instructions of the LLM judge of C1-MAF and C1-LangGraph.** The verdict and the three opinions
-  of every trial are here. The judge instructions of C1-FSM and of C1-T are here; see
-  [Data formats](data.md#the-original-files).
+- **The program that ran the two orchestrators (C1-MAF, C1-LangGraph).** Their trials and grades are here.
+- **The instructions of the LLM judges of the baselines.** The verdict and the opinions of every trial
+  are here; for C1-T also what the judges read.
 - **The prompt of every single model call.** The trial records hold the messages and the system
   prompts; for the baselines, each call's reply and token count.
-- **The trained model of Appendix A**, a preliminary study of a small language model fine-tuned to
-  draft protocols, and the numbers of its Table 2. The drafting loop and the faithfulness assessment
-  that the study uses are in `experiments/stjp_artifact/experiments/intent_loop` and `seam_bench`.
+- **Appendix A of the paper**, a preliminary study of a small language model fine-tuned to draft
+  protocols. It is separate from ProtoGuard's runtime; its training code, data and model are not here.
 - **nuScr itself.** The setup command downloads it from its authors.

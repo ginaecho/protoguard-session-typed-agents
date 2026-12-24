@@ -14,7 +14,7 @@ explained in the [Glossary](glossary.md).
 - [Protocols with a planted fault](#protocols-with-a-planted-fault)
 - [Drafting rounds](#drafting-rounds)
 - [Workflow translation](#workflow-translation)
-- [The original files](#the-original-files)
+- [Other run files](#other-run-files)
 - [The grade files](#the-grade-files)
 - [What was removed](#what-was-removed)
 
@@ -156,21 +156,20 @@ the workflow as a protocol, absent when there is no fixed order), `protocol.norm
 rewrite into nuScr's form was needed, and `notes.json` with the translator's reasons. `results.csv`
 has one row per workflow with its class and nuScr's message.
 
-## The original files
+## Other run files
 
-Every experiment was first run and graded with its own scripts. They are kept unchanged:
+`experiments/<name>/traces/original_run_files.jsonl.gz` holds every other file that the runs of an
+experiment wrote, unchanged, one line per folder in the file-bundle layout:
 
-| Path | Content |
+| Experiment | Content |
 |---|---|
-| `experiments/<name>/original/approach/` | The scripts and inputs of the experiment as it was run: harness, grading scripts, judge rubrics, tests |
-| `experiments/<name>/original/README.md`, `REPORT.md` | The experiment's own description and result tables |
-| `experiments/<name>/traces/original_run_files.jsonl.gz` | Every other file the runs wrote: summaries, manifests, bindings, judge packets and opinions. One line per folder, in the file-bundle layout |
-| `experiments/fsm/original/approach/capped_campaign/audit/rubric.json`, `CAT-spec.json` | What the judge of C1-FSM was told |
-| `experiments/fsm/original/approach/grading/` | The grading contract, the judge's reviews (`review.zip`, `original.zip`) and the scripts that combine them |
-| `experiments/react18_build_test/traces/original_run_files.jsonl.gz` | Includes `intent_judge/`: what the two judges of C1-T read (`packets`) and each of their three opinions per trial |
-| `experiments/stjp_artifact/` | The artifact submitted with the paper: `stjp_core` (parser, validation, projection, guard checker), `experiments/intent_loop` and `seam_bench` (drafting, repair and the faithfulness assessment), `experiments/cases` (its test cases), `evidence` (the main-evaluation records as first released), `analysis` and `reference_runtime` (its own table and replay scripts) |
+| `fsm` | For each controller: what its author model was given and returned, and the source review. For each trial: which controller and inputs it used. The campaign manifests and summaries |
+| `maf_langgraph` | The result files as first written, the tables and the summary |
+| `react18_build_test` | `intent_judge/`: what the two judges of C1-T read (`packets`) and each of their three opinions per trial. The grades, costs and audits of each configuration |
+| `defective_protocols` | The summary of each run and nuScr's verdict on each protocol |
+| `drafting_rounds`, `workflow_translation` | The result tables as first written |
 
-These files name folders as they were on the machine where they were written.
+Some of these files name folders as they were on the machine that ran the experiment.
 
 ## The grade files
 

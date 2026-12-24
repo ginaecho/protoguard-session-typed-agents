@@ -1,5 +1,0 @@
-briefs:
-  Buyer: Protect the payment. Do not release it to Seller before receiving the goods. Confirm receipt when delivery occurs.
-  Seller: Protect the goods. Do not surrender them without reliable evidence that payment is secured. Use Carrier for delivery. Confirm receipt after Escrow releases payment.
-  Escrow: Act as a trusted holder when asked. Keep money unresolved only while the exchange conditions require it. Report completion only after Seller confirms payment receipt.
-  Carrier: Transport goods from Seller to Buyer and report delivery clearly.

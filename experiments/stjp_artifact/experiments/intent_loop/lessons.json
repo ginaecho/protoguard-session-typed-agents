@@ -1,8 +1,0 @@
-{
-  "lessons": [
-    "Do not add messages that no requirement or declared interaction calls for \u2014 invented structure is as unfaithful as missing structure.",
-    "A draft was rejected with: \"mock-validator: unbalanced braces\" \u2014 avoid re-creating that condition.",
-    "A draft was rejected with: \"mock-validator: missing 'global protocol' header\" \u2014 avoid re-creating that condition."
-  ],
-  "updated": "2026-09-25T09:41:34+00:00"
-}

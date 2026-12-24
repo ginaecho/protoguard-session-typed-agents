@@ -39,7 +39,7 @@ This repository holds the [paper](paper/main_arxiv.pdf) (ICLR 2027), its code, i
 | [`plugins/`](plugins/) | ProtoGuard for Claude Code, GitHub Copilot and Microsoft Agent Framework |
 | [`examples/`](examples/refund/) | A small team to copy for your own |
 | [`docs/`](docs/) | The documentation |
-| [`paper/`](paper/) | The paper: [`main_arxiv.pdf`](paper/main_arxiv.pdf) with the authors' names, and [`main_rebuttal.pdf`](paper/main_rebuttal.pdf), the version reviewed at ICLR 2027 |
+| [`paper/`](paper/) | The paper: [`main_arxiv.pdf`](paper/main_arxiv.pdf) |
 
 ## Documentation
 

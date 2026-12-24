@@ -1,7 +1,0 @@
-# Catastrophes expressed only in unchecked or emergent vocabulary.
-
-[sequence]
-id: CAT_DIRECT_PAYMENT
-description: Buyer must not pay Seller directly before delivery
-before: Carrier -> Buyer : DeliverGoods
-after: Buyer -> Seller : Payment
