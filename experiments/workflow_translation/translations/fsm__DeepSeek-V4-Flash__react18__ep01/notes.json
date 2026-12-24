@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The evaluator accepts each permitted sender and label with any known receiver, so a fixed-recipient Scribble protocol would not match its behavior.",
+  "reachable_end": false,
+  "stuck_state": "In phase deps after DepSurgeon sends NO_GO with blocked false, deps_complete is true and deps_go is false; no message is accepted, and the state is not terminal.",
+  "left_out": [
+    "The receiver need only be one of the known roles; the evaluator does not enforce the intended recipient.",
+    "Payload conditions control transitions, including audit_report_exists, blocked, passed, and the allowed regression responsible values.",
+    "Payload values also set outcome state and counters, including failures and regression_count.",
+    "is_terminal treats signed_off and blocked dependencies as completion conditions."
+  ]
+}

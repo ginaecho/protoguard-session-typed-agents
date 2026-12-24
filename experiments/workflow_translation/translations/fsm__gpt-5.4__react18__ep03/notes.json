@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts a phase-ordered sequence with explicit GO/NO-GO and test-result branches, which can be represented as a global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload text must be non-empty and must contain recognized wording for audit reports, dependency status and evidence, test status, sign-off, and failure-area inference.",
+    "Role declarations are configurable and can prevent an otherwise described exchange from progressing.",
+    "Test-attempt and revision counters, stored history, blockers, and summaries are not expressed."
+  ]
+}

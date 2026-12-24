@@ -1,0 +1,17 @@
+{
+ "case": "agenticpay_settlement",
+ "model": "gpt-5.4",
+ "episode": 4,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 1,
+ "tokens": 498,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

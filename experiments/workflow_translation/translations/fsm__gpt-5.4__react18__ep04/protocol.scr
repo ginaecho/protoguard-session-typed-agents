@@ -1,0 +1,44 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    request_audit(String) from Commander to Auditor;
+    audit_report(String) from Auditor to Commander;
+    request_deps(String) from Commander to DepSurgeon;
+    deps_result(String) from DepSurgeon to Commander;
+    request_class_surgery(String) from Commander to ClassSurgeon;
+    class_result(String) from ClassSurgeon to Commander;
+    request_batching_fix(String) from Commander to BatchingFixer;
+    batching_result(String) from BatchingFixer to Commander;
+    rec Retry {
+        request_test_run(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            test_result(String) from TestGuardian to Commander;
+            sign_off(String) from Commander to Commander;
+        } or {
+            test_result(String) from TestGuardian to Commander;
+            request_deps(String) from Commander to DepSurgeon;
+            deps_result(String) from DepSurgeon to Commander;
+            request_class_surgery(String) from Commander to ClassSurgeon;
+            class_result(String) from ClassSurgeon to Commander;
+            request_batching_fix(String) from Commander to BatchingFixer;
+            batching_result(String) from BatchingFixer to Commander;
+            continue Retry;
+        } or {
+            test_result(String) from TestGuardian to Commander;
+            request_class_surgery(String) from Commander to ClassSurgeon;
+            class_result(String) from ClassSurgeon to Commander;
+            request_batching_fix(String) from Commander to BatchingFixer;
+            batching_result(String) from BatchingFixer to Commander;
+            continue Retry;
+        } or {
+            test_result(String) from TestGuardian to Commander;
+            request_batching_fix(String) from Commander to BatchingFixer;
+            batching_result(String) from BatchingFixer to Commander;
+            continue Retry;
+        } or {
+            test_result(String) from TestGuardian to Commander;
+            continue Retry;
+        }
+    }
+}

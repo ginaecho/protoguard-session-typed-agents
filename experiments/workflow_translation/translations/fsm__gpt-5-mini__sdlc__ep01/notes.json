@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to review rounds, complete merger notifications, and a final deployment confirmation or another round.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload formats, revision matching, reviewer-start requirements, duplicate prevention, the verdict count, and the NO-count rule that selects the decision.",
+    "All decision notifications must carry the same outcome, and DevOps must confirm DEPLOYED for APPROVE or WITHHELD for REJECT.",
+    "After a REVISE decision is fully notified, eligible_roles also lists DevOps even though evaluate rejects every DevOps message in that state."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts enzyme_rewrite_done with any receiver value, but Scribble messages require a declared receiver role.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload text determines branches and state changes, including Enzyme detection, GO/NO-GO detection, and class/batching completion hints.",
+    "Test-result payload parsing determines the failure count, success, ambiguity, and rework behavior.",
+    "The rework-round counter and its maximum determine whether the controller enters failed.",
+    "enzyme_rewrite_done is accepted without validating its receiver, including in blocked_by_enzyme even though eligible_roles lists only Commander there."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller enforces a staged review, decision, notification, and deployment sequence that can be represented as a global protocol.",
+  "reachable_end": false,
+  "stuck_state": "With roles [\"Author\", \"QualityReviewer\"], after the reviewer returns a verdict no role is eligible because the required Merger is absent, so the case is not finished.",
+  "left_out": [
+    "The configured role list can omit named roles or include arbitrary strings; this protocol describes the full named role set.",
+    "Payload requirements, including factual reasons and statements about the decision, are not expressible.",
+    "The merger's choice depends on counting NO verdicts (zero approves, one requests revision, two or more rejects), which the protocol cannot enforce."
+  ]
+}

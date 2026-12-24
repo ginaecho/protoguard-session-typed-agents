@@ -1,0 +1,63 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(
+    role Commander,
+    role Auditor,
+    role DepSurgeon,
+    role ClassSurgeon,
+    role BatchingFixer,
+    role TestGuardian
+) {
+    RequestAudit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+
+    FixDependencies(String) from Commander to DepSurgeon;
+    DependenciesFixed(String) from DepSurgeon to Commander;
+
+    MigrateClassComponents(String) from Commander to ClassSurgeon;
+    ClassComponentsMigrated(String) from ClassSurgeon to Commander;
+
+    FixBatching(String) from Commander to BatchingFixer;
+    BatchingFixed(String) from BatchingFixer to Commander;
+
+    rec Validation {
+        RunTestSuite(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            MigrationSignedOff(String) from Commander to Auditor;
+            MigrationSignedOff(String) from Commander to DepSurgeon;
+            MigrationSignedOff(String) from Commander to ClassSurgeon;
+            MigrationSignedOff(String) from Commander to BatchingFixer;
+            MigrationSignedOff(String) from Commander to TestGuardian;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            DependencyRetry(String) from Commander to Auditor;
+            ReinvokeDepSurgeon(String) from Commander to DepSurgeon;
+            DependencyRetry(String) from Commander to ClassSurgeon;
+            DependencyRetry(String) from Commander to BatchingFixer;
+            DependencyRetry(String) from Commander to TestGuardian;
+            DependenciesRepaired(String) from DepSurgeon to Commander;
+            continue Validation;
+        } or {
+            ClassComponentRegression(String) from TestGuardian to Commander;
+            ClassRetry(String) from Commander to Auditor;
+            ClassRetry(String) from Commander to DepSurgeon;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassRetry(String) from Commander to BatchingFixer;
+            ClassRetry(String) from Commander to TestGuardian;
+            ClassComponentsRepaired(String) from ClassSurgeon to Commander;
+            continue Validation;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            BatchingRetry(String) from Commander to Auditor;
+            BatchingRetry(String) from Commander to DepSurgeon;
+            BatchingRetry(String) from Commander to ClassSurgeon;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingRetry(String) from Commander to TestGuardian;
+            BatchingRepaired(String) from BatchingFixer to Commander;
+            continue Validation;
+        }
+    }
+}

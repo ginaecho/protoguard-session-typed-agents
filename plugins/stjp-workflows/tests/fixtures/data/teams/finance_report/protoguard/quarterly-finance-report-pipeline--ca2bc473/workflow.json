@@ -1,0 +1,252 @@
+{
+  "workflow_name": "QuarterlyFinanceReport",
+  "steps": [
+    {
+      "message": {
+        "from": "Fetcher",
+        "to": "ExpenseAnalyst",
+        "label": "ExpenseData",
+        "content": "raw operating expense entries for the quarter",
+        "fields": {
+          "expense_total": {
+            "type": "Money",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "ExpenseAnalyst",
+        "to": "Writer",
+        "label": "ExpenseAnalysis",
+        "content": "analysis of operating expenses",
+        "fields": {
+          "expense_total": {
+            "type": "Money",
+            "source": "received"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "Fetcher",
+        "to": "RevenueAnalyst",
+        "label": "RevenueData",
+        "content": "raw revenue entries and supporting notes for the quarter",
+        "fields": {
+          "revenue_total": {
+            "type": "Money",
+            "source": "material",
+            "conflict_check": "the total revenue of the quarter"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "RevenueAnalyst",
+        "branches": [
+          {
+            "when": "high revenue (above $50,000)",
+            "if": "RevenueData.revenue_total > 50000",
+            "steps": [
+              {
+                "message": {
+                  "from": "RevenueAnalyst",
+                  "to": "TaxSpecialist",
+                  "label": "AuditRequest",
+                  "content": "high revenue classification and substantive revenue analysis for audit",
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "message": {
+                  "from": "TaxSpecialist",
+                  "to": "TaxVerifier",
+                  "label": "AuditFindings",
+                  "content": "substantive audit findings on the high revenue",
+                  "can_fail": true,
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "message": {
+                  "from": "RevenueAnalyst",
+                  "to": "TaxVerifier",
+                  "label": "RevenueClassification",
+                  "content": "classification as high with substantive revenue analysis",
+                  "can_fail": true,
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    },
+                    "revenue_class": {
+                      "type": [
+                        "high",
+                        "standard"
+                      ],
+                      "source": "decided"
+                    }
+                  },
+                  "checks": [
+                    "RevenueClassification.revenue_class == 'high' or RevenueData.revenue_total <= 50000",
+                    "RevenueClassification.revenue_class == 'standard' or RevenueData.revenue_total > 50000"
+                  ]
+                }
+              },
+              {
+                "message": {
+                  "from": "TaxVerifier",
+                  "to": "Writer",
+                  "label": "RevenueApproval",
+                  "content": "explicit approval of the revenue classification, with the approved revenue analysis",
+                  "can_fail": true,
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "message": {
+                  "from": "TaxVerifier",
+                  "to": "Writer",
+                  "label": "AuditApproval",
+                  "content": "explicit approval of the audit findings, with the approved audit",
+                  "can_fail": true
+                }
+              }
+            ]
+          },
+          {
+            "when": "standard revenue ($50,000 or less)",
+            "if": "RevenueData.revenue_total <= 50000",
+            "steps": [
+              {
+                "message": {
+                  "from": "RevenueAnalyst",
+                  "to": "TaxVerifier",
+                  "label": "RevenueClassification",
+                  "content": "classification as standard with substantive revenue analysis",
+                  "can_fail": true,
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    },
+                    "revenue_class": {
+                      "type": [
+                        "high",
+                        "standard"
+                      ],
+                      "source": "decided"
+                    }
+                  },
+                  "checks": [
+                    "RevenueClassification.revenue_class == 'high' or RevenueData.revenue_total <= 50000",
+                    "RevenueClassification.revenue_class == 'standard' or RevenueData.revenue_total > 50000"
+                  ]
+                }
+              },
+              {
+                "message": {
+                  "from": "TaxVerifier",
+                  "to": "Writer",
+                  "label": "RevenueApproval",
+                  "content": "explicit approval of the revenue classification, with the approved revenue analysis",
+                  "can_fail": true,
+                  "fields": {
+                    "revenue_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "message": {
+        "from": "Writer",
+        "to": "Fetcher",
+        "label": "FinalReport",
+        "content": "final quarterly finance report compiled from approved revenue analysis, expense analysis and approved audit if any",
+        "can_fail": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "Revenue above $50,000 must be audited by the Tax Specialist, whose findings must be substantive.",
+      "enforced_by": [
+        "AuditFindings"
+      ],
+      "after": "AuditRequest"
+    },
+    {
+      "rule": "The Tax Verifier must explicitly approve every revenue classification and every audit finding before it is included in the report.",
+      "enforced_by": [
+        "RevenueApproval"
+      ],
+      "after": "RevenueClassification",
+      "before": "FinalReport"
+    },
+    {
+      "rule": "The Tax Verifier must explicitly approve every revenue classification and every audit finding before it is included in the report.",
+      "enforced_by": [
+        "AuditApproval"
+      ],
+      "after": "AuditFindings"
+    },
+    {
+      "rule": "Standard revenue needs no audit but still needs the Tax Verifier's explicit approval.",
+      "enforced_by": [
+        "RevenueApproval"
+      ],
+      "before": "FinalReport"
+    },
+    {
+      "rule": "The pipeline is complete only when the final report has been delivered to the Fetcher.",
+      "enforced_by": [
+        "FinalReport"
+      ]
+    }
+  ],
+  "not_rules": [],
+  "result": {
+    "from": "Writer",
+    "to": "Fetcher"
+  },
+  "not_outcomes": [
+    {
+      "label": "AuditRequest",
+      "reason": "the Revenue Analyst asks the Tax Specialist to audit revenue above $50,000; the audit findings answer it"
+    },
+    {
+      "label": "AuditFindings",
+      "reason": "a work product the Tax Verifier must approve \"before it is included in the report\"; the result of the process is the final report delivered to the Fetcher"
+    },
+    {
+      "label": "RevenueClassification",
+      "reason": "a work product the Tax Verifier must approve before it is included in the report; the result of the process is the final report delivered to the Fetcher"
+    }
+  ]
+}

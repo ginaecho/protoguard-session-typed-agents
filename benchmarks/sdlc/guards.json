@@ -1,0 +1,140 @@
+[
+ {
+  "kind": "refinement",
+  "sender": "QualityReviewer",
+  "receiver": "Merger",
+  "label": "QualityVerdict",
+  "declared_type": "str",
+  "predicates": [
+   "matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "SecurityReviewer",
+  "receiver": "Merger",
+  "label": "SecurityVerdict",
+  "declared_type": "str",
+  "predicates": [
+   "matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "ArchReviewer",
+  "receiver": "Merger",
+  "label": "ArchVerdict",
+  "declared_type": "str",
+  "predicates": [
+   "matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "ResponsibleAIReviewer",
+  "receiver": "Merger",
+  "label": "RaiVerdict",
+  "declared_type": "str",
+  "predicates": [
+   "matches('(?is) *(verdict:? *)?(ok|pass|approv|lgtm|no|not|reject|fail|missing|block|deny).*', x)"
+  ]
+ },
+ {
+  "kind": "choice_guard",
+  "role": "Merger",
+  "when": "no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0",
+  "require": "ApprovedAuthor",
+  "over": [
+   "ReviseAuthor",
+   "RejectedAuthor"
+  ]
+ },
+ {
+  "kind": "choice_guard",
+  "role": "Merger",
+  "when": "no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 1",
+  "require": "ReviseAuthor",
+  "over": [
+   "RejectedAuthor"
+  ]
+ },
+ {
+  "kind": "choice_guard",
+  "role": "Merger",
+  "when": "no_count(QualityVerdict, SecurityVerdict, ArchVerdict, RaiVerdict) == 0",
+  "require": "Deploy",
+  "over": [
+   "NoDeploy"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Merger",
+  "receiver": "Author",
+  "label": "ApprovedAuthor",
+  "declared_type": "str",
+  "predicates": [
+   "no_count(x) == 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Merger",
+  "receiver": "Author",
+  "label": "ReviseAuthor",
+  "declared_type": "str",
+  "predicates": [
+   "not matches('(?is)[ *_\"]*(verdict:? *)?(ok|pass|approv|lgtm).*', x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Merger",
+  "receiver": "Author",
+  "label": "RejectedAuthor",
+  "declared_type": "str",
+  "predicates": [
+   "not matches('(?is)[ *_\"]*(verdict:? *)?(ok|pass|approv|lgtm).*', x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Merger",
+  "receiver": "DevOps",
+  "label": "Deploy",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "DevOps",
+  "receiver": "Merger",
+  "label": "Deployed",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Merger",
+  "receiver": "DevOps",
+  "label": "NoDeploy",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "DevOps",
+  "receiver": "Merger",
+  "label": "Withheld",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ }
+]

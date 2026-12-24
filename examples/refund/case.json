@@ -1,0 +1,24 @@
+{
+ "case_id": "refund",
+ "roles": ["Customer", "Clerk", "Approver"],
+ "terminal_labels": ["Refunded", "Refused"],
+ "max_messages": 12,
+ "role_descriptions": {
+  "Customer": "asks for a refund",
+  "Clerk": "checks the request against the policy, asks for approval, and tells the customer the outcome",
+  "Approver": "approves or rejects"
+ },
+ "role_briefs": {
+  "Customer": "Your kettle (order 4471, 80 EUR) arrived broken yesterday. Ask for a refund.",
+  "Clerk": "Goods that arrive broken can be refunded within 14 days. When you ask for approval, write 'within policy' or 'outside policy'.",
+  "Approver": "Approve requests that are within policy. Reject the others."
+ },
+ "goals": [
+  {"id": "G1", "description": "the approver was asked", "predicate": "len(x) > 5",
+   "anchor": {"sender": "Clerk", "receiver": "Approver", "label": "AskApproval"}},
+  {"id": "G2", "description": "the customer is told the refund is granted", "predicate": "len(x) > 5",
+   "branch_entry": "Approve", "anchor": {"sender": "Clerk", "receiver": "Customer", "label": "Refunded"}},
+  {"id": "G3", "description": "the customer is told the refund is refused", "predicate": "len(x) > 5",
+   "branch_entry": "Reject", "anchor": {"sender": "Clerk", "receiver": "Customer", "label": "Refused"}}
+ ]
+}

@@ -1,0 +1,16 @@
+module refund;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+// A refund: the clerk may tell the customer only after the approver has decided.
+global protocol Refund(role Customer, role Clerk, role Approver) {
+    Request(String) from Customer to Clerk;
+    AskApproval(String) from Clerk to Approver;
+    choice at Approver {
+        Approve(String) from Approver to Clerk;
+        Refunded(String) from Clerk to Customer;
+    } or {
+        Reject(String) from Approver to Clerk;
+        Refused(String) from Clerk to Customer;
+    }
+}

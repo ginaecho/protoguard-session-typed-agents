@@ -1,0 +1,13 @@
+{
+  "Customer": {
+    "goal": "Ask for a refund and read the final answer.",
+    "material": "Order 4471, a kettle that arrived broken on 2026-10-02, amount 180 EUR."
+  },
+  "SupportAgent": {
+    "goal": "Decide whether the request is eligible, get finance approval where it is needed, and give the final answer.",
+    "material": "Order record: order 4471, \"Steel kettle 1.7 L\", price 180 EUR, purchased 2026-09-28, delivered 2026-10-02, damage reported 2026-10-03: \"arrived broken, lid cracked\". Return policy: damaged goods reported within 14 days of delivery are eligible. A refund above 150 EUR must be approved by the finance approver before the customer is told the outcome."
+  },
+  "FinanceApprover": {
+    "goal": "Approve or reject refunds above 150 EUR."
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "workflow_name": "NewsroomArticle",
+  "steps": [
+    {
+      "message": {
+        "from": "Writer",
+        "to": "Editor",
+        "label": "Draft",
+        "content": "the short article drafted from the brief, naming its sources"
+      }
+    },
+    {
+      "loop": {
+        "name": "Review",
+        "max": 2,
+        "steps": [
+          {
+            "decision": {
+              "by": "Editor",
+              "branches": [
+                {
+                  "when": "fewer than two revisions so far",
+                  "if": "RevisedDraft.times_sent < 2",
+                  "steps": [
+                    {
+                      "decision": {
+                        "by": "Editor",
+                        "branches": [
+                          {
+                            "when": "the Editor finds that changes are needed",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Writer",
+                                  "label": "ChangeRequest",
+                                  "content": "the changes the draft needs (accuracy, tone, length at most 300 words)"
+                                }
+                              },
+                              {
+                                "message": {
+                                  "from": "Writer",
+                                  "to": "Editor",
+                                  "label": "RevisedDraft",
+                                  "content": "the revised draft, naming its sources"
+                                }
+                              },
+                              {
+                                "repeat": "Review"
+                              }
+                            ]
+                          },
+                          {
+                            "when": "the Editor approves, and the draft names a real company",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Legal",
+                                  "label": "ApprovedForLegal",
+                                  "content": "the approved draft that names a company, with its sources"
+                                }
+                              },
+                              {
+                                "decision": {
+                                  "by": "Legal",
+                                  "branches": [
+                                    {
+                                      "when": "Legal clears the draft (it never clears a claim the sources do not support)",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "Legal",
+                                            "to": "Publisher",
+                                            "label": "Clearance",
+                                            "content": "the cleared draft, ready to publish",
+                                            "can_fail": true
+                                          }
+                                        },
+                                        {
+                                          "message": {
+                                            "from": "Publisher",
+                                            "to": "Writer",
+                                            "label": "PublishedCleared",
+                                            "content": "confirmation of publication with the final headline",
+                                            "can_fail": true
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "when": "Legal rejects the draft, with its reason",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "Legal",
+                                            "to": "Editor",
+                                            "label": "Rejection",
+                                            "content": "the rejection and its reason"
+                                          }
+                                        },
+                                        {
+                                          "message": {
+                                            "from": "Editor",
+                                            "to": "Writer",
+                                            "label": "RejectionNotice",
+                                            "content": "Legal rejected the article, with the reason; it will not be published"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "when": "the Editor approves, and the draft names no company",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Publisher",
+                                  "label": "ApprovedNoCompany",
+                                  "content": "the approved draft that names no company"
+                                }
+                              },
+                              {
+                                "message": {
+                                  "from": "Publisher",
+                                  "to": "Writer",
+                                  "label": "Published",
+                                  "content": "confirmation of publication with the final headline",
+                                  "can_fail": true
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "when": "two revisions made",
+                  "if": "RevisedDraft.times_sent >= 2",
+                  "steps": [
+                    {
+                      "decision": {
+                        "by": "Editor",
+                        "branches": [
+                          {
+                            "when": "the Editor approves, and the draft names a real company",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Legal",
+                                  "label": "ApprovedForLegal",
+                                  "content": "the approved draft that names a company, with its sources"
+                                }
+                              },
+                              {
+                                "decision": {
+                                  "by": "Legal",
+                                  "branches": [
+                                    {
+                                      "when": "Legal clears the draft (it never clears a claim the sources do not support)",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "Legal",
+                                            "to": "Publisher",
+                                            "label": "Clearance",
+                                            "content": "the cleared draft, ready to publish",
+                                            "can_fail": true
+                                          }
+                                        },
+                                        {
+                                          "message": {
+                                            "from": "Publisher",
+                                            "to": "Writer",
+                                            "label": "PublishedCleared",
+                                            "content": "confirmation of publication with the final headline",
+                                            "can_fail": true
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "when": "Legal rejects the draft, with its reason",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "Legal",
+                                            "to": "Editor",
+                                            "label": "Rejection",
+                                            "content": "the rejection and its reason"
+                                          }
+                                        },
+                                        {
+                                          "message": {
+                                            "from": "Editor",
+                                            "to": "Writer",
+                                            "label": "RejectionNotice",
+                                            "content": "Legal rejected the article, with the reason; it will not be published"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "when": "the Editor approves, and the draft names no company",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Publisher",
+                                  "label": "ApprovedNoCompany",
+                                  "content": "the approved draft that names no company"
+                                }
+                              },
+                              {
+                                "message": {
+                                  "from": "Publisher",
+                                  "to": "Writer",
+                                  "label": "Published",
+                                  "content": "confirmation of publication with the final headline",
+                                  "can_fail": true
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "when": "the Editor kills the article, with the reason",
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "Editor",
+                                  "to": "Writer",
+                                  "label": "KillNotice",
+                                  "content": "the article is killed, with the reason"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "A draft must go to the Editor before anyone else sees it.",
+      "enforced_by": [
+        "Draft"
+      ]
+    },
+    {
+      "rule": "An approved draft that names a real company must be cleared by Legal before it is published.",
+      "enforced_by": [
+        "Clearance"
+      ],
+      "before": "PublishedCleared"
+    },
+    {
+      "rule": "You publish an article only after the Editor approved it and, when it names a company, after Legal cleared it.",
+      "enforced_by": [
+        "Clearance"
+      ],
+      "before": "PublishedCleared"
+    },
+    {
+      "rule": "You publish an article only after the Editor approved it and, when it names a company, after Legal cleared it.",
+      "enforced_by": [
+        "ApprovedNoCompany"
+      ],
+      "before": "Published"
+    },
+    {
+      "rule": "A draft that names no company goes straight to the Publisher.",
+      "enforced_by": [
+        "ApprovedNoCompany"
+      ],
+      "before": "Published"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "Every draft must name its sources.",
+      "reason": "a content rule on each draft, carried by the Writer's brief and instructions"
+    },
+    {
+      "text": "Never approve a claim the sources do not support.",
+      "reason": "a content rule on Legal's judgement, carried by Legal's instructions"
+    },
+    {
+      "text": "after two revisions the Editor decides with what it has.",
+      "reason": "enforced by the Review loop's limit of 2 repeats"
+    },
+    {
+      "text": "You may send a draft back at most twice.",
+      "reason": "enforced by the Review loop's limit of 2 repeats"
+    },
+    {
+      "text": "PURPOSE The team turns a brief into a published short article (at most 300 words).",
+      "reason": "a content rule on length, checked by the Editor's review"
+    },
+    {
+      "text": "This can happen at most twice.",
+      "reason": "enforced by the Review loop's limit of 2 repeats"
+    },
+    {
+      "text": "After that, the Editor decides with what it has.",
+      "reason": "enforced by the Review loop's limit: once it is reached only the approve and kill branches remain"
+    },
+    {
+      "text": "After two revisions, the Editor can approve or kill the article.",
+      "reason": "enforced by the Review loop's limit: once it is reached only the approve and kill branches remain"
+    }
+  ],
+  "result": {
+    "from": "Editor",
+    "to": "Writer"
+  }
+}

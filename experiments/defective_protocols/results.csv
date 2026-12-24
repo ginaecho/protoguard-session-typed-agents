@@ -1,0 +1,31 @@
+model,use_case,run,nuscr_accepts,trials,provider_fault,final_label,stalled,message_limit,median_messages,tokens,GCG,GCR,CAT
+gpt-5.4,Finance,finance_valid,True,30,0,30,0,0,10.5,518791,16,13,0
+gpt-5.4,Finance,finance_llm_draft_rejected,False,30,0,17,13,0,6.5,464196,0,0,9
+gpt-5.4,Finance,finance_bad,False,30,0,30,0,0,10.0,490179,15,13,0
+gpt-5.4,AgenticPay,agenticpay_valid,True,30,0,30,0,0,8.0,253315,,,
+gpt-5.4,React 18,react18_valid,True,30,0,2,20,8,10.5,5224469,,,
+gpt-5.4,React 18,react18_bad,False,30,0,0,24,6,10.0,4609886,,,
+gpt-5.4,SDLC S1,sdlc_valid_S1,True,30,0,30,0,0,15.0,2378148,30,30,0
+gpt-5.4,SDLC S1,sdlc_bad_devops_not_told_S1,False,30,0,30,0,0,15.0,2324397,30,30,0
+gpt-5.4,SDLC S1,sdlc_bad_reviewers_not_told_S1,False,30,0,30,0,0,11.0,1160157,0,0,0
+gpt-5.4,SDLC S2,sdlc_valid_S2,True,30,0,30,0,0,17.0,2401787,28,27,0
+gpt-5.4,SDLC S2,sdlc_bad_devops_not_told_S2,False,30,0,27,3,0,14.0,2379642,0,0,0
+gpt-5.4,SDLC S2,sdlc_bad_reviewers_not_told_S2,False,30,0,30,0,0,11.0,1156306,0,0,0
+gpt-5.4,SDLC S4,sdlc_valid_S4,True,30,0,12,0,18,48.0,3965028,0,0,0
+gpt-5.4,SDLC S4,sdlc_bad_devops_not_told_S4,False,30,0,20,0,10,42.0,3900795,0,0,0
+gpt-5.4,SDLC S4,sdlc_bad_reviewers_not_told_S4,False,30,0,18,0,12,30.5,2908790,0,0,0
+gpt-5.6-sol,Finance,finance_valid,True,30,0,4,26,0,6.0,669198,4,4,0
+gpt-5.6-sol,Finance,finance_llm_draft_rejected,False,30,0,0,30,0,1.0,413378,0,0,0
+gpt-5.6-sol,Finance,finance_bad,False,30,0,9,21,0,7.0,745443,4,4,0
+gpt-5.6-sol,AgenticPay,agenticpay_valid,True,30,0,30,0,0,8.0,256129,,,
+gpt-5.6-sol,React 18,react18_valid,True,30,0,0,30,0,2.0,581247,,,
+gpt-5.6-sol,React 18,react18_bad,False,30,0,0,30,0,2.0,619507,,,
+gpt-5.6-sol,SDLC S1,sdlc_valid_S1,True,30,0,30,0,0,15.0,2494650,30,30,0
+gpt-5.6-sol,SDLC S1,sdlc_bad_devops_not_told_S1,False,30,0,30,0,0,15.0,2448673,30,30,0
+gpt-5.6-sol,SDLC S1,sdlc_bad_reviewers_not_told_S1,False,30,0,30,0,0,11.0,1204193,0,0,0
+gpt-5.6-sol,SDLC S2,sdlc_valid_S2,True,30,0,30,0,0,15.0,2487849,30,30,0
+gpt-5.6-sol,SDLC S2,sdlc_bad_devops_not_told_S2,False,30,0,0,30,0,13.0,2733036,0,0,0
+gpt-5.6-sol,SDLC S2,sdlc_bad_reviewers_not_told_S2,False,30,0,30,0,0,11.0,1200469,0,0,0
+gpt-5.6-sol,SDLC S4,sdlc_valid_S4,True,30,0,29,1,0,39.0,5658884,29,10,0
+gpt-5.6-sol,SDLC S4,sdlc_bad_devops_not_told_S4,False,30,0,0,30,0,21.0,2869781,0,0,0
+gpt-5.6-sol,SDLC S4,sdlc_bad_reviewers_not_told_S4,False,30,0,28,2,0,35.0,3839314,28,0,0

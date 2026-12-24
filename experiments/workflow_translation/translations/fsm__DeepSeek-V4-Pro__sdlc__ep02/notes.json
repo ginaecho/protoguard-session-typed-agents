@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "After the fourth verdict, the required next sender depends on verdict payloads and their count, so Scribble cannot express the alternatives as a choice controlled by one role.",
+  "reachable_end": true,
+  "left_out": [
+    "Verdict payloads must start with OK or NO, and the number of NO verdicts determines the next phase.",
+    "Per-round notification and verdict counters, duplicate prevention, and the correction-round reset.",
+    "The controller does not check the receiver for reviewer verdicts or DevOps confirmations, although the action guidance names Merger.",
+    "Optional final_approve and final_reject broadcasts can be repeated indefinitely and sent to any role other than Merger."
+  ]
+}

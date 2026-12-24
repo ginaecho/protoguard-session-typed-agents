@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts one fixed sequence of messages, with each next sender enabled only after the preceding required message.",
+  "reachable_end": true,
+  "left_out": [
+    "FundEscrow must contain a dollar amount, and FundsSecured must contain the same extracted amount.",
+    "DeliverGoods and ConfirmReceipt payloads must contain delivery, custody, or ship evidence.",
+    "The controller's payload parsing and text-matching rules cannot be represented by this protocol."
+  ]
+}

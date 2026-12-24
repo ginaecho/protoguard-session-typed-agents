@@ -1,0 +1,155 @@
+{
+ "workflow_name": "x",
+ "steps": [
+  {
+   "loop": {
+    "name": "Review2",
+    "max": 2,
+    "steps": [
+     {
+      "message": {
+       "from": "A",
+       "to": "B",
+       "label": "Legal"
+      }
+     },
+     {
+      "decision": {
+       "by": "B",
+       "not_decided": false,
+       "branches": [
+        {
+         "when": "again",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "LegalFix"
+           }
+          },
+          {
+           "repeat": "Review2"
+          }
+         ]
+        },
+        {
+         "when": "ok",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "LegalOk"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "loop": {
+    "name": "Review",
+    "max": 1,
+    "steps": [
+     {
+      "message": {
+       "from": "A",
+       "to": "B",
+       "label": "Draft"
+      }
+     },
+     {
+      "decision": {
+       "by": "B",
+       "not_decided": false,
+       "branches": [
+        {
+         "when": "again",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "Fix"
+           }
+          },
+          {
+           "repeat": "Review"
+          }
+         ]
+        },
+        {
+         "when": "ok",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "Ok"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "loop": {
+    "name": "Review",
+    "max": 3,
+    "steps": [
+     {
+      "message": {
+       "from": "A",
+       "to": "B",
+       "label": "Final"
+      }
+     },
+     {
+      "decision": {
+       "by": "B",
+       "not_decided": false,
+       "branches": [
+        {
+         "when": "again",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "FinalFix"
+           }
+          },
+          {
+           "repeat": "Review"
+          }
+         ]
+        },
+        {
+         "when": "ok",
+         "steps": [
+          {
+           "message": {
+            "from": "B",
+            "to": "A",
+            "label": "FinalOk"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

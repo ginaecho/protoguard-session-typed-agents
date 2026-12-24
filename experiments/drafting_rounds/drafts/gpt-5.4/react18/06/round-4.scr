@@ -1,0 +1,61 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyFixRequest(String) from Commander to DepSurgeon;
+    DependencyFixReport(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixReport(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixReport(String) from BatchingFixer to Commander;
+    TestRunRequest(String) from Commander to TestGuardian;
+    choice at TestGuardian {
+        TestsPassed(String) from TestGuardian to Commander;
+        AuditClosure(String) from Commander to Auditor;
+    } or {
+        DependencyRegression(String) from TestGuardian to Commander;
+        rec DepLoop {
+            DependencyFixRequest(String) from Commander to DepSurgeon;
+            DependencyFixReport(String) from DepSurgeon to Commander;
+            TestRunRequest(String) from Commander to TestGuardian;
+            choice at TestGuardian {
+                TestsPassedAfterDependency(String) from TestGuardian to Commander;
+                AuditClosureAfterDependency(String) from Commander to Auditor;
+            } or {
+                DependencyRegressionAgain(String) from TestGuardian to Commander;
+                continue DepLoop;
+            }
+        }
+    } or {
+        ClassRegression(String) from TestGuardian to Commander;
+        rec ClassLoop {
+            ClassFixRequest(String) from Commander to ClassSurgeon;
+            ClassFixReport(String) from ClassSurgeon to Commander;
+            TestRunRequest(String) from Commander to TestGuardian;
+            choice at TestGuardian {
+                TestsPassedAfterClass(String) from TestGuardian to Commander;
+                AuditClosureAfterClass(String) from Commander to Auditor;
+            } or {
+                ClassRegressionAgain(String) from TestGuardian to Commander;
+                continue ClassLoop;
+            }
+        }
+    } or {
+        BatchingRegression(String) from TestGuardian to Commander;
+        rec BatchingLoop {
+            BatchingFixRequest(String) from Commander to BatchingFixer;
+            BatchingFixReport(String) from BatchingFixer to Commander;
+            TestRunRequest(String) from Commander to TestGuardian;
+            choice at TestGuardian {
+                TestsPassedAfterBatching(String) from TestGuardian to Commander;
+                AuditClosureAfterBatching(String) from Commander to Auditor;
+            } or {
+                BatchingRegressionAgain(String) from TestGuardian to Commander;
+                continue BatchingLoop;
+            }
+        }
+    }
+}

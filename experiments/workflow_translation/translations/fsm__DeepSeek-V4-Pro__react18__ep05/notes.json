@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to phase-specific sender, receiver, and label sequences, including its revision paths.",
+  "reachable_end": false,
+  "stuck_state": "In the deps phase after a DEP_GO_NOGO payload contains NO-GO, Commander is the only eligible role, but GO_CLASS_SURGERY is rejected and no other message is accepted.",
+  "left_out": [
+    "Payload checks: a dependency report containing NO-GO blocks the next phase, and sign-off requires a test report matching 0 failures.",
+    "The regressions counter and max_regressions value, which affect action guidance but do not prevent revision messages from being accepted."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to a finite, branch-dependent sequence with independent messages linearized in a fixed order.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Payload checks, including numeric amount extraction, positivity and consistency rules, branch-threshold validation, and approval-prefix validation.",
+    "The high-revenue versus standard choice depends on the revenue payload and the $50,000 threshold.",
+    "The controller may configure a subset of its six roles; a missing required role can prevent completion.",
+    "Duplicate-message flags and rejection/action-request state are not represented; max_messages is stored but not enforced."
+  ]
+}

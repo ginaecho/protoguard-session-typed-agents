@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "With all four configured roles, the controller accepts one ordered sequence of messages that reaches settlement.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload contents requested by action_request are not validated by evaluate.",
+    "The configured roles list can omit a named role and thereby prevent that role from sending."
+  ]
+}

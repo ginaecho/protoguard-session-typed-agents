@@ -1,0 +1,46 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    SubmitArtifact(String) from Author to Merger;
+    ShareArtifactToQuality(String) from Merger to QualityReviewer;
+    ShareArtifactToSecurity(String) from Merger to SecurityReviewer;
+    ShareArtifactToArch(String) from Merger to ArchReviewer;
+    ShareArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+    PrepareReleaseTarget(String) from Merger to DevOps;
+    rec ReviewRound {
+        QualityVerdict(String) from QualityReviewer to Merger;
+        SecurityVerdict(String) from SecurityReviewer to Merger;
+        ArchVerdict(String) from ArchReviewer to Merger;
+        RAIVerdict(String) from ResponsibleAIReviewer to Merger;
+        choice at Merger {
+            Approve(String) from Merger to Author;
+            Release(String) from Merger to DevOps;
+            NotifyQualityApproved(String) from Merger to QualityReviewer;
+            NotifySecurityApproved(String) from Merger to SecurityReviewer;
+            NotifyArchApproved(String) from Merger to ArchReviewer;
+            NotifyRAIApproved(String) from Merger to ResponsibleAIReviewer;
+        } or {
+            RequestFullRevisedReviewRound(String) from Merger to Author;
+            NotifyQualityReReview(String) from Merger to QualityReviewer;
+            NotifySecurityReReview(String) from Merger to SecurityReviewer;
+            NotifyArchReReview(String) from Merger to ArchReviewer;
+            NotifyRAIReReview(String) from Merger to ResponsibleAIReviewer;
+            HoldRelease(String) from Merger to DevOps;
+            RevisedArtifact(String) from Author to Merger;
+            ShareRevisedArtifactToQuality(String) from Merger to QualityReviewer;
+            ShareRevisedArtifactToSecurity(String) from Merger to SecurityReviewer;
+            ShareRevisedArtifactToArch(String) from Merger to ArchReviewer;
+            ShareRevisedArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+            continue ReviewRound;
+        } or {
+            RejectWithoutRelease(String) from Merger to Author;
+            NotifyQualityRejected(String) from Merger to QualityReviewer;
+            NotifySecurityRejected(String) from Merger to SecurityReviewer;
+            NotifyArchRejected(String) from Merger to ArchReviewer;
+            NotifyRAIRejected(String) from Merger to ResponsibleAIReviewer;
+            NoRelease(String) from Merger to DevOps;
+        }
+    }
+}

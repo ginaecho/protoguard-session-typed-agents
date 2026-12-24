@@ -1,0 +1,226 @@
+{
+  "workflow_name": "RefundApproval",
+  "steps": [
+    {
+      "message": {
+        "from": "Customer",
+        "to": "SupportAgent",
+        "label": "RefundRequest",
+        "content": "the refund request: order, item, what is wrong, delivery date, amount asked",
+        "fields": {
+          "order_id": {
+            "type": "Text",
+            "source": "material"
+          },
+          "amount": {
+            "type": "Money",
+            "source": "material",
+            "conflict_check": "the refund amount requested"
+          },
+          "delivery_date": {
+            "type": "Date",
+            "source": "material",
+            "conflict_check": "the date on which the kettle arrived"
+          }
+        }
+      }
+    },
+    {
+      "work": {
+        "by": "SupportAgent",
+        "what": "check the request against the order record and the return policy"
+      }
+    },
+    {
+      "decision": {
+        "by": "SupportAgent",
+        "branches": [
+          {
+            "when": "the SupportAgent finds the request eligible under the return policy",
+            "steps": [
+              {
+                "decision": {
+                  "by": "SupportAgent",
+                  "branches": [
+                    {
+                      "when": "the amount is above 150 EUR",
+                      "if": "RefundRequest.amount > 150",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SupportAgent",
+                            "to": "FinanceApprover",
+                            "label": "ApprovalRequest",
+                            "content": "the eligible refund, its amount and why it is eligible under the policy",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "FinanceApprover",
+                            "branches": [
+                              {
+                                "when": "approve",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "FinanceApprover",
+                                      "to": "SupportAgent",
+                                      "label": "Approval",
+                                      "content": "approval of the refund amount",
+                                      "can_fail": true,
+                                      "fields": {
+                                        "amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      },
+                                      "checks": [
+                                        "Approval.amount == ApprovalRequest.amount"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "SupportAgent",
+                                      "to": "Customer",
+                                      "label": "RefundGranted",
+                                      "content": "final answer: the refund is granted, with the amount",
+                                      "fields": {
+                                        "amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "reject",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "FinanceApprover",
+                                      "to": "SupportAgent",
+                                      "label": "ApprovalRejected",
+                                      "content": "rejection of the refund with the reason"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "SupportAgent",
+                                      "to": "Customer",
+                                      "label": "FinanceRefusal",
+                                      "content": "final answer: the refund is refused, with finance's reason"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the amount is 150 EUR or less",
+                      "if": "RefundRequest.amount <= 150",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SupportAgent",
+                            "to": "Customer",
+                            "label": "SmallRefundGranted",
+                            "content": "final answer: the refund is granted, with the amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the SupportAgent finds the request not eligible under the return policy",
+            "steps": [
+              {
+                "message": {
+                  "from": "SupportAgent",
+                  "to": "Customer",
+                  "label": "Refusal",
+                  "content": "final answer: the refund is refused, with the reason under the policy"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "a refund above 150 EUR must be approved by a finance approver before the customer is told the outcome",
+      "enforced_by": [
+        "Approval"
+      ],
+      "before": "RefundGranted"
+    },
+    {
+      "rule": "A refund above 150 EUR must be approved by the finance approver before the customer is told the outcome.",
+      "enforced_by": [
+        "Approval"
+      ],
+      "before": "RefundGranted"
+    },
+    {
+      "rule": "the customer must get a final answer.",
+      "enforced_by": [
+        "RefundGranted",
+        "FinanceRefusal",
+        "SmallRefundGranted",
+        "Refusal"
+      ]
+    },
+    {
+      "rule": "The final answer always goes from SupportAgent to the Customer.",
+      "enforced_by": [
+        "RefundGranted",
+        "FinanceRefusal",
+        "SmallRefundGranted",
+        "Refusal"
+      ]
+    }
+  ],
+  "result": {
+    "from": "SupportAgent",
+    "to": "Customer"
+  },
+  "not_rules": [
+    {
+      "text": "Under the policy, damaged goods reported within 14 days of delivery are eligible.",
+      "reason": "an eligibility criterion SupportAgent applies to the facts; it is in its brief and material (the return policy), not a message order"
+    }
+  ],
+  "not_outcomes": [
+    {
+      "label": "RefundRequest",
+      "reason": "the customer's request that the process decides on (\"Decide on a customer's refund request\"); sending it again changes no result: the results are the refusal, the grant and the finance decision"
+    },
+    {
+      "label": "ApprovalRequest",
+      "reason": "SupportAgent's request for the finance decision; the result is the ApprovalDecision (approve or reject), not the request"
+    }
+  ]
+}

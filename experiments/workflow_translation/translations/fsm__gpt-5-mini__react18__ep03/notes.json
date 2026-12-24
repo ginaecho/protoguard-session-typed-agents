@@ -1,0 +1,14 @@
+{
+  "translatable": false,
+  "reason": "Commander note messages are accepted with any non-empty receiver, including receivers that are not among the controller's six roles, so the required protocol cannot represent every accepted message.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Commander note receiver may be any non-empty string, not only a declared role.",
+    "JSON payload validity, required fields, field types, and result-value checks.",
+    "State-dependent gates and phase transitions based on completion flags and React version.",
+    "Payload-dependent rework routing and the rework_counts counter.",
+    "Pending-role updates and eligible_roles filtering by configured skill names.",
+    "Terminal-state checks based on phase, testsComplete, and testFailures."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "workflow_name": "Sales digest",
+  "roles": {
+    "SalesDB": {
+      "kind": "tool",
+      "via": "mock",
+      "description": "the sales database"
+    }
+  },
+  "steps": [
+    {
+      "message": {
+        "from": "Analyst",
+        "to": "SalesDB",
+        "label": "Query",
+        "content": "the query"
+      }
+    },
+    {
+      "message": {
+        "from": "SalesDB",
+        "to": "Analyst",
+        "label": "Rows",
+        "content": "the rows"
+      }
+    },
+    {
+      "message": {
+        "from": "Analyst",
+        "to": "Writer",
+        "label": "Report",
+        "content": "the digest"
+      }
+    }
+  ],
+  "rules": []
+}

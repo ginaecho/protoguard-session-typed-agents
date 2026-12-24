@@ -1,0 +1,84 @@
+{
+  "workflow_name": "LeaveRequest",
+  "steps": [
+    {
+      "message": {
+        "from": "Employee",
+        "to": "Manager",
+        "label": "LeaveRequest",
+        "content": "the leave request with its first and last day",
+        "fields": {
+          "first_day": {
+            "type": "Date",
+            "source": "material"
+          },
+          "last_day": {
+            "type": "Date",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Manager",
+        "branches": [
+          {
+            "when": "the leave lies wholly outside the blackout period",
+            "if": "LeaveRequest.last_day < '2026-12-20' or LeaveRequest.first_day > '2026-12-31'",
+            "steps": [
+              {
+                "message": {
+                  "from": "Manager",
+                  "to": "Employee",
+                  "label": "Approval",
+                  "content": "the leave is approved, with its dates"
+                }
+              }
+            ]
+          },
+          {
+            "when": "the leave overlaps the blackout period",
+            "if": "LeaveRequest.last_day >= '2026-12-20' and LeaveRequest.first_day <= '2026-12-31'",
+            "steps": [
+              {
+                "message": {
+                  "from": "Manager",
+                  "to": "Employee",
+                  "label": "Decline",
+                  "content": "the leave is declined because it overlaps the blackout period"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "from": "Manager",
+    "to": "Employee"
+  },
+  "rules": [
+    {
+      "rule": "The Manager approves leave that lies wholly outside the blackout period and declines leave that overlaps it, and tells the Employee either way.",
+      "enforced_by": [
+        "Approval",
+        "Decline"
+      ],
+      "after": "LeaveRequest"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "The Manager must not approve leave that overlaps the blackout period.",
+      "reason": "carried by the conditions of the decision on the typed dates: the program closes the approval when the dates overlap"
+    }
+  ],
+  "not_outcomes": [
+    {
+      "label": "LeaveRequest",
+      "reason": "the Employee asks for leave with its first and last day; the results are the Manager's approval or decline"
+    }
+  ]
+}

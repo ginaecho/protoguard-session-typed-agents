@@ -1,0 +1,60 @@
+{
+  "workflow_name": "DeliveryReceipt",
+  "steps": [
+    {
+      "message": {
+        "from": "Supplier",
+        "to": "Receiving",
+        "label": "DeliveryNote",
+        "content": "the delivery of the order to Receiving, with the delivery note: items and quantities delivered",
+        "fields": {
+          "quantity": {
+            "type": "Int",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "Receiving",
+        "to": "AccountsPayable",
+        "label": "GoodsReceipt",
+        "content": "the goods receipt: the quantity received and the condition of the goods",
+        "fields": {
+          "quantity_received": {
+            "type": "Int",
+            "source": "received"
+          },
+          "condition": {
+            "type": "Text",
+            "source": "material",
+            "may_be_missing": true
+          }
+        },
+        "can_fail": true
+      }
+    },
+    {
+      "message": {
+        "from": "AccountsPayable",
+        "to": "Supplier",
+        "label": "ReceiptConfirmed",
+        "content": "confirmation that the goods receipt is recorded and the invoice can be sent"
+      }
+    }
+  ],
+  "result": {
+    "from": "AccountsPayable",
+    "to": "Supplier"
+  },
+  "rules": [
+    {
+      "rule": "Receiving records the goods receipt with the quantity received and the condition of the goods, and sends it to AccountsPayable.",
+      "enforced_by": [
+        "GoodsReceipt"
+      ],
+      "after": "DeliveryNote"
+    }
+  ]
+}

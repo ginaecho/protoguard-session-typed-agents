@@ -1,0 +1,27 @@
+{
+ "case": "react18_migration",
+ "model": "gpt-5.4",
+ "episode": 1,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DepSurgeon is reachable but not unavoidable from state 4"
+  },
+  {
+   "round": 3,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 3,
+ "tokens": 3476,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

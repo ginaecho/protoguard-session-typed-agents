@@ -1,0 +1,12 @@
+{
+  "name": "protoguard",
+  "owner": { "name": "Gina Chen" },
+  "plugins": [
+    {
+      "name": "stjp-workflows",
+      "source": "./plugins/stjp-workflows",
+      "description": "ProtoGuard: run a group of subagents under a validated, scheduled and gated protocol"
+    }
+  ],
+  "metadata": { "description": "ProtoGuard: validated and enforced interaction protocols for LLM agent teams" }
+}

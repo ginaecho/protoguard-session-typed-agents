@@ -1,0 +1,3033 @@
+{
+  "protocol": "InsuranceClaimFraudTieredApproval",
+  "roles": [
+    "Claimant",
+    "IntakeAgent",
+    "Adjuster",
+    "FraudAnalyst",
+    "SeniorApprover",
+    "Payments"
+  ],
+  "projections": {
+    "Claimant": "Projected on to Claimant@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimSent(note: String) to IntakeAgent;\n  FileClaimSent(note: String) to Adjuster;\n  FileClaimSent(note: String) to FraudAnalyst;\n  FileClaimSent(note: String) to SeniorApprover;\n  FileClaimSent(note: String) to Payments;\n  FileClaim(requested_amount: Double, loss_date: String, note: String) to IntakeAgent;\n  choice at Adjuster {\n    AssessmentReportSent(note: String) from Adjuster;\n    choice at FraudAnalyst {\n      FraudReportSent(note: String) from FraudAnalyst;\n      choice at IntakeAgent {\n        ClaimReportedSuspicious(note: String) from IntakeAgent;\n        Denial(content: String) from IntakeAgent;\n        choice at Claimant {\n          ClaimantAppealsDenial(note: String) to IntakeAgent;\n          ClaimantAppealsDenial(note: String) to SeniorApprover;\n          ClaimantAppealsDenial(note: String) to Payments;\n          Appeal(content: String) to IntakeAgent;\n          choice at SeniorApprover {\n            SeniorApproverOverturnsDenial(note: String) from SeniorApprover;\n            choice at SeniorApprover {\n              PayoutApprovalSent(note: String) from SeniorApprover;\n              choice at Payments {\n                PayoutConfirmationSent(note: String) from Payments;\n                PayoutConfirmation(paid_amount: Double, note: String) from Payments;\n                end\n              } or {\n                PayoutConfirmationNotYet(note: String) from Payments;\n                InterimResult(content: String) from Payments;\n                end\n              }\n            } or {\n              PayoutApprovalNotYet(note: String) from SeniorApprover;\n              InterimResult(content: String) from Payments;\n              end\n            }\n          } or {\n            SeniorApproverUpholdsDenial(note: String) from SeniorApprover;\n            FinalDenial(content: String) from SeniorApprover;\n            end\n          } or {\n            NotDecided(note: String) from SeniorApprover;\n            InterimResult(content: String) from Payments;\n            end\n          }\n        } or {\n          ClaimantAcceptsDenial(note: String) to IntakeAgent;\n          ClaimantAcceptsDenial(note: String) to SeniorApprover;\n          ClaimantAcceptsDenial(note: String) to Payments;\n          end\n        }\n      } or {\n        ClaimClearSettlementAboveAuthority(note: String) from IntakeAgent;\n        choice at SeniorApprover {\n          SeniorApproverApproves(note: String) from SeniorApprover;\n          choice at SeniorApprover {\n            PayoutApprovalSent2(note: String) from SeniorApprover;\n            choice at Payments {\n              PayoutConfirmationSent2(note: String) from Payments;\n              PayoutConfirmation(paid_amount: Double, note: String) from Payments;\n              end\n            } or {\n              PayoutConfirmationNotYet2(note: String) from Payments;\n              InterimResult(content: String) from Payments;\n              end\n            }\n          } or {\n            PayoutApprovalNotYet2(note: String) from SeniorApprover;\n            InterimResult(content: String) from Payments;\n            end\n          }\n        } or {\n          SeniorApproverRefuses(note: String) from SeniorApprover;\n          Denial(content: String) from IntakeAgent;\n          choice at Claimant {\n            ClaimantAppealsDenial2(note: String) to IntakeAgent;\n            ClaimantAppealsDenial2(note: String) to SeniorApprover;\n            ClaimantAppealsDenial2(note: String) to Payments;\n            Appeal(content: String) to IntakeAgent;\n            choice at SeniorApprover {\n              SeniorApproverOverturnsDenial2(note: String) from SeniorApprover;\n              choice at SeniorApprover {\n                PayoutApprovalSent3(note: String) from SeniorApprover;\n                choice at Payments {\n                  PayoutConfirmationSent3(note: String) from Payments;\n                  PayoutConfirmation(paid_amount: Double, note: String) from Payments;\n                  end\n                } or {\n                  PayoutConfirmationNotYet3(note: String) from Payments;\n                  InterimResult(content: String) from Payments;\n                  end\n                }\n              } or {\n                PayoutApprovalNotYet3(note: String) from SeniorApprover;\n                InterimResult(content: String) from Payments;\n                end\n              }\n            } or {\n              SeniorApproverUpholdsDenial2(note: String) from SeniorApprover;\n              FinalDenial(content: String) from SeniorApprover;\n              end\n            } or {\n              NotDecided2(note: String) from SeniorApprover;\n              InterimResult(content: String) from Payments;\n              end\n            }\n          } or {\n            ClaimantAcceptsDenial2(note: String) to IntakeAgent;\n            ClaimantAcceptsDenial2(note: String) to SeniorApprover;\n            ClaimantAcceptsDenial2(note: String) to Payments;\n            end\n          }\n        } or {\n          NotDecided3(note: String) from SeniorApprover;\n          InterimResult(content: String) from Payments;\n          end\n        }\n      } or {\n        ClaimClearSettlementBelowAuthority(note: String) from IntakeAgent;\n        choice at IntakeAgent {\n          PayoutApprovalSent4(note: String) from IntakeAgent;\n          choice at Payments {\n            PayoutConfirmationSent4(note: String) from Payments;\n            PayoutConfirmation(paid_amount: Double, note: String) from Payments;\n            end\n          } or {\n            PayoutConfirmationNotYet4(note: String) from Payments;\n            InterimResult(content: String) from Payments;\n            end\n          }\n        } or {\n          PayoutApprovalNotYet4(note: String) from IntakeAgent;\n          InterimResult(content: String) from Payments;\n          end\n        }\n      } or {\n        NotDecided4(note: String) from IntakeAgent;\n        InterimResult(content: String) from Payments;\n        end\n      }\n    } or {\n      FraudReportNotYet(note: String) from FraudAnalyst;\n      InterimResult(content: String) from Payments;\n      end\n    }\n  } or {\n    AssessmentReportNotYet(note: String) from Adjuster;\n    InterimResult(content: String) from Payments;\n    end\n  }\n} or {\n  FileClaimNotYet(note: String) to IntakeAgent;\n  FileClaimNotYet(note: String) to Adjuster;\n  FileClaimNotYet(note: String) to FraudAnalyst;\n  FileClaimNotYet(note: String) to SeniorApprover;\n  FileClaimNotYet(note: String) to Payments;\n  Unresolved(content: String) to Payments;\n  InterimResult(content: String) from Payments;\n  end\n}",
+    "IntakeAgent": "Projected on to IntakeAgent@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimSent(note: String) from Claimant;\n  FileClaim(requested_amount: Double, loss_date: String, note: String) from Claimant;\n  AssessClaim(content: String) to Adjuster;\n  ScreenClaim(content: String) to FraudAnalyst;\n  choice at Adjuster {\n    AssessmentReportNotYet(note: String) from Adjuster;\n    end\n  } or {\n    AssessmentReportSent(note: String) from Adjuster;\n    AssessmentReport(settlement_amount: Double, note: String) from Adjuster;\n    choice at FraudAnalyst {\n      FraudReportNotYet(note: String) from FraudAnalyst;\n      end\n    } or {\n      FraudReportSent(note: String) from FraudAnalyst;\n      FraudReport(verdict: String, note: String) from FraudAnalyst;\n      choice at IntakeAgent {\n        ClaimReportedSuspicious(note: String) to Claimant;\n        ClaimReportedSuspicious(note: String) to SeniorApprover;\n        ClaimReportedSuspicious(note: String) to Payments;\n        Denial(content: String) to Claimant;\n        choice at Claimant {\n          ClaimantAppealsDenial(note: String) from Claimant;\n          Appeal(content: String) from Claimant;\n          AppealReferral(settlement_amount: Double, verdict: String, note: String) to SeniorApprover;\n          end\n        } or {\n          ClaimantAcceptsDenial(note: String) from Claimant;\n          end\n        }\n      } or {\n        ClaimClearSettlementAboveAuthority(note: String) to Claimant;\n        ClaimClearSettlementAboveAuthority(note: String) to SeniorApprover;\n        ClaimClearSettlementAboveAuthority(note: String) to Payments;\n        ApprovalRequest(settlement_amount: Double, note: String) to SeniorApprover;\n        choice at SeniorApprover {\n          SeniorApproverApproves(note: String) from SeniorApprover;\n          end\n        } or {\n          SeniorApproverRefuses(note: String) from SeniorApprover;\n          ApprovalRefused(content: String) from SeniorApprover;\n          Denial(content: String) to Claimant;\n          choice at Claimant {\n            ClaimantAppealsDenial2(note: String) from Claimant;\n            Appeal(content: String) from Claimant;\n            AppealReferral(settlement_amount: Double, verdict: String, note: String) to SeniorApprover;\n            end\n          } or {\n            ClaimantAcceptsDenial2(note: String) from Claimant;\n            end\n          }\n        } or {\n          NotDecided3(note: String) from SeniorApprover;\n          end\n        }\n      } or {\n        ClaimClearSettlementBelowAuthority(note: String) to Claimant;\n        ClaimClearSettlementBelowAuthority(note: String) to SeniorApprover;\n        ClaimClearSettlementBelowAuthority(note: String) to Payments;\n        choice at IntakeAgent {\n          PayoutApprovalSent4(note: String) to Claimant;\n          PayoutApproval(approved_amount: Double, note: String) to Payments;\n          end\n        } or {\n          PayoutApprovalNotYet4(note: String) to Claimant;\n          Unresolved(content: String) to Payments;\n          end\n        }\n      } or {\n        NotDecided4(note: String) to Claimant;\n        NotDecided4(note: String) to SeniorApprover;\n        NotDecided4(note: String) to Payments;\n        Unresolved(content: String) to Payments;\n        end\n      }\n    }\n  }\n} or {\n  FileClaimNotYet(note: String) from Claimant;\n  end\n}",
+    "Adjuster": "Projected on to Adjuster@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimNotYet(note: String) from Claimant;\n  end\n} or {\n  FileClaimSent(note: String) from Claimant;\n  AssessClaim(content: String) from IntakeAgent;\n  choice at Adjuster {\n    AssessmentReportSent(note: String) to Claimant;\n    AssessmentReportSent(note: String) to IntakeAgent;\n    AssessmentReportSent(note: String) to FraudAnalyst;\n    AssessmentReportSent(note: String) to SeniorApprover;\n    AssessmentReportSent(note: String) to Payments;\n    AssessmentReport(settlement_amount: Double, note: String) to IntakeAgent;\n    end\n  } or {\n    AssessmentReportNotYet(note: String) to Claimant;\n    AssessmentReportNotYet(note: String) to IntakeAgent;\n    AssessmentReportNotYet(note: String) to FraudAnalyst;\n    AssessmentReportNotYet(note: String) to SeniorApprover;\n    AssessmentReportNotYet(note: String) to Payments;\n    Unresolved(content: String) to Payments;\n    end\n  }\n}",
+    "FraudAnalyst": "Projected on to FraudAnalyst@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimNotYet(note: String) from Claimant;\n  end\n} or {\n  FileClaimSent(note: String) from Claimant;\n  ScreenClaim(content: String) from IntakeAgent;\n  choice at Adjuster {\n    AssessmentReportNotYet(note: String) from Adjuster;\n    end\n  } or {\n    AssessmentReportSent(note: String) from Adjuster;\n    choice at FraudAnalyst {\n      FraudReportSent(note: String) to Claimant;\n      FraudReportSent(note: String) to IntakeAgent;\n      FraudReportSent(note: String) to SeniorApprover;\n      FraudReportSent(note: String) to Payments;\n      FraudReport(verdict: String, note: String) to IntakeAgent;\n      end\n    } or {\n      FraudReportNotYet(note: String) to Claimant;\n      FraudReportNotYet(note: String) to IntakeAgent;\n      FraudReportNotYet(note: String) to SeniorApprover;\n      FraudReportNotYet(note: String) to Payments;\n      Unresolved(content: String) to Payments;\n      end\n    }\n  }\n}",
+    "SeniorApprover": "Projected on to SeniorApprover@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimNotYet(note: String) from Claimant;\n  end\n} or {\n  FileClaimSent(note: String) from Claimant;\n  choice at Adjuster {\n    AssessmentReportNotYet(note: String) from Adjuster;\n    end\n  } or {\n    AssessmentReportSent(note: String) from Adjuster;\n    choice at FraudAnalyst {\n      FraudReportNotYet(note: String) from FraudAnalyst;\n      end\n    } or {\n      FraudReportSent(note: String) from FraudAnalyst;\n      choice at IntakeAgent {\n        ClaimClearSettlementBelowAuthority(note: String) from IntakeAgent;\n        end\n      } or {\n        ClaimClearSettlementAboveAuthority(note: String) from IntakeAgent;\n        ApprovalRequest(settlement_amount: Double, note: String) from IntakeAgent;\n        choice at SeniorApprover {\n          SeniorApproverApproves(note: String) to Claimant;\n          SeniorApproverApproves(note: String) to IntakeAgent;\n          SeniorApproverApproves(note: String) to Payments;\n          choice at SeniorApprover {\n            PayoutApprovalSent2(note: String) to Claimant;\n            PayoutApproval(approved_amount: Double, note: String) to Payments;\n            end\n          } or {\n            PayoutApprovalNotYet2(note: String) to Claimant;\n            Unresolved(content: String) to Payments;\n            end\n          }\n        } or {\n          SeniorApproverRefuses(note: String) to Claimant;\n          SeniorApproverRefuses(note: String) to IntakeAgent;\n          SeniorApproverRefuses(note: String) to Payments;\n          ApprovalRefused(content: String) to IntakeAgent;\n          choice at Claimant {\n            ClaimantAcceptsDenial2(note: String) from Claimant;\n            end\n          } or {\n            ClaimantAppealsDenial2(note: String) from Claimant;\n            AppealReferral(settlement_amount: Double, verdict: String, note: String) from IntakeAgent;\n            choice at SeniorApprover {\n              SeniorApproverOverturnsDenial2(note: String) to Claimant;\n              SeniorApproverOverturnsDenial2(note: String) to Payments;\n              choice at SeniorApprover {\n                PayoutApprovalSent3(note: String) to Claimant;\n                PayoutApproval(approved_amount: Double, note: String) to Payments;\n                end\n              } or {\n                PayoutApprovalNotYet3(note: String) to Claimant;\n                Unresolved(content: String) to Payments;\n                end\n              }\n            } or {\n              SeniorApproverUpholdsDenial2(note: String) to Claimant;\n              SeniorApproverUpholdsDenial2(note: String) to Payments;\n              FinalDenial(content: String) to Claimant;\n              end\n            } or {\n              NotDecided2(note: String) to Claimant;\n              NotDecided2(note: String) to Payments;\n              Unresolved(content: String) to Payments;\n              end\n            }\n          }\n        } or {\n          NotDecided3(note: String) to Claimant;\n          NotDecided3(note: String) to IntakeAgent;\n          NotDecided3(note: String) to Payments;\n          Unresolved(content: String) to Payments;\n          end\n        }\n      } or {\n        ClaimReportedSuspicious(note: String) from IntakeAgent;\n        choice at Claimant {\n          ClaimantAcceptsDenial(note: String) from Claimant;\n          end\n        } or {\n          ClaimantAppealsDenial(note: String) from Claimant;\n          AppealReferral(settlement_amount: Double, verdict: String, note: String) from IntakeAgent;\n          choice at SeniorApprover {\n            SeniorApproverOverturnsDenial(note: String) to Claimant;\n            SeniorApproverOverturnsDenial(note: String) to Payments;\n            choice at SeniorApprover {\n              PayoutApprovalSent(note: String) to Claimant;\n              PayoutApproval(approved_amount: Double, note: String) to Payments;\n              end\n            } or {\n              PayoutApprovalNotYet(note: String) to Claimant;\n              Unresolved(content: String) to Payments;\n              end\n            }\n          } or {\n            SeniorApproverUpholdsDenial(note: String) to Claimant;\n            SeniorApproverUpholdsDenial(note: String) to Payments;\n            FinalDenial(content: String) to Claimant;\n            end\n          } or {\n            NotDecided(note: String) to Claimant;\n            NotDecided(note: String) to Payments;\n            Unresolved(content: String) to Payments;\n            end\n          }\n        }\n      } or {\n        NotDecided4(note: String) from IntakeAgent;\n        end\n      }\n    }\n  }\n}",
+    "Payments": "Projected on to Payments@InsuranceClaimFraudTieredApproval :\nchoice at Claimant {\n  FileClaimNotYet(note: String) from Claimant;\n  Unresolved(content: String) from Claimant;\n  InterimResult(content: String) to Claimant;\n  end\n} or {\n  FileClaimSent(note: String) from Claimant;\n  choice at Adjuster {\n    AssessmentReportNotYet(note: String) from Adjuster;\n    Unresolved(content: String) from Adjuster;\n    InterimResult(content: String) to Claimant;\n    end\n  } or {\n    AssessmentReportSent(note: String) from Adjuster;\n    choice at FraudAnalyst {\n      FraudReportNotYet(note: String) from FraudAnalyst;\n      Unresolved(content: String) from FraudAnalyst;\n      InterimResult(content: String) to Claimant;\n      end\n    } or {\n      FraudReportSent(note: String) from FraudAnalyst;\n      choice at IntakeAgent {\n        ClaimClearSettlementBelowAuthority(note: String) from IntakeAgent;\n        choice at IntakeAgent {\n          Unresolved(content: String) from IntakeAgent;\n          InterimResult(content: String) to Claimant;\n          end\n        } or {\n          PayoutApproval(approved_amount: Double, note: String) from IntakeAgent;\n          choice at Payments {\n            PayoutConfirmationSent4(note: String) to Claimant;\n            PayoutConfirmation(paid_amount: Double, note: String) to Claimant;\n            end\n          } or {\n            PayoutConfirmationNotYet4(note: String) to Claimant;\n            InterimResult(content: String) to Claimant;\n            end\n          }\n        }\n      } or {\n        ClaimClearSettlementAboveAuthority(note: String) from IntakeAgent;\n        choice at SeniorApprover {\n          SeniorApproverApproves(note: String) from SeniorApprover;\n          choice at SeniorApprover {\n            Unresolved(content: String) from SeniorApprover;\n            InterimResult(content: String) to Claimant;\n            end\n          } or {\n            PayoutApproval(approved_amount: Double, note: String) from SeniorApprover;\n            choice at Payments {\n              PayoutConfirmationSent2(note: String) to Claimant;\n              PayoutConfirmation(paid_amount: Double, note: String) to Claimant;\n              end\n            } or {\n              PayoutConfirmationNotYet2(note: String) to Claimant;\n              InterimResult(content: String) to Claimant;\n              end\n            }\n          }\n        } or {\n          SeniorApproverRefuses(note: String) from SeniorApprover;\n          choice at Claimant {\n            ClaimantAcceptsDenial2(note: String) from Claimant;\n            end\n          } or {\n            ClaimantAppealsDenial2(note: String) from Claimant;\n            choice at SeniorApprover {\n              SeniorApproverOverturnsDenial2(note: String) from SeniorApprover;\n              choice at SeniorApprover {\n                Unresolved(content: String) from SeniorApprover;\n                InterimResult(content: String) to Claimant;\n                end\n              } or {\n                PayoutApproval(approved_amount: Double, note: String) from SeniorApprover;\n                choice at Payments {\n                  PayoutConfirmationSent3(note: String) to Claimant;\n                  PayoutConfirmation(paid_amount: Double, note: String) to Claimant;\n                  end\n                } or {\n                  PayoutConfirmationNotYet3(note: String) to Claimant;\n                  InterimResult(content: String) to Claimant;\n                  end\n                }\n              }\n            } or {\n              SeniorApproverUpholdsDenial2(note: String) from SeniorApprover;\n              end\n            } or {\n              NotDecided2(note: String) from SeniorApprover;\n              Unresolved(content: String) from SeniorApprover;\n              InterimResult(content: String) to Claimant;\n              end\n            }\n          }\n        } or {\n          NotDecided3(note: String) from SeniorApprover;\n          Unresolved(content: String) from SeniorApprover;\n          InterimResult(content: String) to Claimant;\n          end\n        }\n      } or {\n        ClaimReportedSuspicious(note: String) from IntakeAgent;\n        choice at Claimant {\n          ClaimantAcceptsDenial(note: String) from Claimant;\n          end\n        } or {\n          ClaimantAppealsDenial(note: String) from Claimant;\n          choice at SeniorApprover {\n            SeniorApproverOverturnsDenial(note: String) from SeniorApprover;\n            choice at SeniorApprover {\n              Unresolved(content: String) from SeniorApprover;\n              InterimResult(content: String) to Claimant;\n              end\n            } or {\n              PayoutApproval(approved_amount: Double, note: String) from SeniorApprover;\n              choice at Payments {\n                PayoutConfirmationSent(note: String) to Claimant;\n                PayoutConfirmation(paid_amount: Double, note: String) to Claimant;\n                end\n              } or {\n                PayoutConfirmationNotYet(note: String) to Claimant;\n                InterimResult(content: String) to Claimant;\n                end\n              }\n            }\n          } or {\n            SeniorApproverUpholdsDenial(note: String) from SeniorApprover;\n            end\n          } or {\n            NotDecided(note: String) from SeniorApprover;\n            Unresolved(content: String) from SeniorApprover;\n            InterimResult(content: String) to Claimant;\n            end\n          }\n        }\n      } or {\n        NotDecided4(note: String) from IntakeAgent;\n        Unresolved(content: String) from IntakeAgent;\n        InterimResult(content: String) to Claimant;\n        end\n      }\n    }\n  }\n}"
+  },
+  "efsms": {
+    "Claimant": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "11",
+        "13",
+        "14",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "23",
+        "25",
+        "26",
+        "28",
+        "29",
+        "31",
+        "32",
+        "34",
+        "35",
+        "37",
+        "38",
+        "40",
+        "41",
+        "42",
+        "44",
+        "46",
+        "48",
+        "50",
+        "51",
+        "53",
+        "54",
+        "56",
+        "57",
+        "59",
+        "60",
+        "62",
+        "63",
+        "64",
+        "65",
+        "67",
+        "69",
+        "71",
+        "72",
+        "74",
+        "75",
+        "77",
+        "78",
+        "80",
+        "81",
+        "83",
+        "84",
+        "86",
+        "87",
+        "88",
+        "90",
+        "91",
+        "93",
+        "95",
+        "97",
+        "98",
+        "100",
+        "101",
+        "103",
+        "104",
+        "106",
+        "107",
+        "109",
+        "110",
+        "112",
+        "113",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121"
+      ],
+      "accepting": [
+        "26",
+        "29",
+        "32",
+        "35",
+        "38",
+        "42",
+        "51",
+        "54",
+        "57",
+        "72",
+        "75",
+        "78",
+        "81",
+        "84",
+        "88",
+        "91",
+        "98",
+        "101",
+        "104",
+        "107",
+        "110",
+        "113",
+        "121"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "115",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "send",
+          "peer": "Adjuster",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "3",
+          "dst": "4",
+          "dir": "send",
+          "peer": "FraudAnalyst",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "6",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "6",
+          "dst": "7",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FileClaim",
+          "payload": "requested_amount: Double, loss_date: String, note: String"
+        },
+        {
+          "src": "7",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "7",
+          "dst": "112",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "11",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "109",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "13",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "44",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "93",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "106",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "13",
+          "dst": "14",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "Denial",
+          "payload": "content: String"
+        },
+        {
+          "src": "14",
+          "dst": "16",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "14",
+          "dst": "40",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "16",
+          "dst": "17",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "17",
+          "dst": "18",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "19",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "Appeal",
+          "payload": "content: String"
+        },
+        {
+          "src": "19",
+          "dst": "21",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverOverturnsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "19",
+          "dst": "34",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverUpholdsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "19",
+          "dst": "37",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "21",
+          "dst": "23",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "21",
+          "dst": "31",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "23",
+          "dst": "25",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "23",
+          "dst": "28",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "25",
+          "dst": "26",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "28",
+          "dst": "29",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "31",
+          "dst": "32",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "34",
+          "dst": "35",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "FinalDenial",
+          "payload": "content: String"
+        },
+        {
+          "src": "37",
+          "dst": "38",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "40",
+          "dst": "41",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "41",
+          "dst": "42",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "44",
+          "dst": "46",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "44",
+          "dst": "59",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "44",
+          "dst": "90",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "46",
+          "dst": "48",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalSent2",
+          "payload": "note: String"
+        },
+        {
+          "src": "46",
+          "dst": "56",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalNotYet2",
+          "payload": "note: String"
+        },
+        {
+          "src": "48",
+          "dst": "50",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationSent2",
+          "payload": "note: String"
+        },
+        {
+          "src": "48",
+          "dst": "53",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationNotYet2",
+          "payload": "note: String"
+        },
+        {
+          "src": "50",
+          "dst": "51",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "53",
+          "dst": "54",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "56",
+          "dst": "57",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "59",
+          "dst": "60",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "Denial",
+          "payload": "content: String"
+        },
+        {
+          "src": "60",
+          "dst": "62",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "60",
+          "dst": "86",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "62",
+          "dst": "63",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "63",
+          "dst": "64",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "64",
+          "dst": "65",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "Appeal",
+          "payload": "content: String"
+        },
+        {
+          "src": "65",
+          "dst": "67",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverOverturnsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "65",
+          "dst": "80",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverUpholdsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "65",
+          "dst": "83",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "67",
+          "dst": "69",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalSent3",
+          "payload": "note: String"
+        },
+        {
+          "src": "67",
+          "dst": "77",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApprovalNotYet3",
+          "payload": "note: String"
+        },
+        {
+          "src": "69",
+          "dst": "71",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationSent3",
+          "payload": "note: String"
+        },
+        {
+          "src": "69",
+          "dst": "74",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationNotYet3",
+          "payload": "note: String"
+        },
+        {
+          "src": "71",
+          "dst": "72",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "74",
+          "dst": "75",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "77",
+          "dst": "78",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "80",
+          "dst": "81",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "FinalDenial",
+          "payload": "content: String"
+        },
+        {
+          "src": "83",
+          "dst": "84",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "86",
+          "dst": "87",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "87",
+          "dst": "88",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "90",
+          "dst": "91",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "93",
+          "dst": "95",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "PayoutApprovalSent4",
+          "payload": "note: String"
+        },
+        {
+          "src": "93",
+          "dst": "103",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "PayoutApprovalNotYet4",
+          "payload": "note: String"
+        },
+        {
+          "src": "95",
+          "dst": "97",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationSent4",
+          "payload": "note: String"
+        },
+        {
+          "src": "95",
+          "dst": "100",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmationNotYet4",
+          "payload": "note: String"
+        },
+        {
+          "src": "97",
+          "dst": "98",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "100",
+          "dst": "101",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "103",
+          "dst": "104",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "106",
+          "dst": "107",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "109",
+          "dst": "110",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "112",
+          "dst": "113",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "115",
+          "dst": "116",
+          "dir": "send",
+          "peer": "Adjuster",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "116",
+          "dst": "117",
+          "dir": "send",
+          "peer": "FraudAnalyst",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "117",
+          "dst": "118",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "118",
+          "dst": "119",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "119",
+          "dst": "120",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "120",
+          "dst": "121",
+          "dir": "receive",
+          "peer": "Payments",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "IntakeAgent": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "9",
+        "10",
+        "12",
+        "14",
+        "15",
+        "17",
+        "18",
+        "19",
+        "20",
+        "22",
+        "23",
+        "24",
+        "26",
+        "28",
+        "29",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "37",
+        "39",
+        "40",
+        "41",
+        "43",
+        "45",
+        "47",
+        "48",
+        "49",
+        "51",
+        "52",
+        "54",
+        "55",
+        "57",
+        "58",
+        "59",
+        "60",
+        "62"
+      ],
+      "accepting": [
+        "7",
+        "12",
+        "24",
+        "26",
+        "33",
+        "41",
+        "43",
+        "45",
+        "52",
+        "55",
+        "60",
+        "62"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "62",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaim",
+          "payload": "requested_amount: Double, loss_date: String, note: String"
+        },
+        {
+          "src": "3",
+          "dst": "4",
+          "dir": "send",
+          "peer": "Adjuster",
+          "label": "AssessClaim",
+          "payload": "content: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "send",
+          "peer": "FraudAnalyst",
+          "label": "ScreenClaim",
+          "payload": "content: String"
+        },
+        {
+          "src": "5",
+          "dst": "7",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReport",
+          "payload": "settlement_amount: Double, note: String"
+        },
+        {
+          "src": "10",
+          "dst": "12",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "10",
+          "dst": "14",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "14",
+          "dst": "15",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReport",
+          "payload": "verdict: String, note: String"
+        },
+        {
+          "src": "15",
+          "dst": "17",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "15",
+          "dst": "28",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "15",
+          "dst": "47",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "15",
+          "dst": "57",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "17",
+          "dst": "18",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "19",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "19",
+          "dst": "20",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "Denial",
+          "payload": "content: String"
+        },
+        {
+          "src": "20",
+          "dst": "22",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "20",
+          "dst": "26",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "22",
+          "dst": "23",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "Appeal",
+          "payload": "content: String"
+        },
+        {
+          "src": "23",
+          "dst": "24",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "AppealReferral",
+          "payload": "settlement_amount: Double, verdict: String, note: String"
+        },
+        {
+          "src": "28",
+          "dst": "29",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "29",
+          "dst": "30",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "30",
+          "dst": "31",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ApprovalRequest",
+          "payload": "settlement_amount: Double, note: String"
+        },
+        {
+          "src": "31",
+          "dst": "33",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "31",
+          "dst": "35",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "31",
+          "dst": "45",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "35",
+          "dst": "36",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "ApprovalRefused",
+          "payload": "content: String"
+        },
+        {
+          "src": "36",
+          "dst": "37",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "Denial",
+          "payload": "content: String"
+        },
+        {
+          "src": "37",
+          "dst": "39",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "37",
+          "dst": "43",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "39",
+          "dst": "40",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "Appeal",
+          "payload": "content: String"
+        },
+        {
+          "src": "40",
+          "dst": "41",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "AppealReferral",
+          "payload": "settlement_amount: Double, verdict: String, note: String"
+        },
+        {
+          "src": "47",
+          "dst": "48",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "48",
+          "dst": "49",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "49",
+          "dst": "51",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalSent4",
+          "payload": "note: String"
+        },
+        {
+          "src": "49",
+          "dst": "54",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalNotYet4",
+          "payload": "note: String"
+        },
+        {
+          "src": "51",
+          "dst": "52",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "54",
+          "dst": "55",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "57",
+          "dst": "58",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "58",
+          "dst": "59",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "59",
+          "dst": "60",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Adjuster": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "accepting": [
+        "2",
+        "12",
+        "19"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "AssessClaim",
+          "payload": "content: String"
+        },
+        {
+          "src": "5",
+          "dst": "7",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "14",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "7",
+          "dst": "8",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "send",
+          "peer": "FraudAnalyst",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "10",
+          "dst": "11",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "12",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "AssessmentReport",
+          "payload": "settlement_amount: Double, note: String"
+        },
+        {
+          "src": "14",
+          "dst": "15",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "15",
+          "dst": "16",
+          "dir": "send",
+          "peer": "FraudAnalyst",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "16",
+          "dst": "17",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "17",
+          "dst": "18",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "19",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "FraudAnalyst": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "4",
+        "5",
+        "7",
+        "9",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "accepting": [
+        "2",
+        "7",
+        "15",
+        "21"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ScreenClaim",
+          "payload": "content: String"
+        },
+        {
+          "src": "5",
+          "dst": "7",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "11",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "17",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "12",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "13",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "13",
+          "dst": "14",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "14",
+          "dst": "15",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FraudReport",
+          "payload": "verdict: String, note: String"
+        },
+        {
+          "src": "17",
+          "dst": "18",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "19",
+          "dir": "send",
+          "peer": "SeniorApprover",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "19",
+          "dst": "20",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "20",
+          "dst": "21",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "SeniorApprover": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "17",
+        "19",
+        "20",
+        "21",
+        "23",
+        "24",
+        "26",
+        "27",
+        "29",
+        "30",
+        "31",
+        "32",
+        "34",
+        "36",
+        "37",
+        "39",
+        "40",
+        "42",
+        "43",
+        "45",
+        "46",
+        "48",
+        "49",
+        "50",
+        "52",
+        "53",
+        "54",
+        "56",
+        "57",
+        "58",
+        "59",
+        "61",
+        "63",
+        "65",
+        "66",
+        "68",
+        "69",
+        "71",
+        "72",
+        "74",
+        "75",
+        "77",
+        "78",
+        "79",
+        "81",
+        "82",
+        "83",
+        "85"
+      ],
+      "accepting": [
+        "2",
+        "6",
+        "10",
+        "14",
+        "24",
+        "27",
+        "34",
+        "43",
+        "46",
+        "50",
+        "54",
+        "59",
+        "63",
+        "72",
+        "75",
+        "79",
+        "83",
+        "85"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "6",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "10",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "12",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "14",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "16",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "61",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "85",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "16",
+          "dst": "17",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ApprovalRequest",
+          "payload": "settlement_amount: Double, note: String"
+        },
+        {
+          "src": "17",
+          "dst": "19",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "17",
+          "dst": "29",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "17",
+          "dst": "56",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "19",
+          "dst": "20",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "20",
+          "dst": "21",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "21",
+          "dst": "23",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalSent2",
+          "payload": "note: String"
+        },
+        {
+          "src": "21",
+          "dst": "26",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalNotYet2",
+          "payload": "note: String"
+        },
+        {
+          "src": "23",
+          "dst": "24",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "26",
+          "dst": "27",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "29",
+          "dst": "30",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "30",
+          "dst": "31",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "31",
+          "dst": "32",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "ApprovalRefused",
+          "payload": "content: String"
+        },
+        {
+          "src": "32",
+          "dst": "34",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "32",
+          "dst": "36",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "36",
+          "dst": "37",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "AppealReferral",
+          "payload": "settlement_amount: Double, verdict: String, note: String"
+        },
+        {
+          "src": "37",
+          "dst": "39",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverOverturnsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "37",
+          "dst": "48",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverUpholdsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "37",
+          "dst": "52",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "39",
+          "dst": "40",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverOverturnsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "40",
+          "dst": "42",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalSent3",
+          "payload": "note: String"
+        },
+        {
+          "src": "40",
+          "dst": "45",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalNotYet3",
+          "payload": "note: String"
+        },
+        {
+          "src": "42",
+          "dst": "43",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "45",
+          "dst": "46",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "48",
+          "dst": "49",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverUpholdsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "49",
+          "dst": "50",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "FinalDenial",
+          "payload": "content: String"
+        },
+        {
+          "src": "52",
+          "dst": "53",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "53",
+          "dst": "54",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "56",
+          "dst": "57",
+          "dir": "send",
+          "peer": "IntakeAgent",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "57",
+          "dst": "58",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "58",
+          "dst": "59",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "61",
+          "dst": "63",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "61",
+          "dst": "65",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "65",
+          "dst": "66",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "AppealReferral",
+          "payload": "settlement_amount: Double, verdict: String, note: String"
+        },
+        {
+          "src": "66",
+          "dst": "68",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverOverturnsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "66",
+          "dst": "77",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "SeniorApproverUpholdsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "66",
+          "dst": "81",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "68",
+          "dst": "69",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverOverturnsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "69",
+          "dst": "71",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "69",
+          "dst": "74",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutApprovalNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "71",
+          "dst": "72",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "74",
+          "dst": "75",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "77",
+          "dst": "78",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "SeniorApproverUpholdsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "78",
+          "dst": "79",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "FinalDenial",
+          "payload": "content: String"
+        },
+        {
+          "src": "81",
+          "dst": "82",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "82",
+          "dst": "83",
+          "dir": "send",
+          "peer": "Payments",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Payments": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9",
+        "10",
+        "12",
+        "14",
+        "15",
+        "16",
+        "18",
+        "20",
+        "22",
+        "23",
+        "25",
+        "27",
+        "28",
+        "30",
+        "31",
+        "33",
+        "35",
+        "37",
+        "38",
+        "40",
+        "42",
+        "43",
+        "45",
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56",
+        "57",
+        "59",
+        "61",
+        "62",
+        "64",
+        "65",
+        "67",
+        "69",
+        "70",
+        "71",
+        "73",
+        "74",
+        "75",
+        "77",
+        "79",
+        "81",
+        "83",
+        "85",
+        "86",
+        "88",
+        "90",
+        "91",
+        "93",
+        "94",
+        "96",
+        "98",
+        "99",
+        "100",
+        "102",
+        "103",
+        "104"
+      ],
+      "accepting": [
+        "4",
+        "10",
+        "16",
+        "23",
+        "28",
+        "31",
+        "38",
+        "43",
+        "46",
+        "50",
+        "57",
+        "62",
+        "65",
+        "67",
+        "71",
+        "75",
+        "79",
+        "86",
+        "91",
+        "94",
+        "96",
+        "100",
+        "104"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "6",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "FileClaimSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "3",
+          "dst": "4",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "6",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "6",
+          "dst": "12",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "AssessmentReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Adjuster",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "12",
+          "dst": "14",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "12",
+          "dst": "18",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "FraudReportSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "14",
+          "dst": "15",
+          "dir": "receive",
+          "peer": "FraudAnalyst",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "15",
+          "dst": "16",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "18",
+          "dst": "20",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementBelowAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "33",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimClearSettlementAboveAuthority",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "77",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "ClaimReportedSuspicious",
+          "payload": "note: String"
+        },
+        {
+          "src": "18",
+          "dst": "102",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "NotDecided4",
+          "payload": "note: String"
+        },
+        {
+          "src": "20",
+          "dst": "22",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "20",
+          "dst": "25",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "22",
+          "dst": "23",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "25",
+          "dst": "27",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationSent4",
+          "payload": "note: String"
+        },
+        {
+          "src": "25",
+          "dst": "30",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationNotYet4",
+          "payload": "note: String"
+        },
+        {
+          "src": "27",
+          "dst": "28",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "30",
+          "dst": "31",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "33",
+          "dst": "35",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverApproves",
+          "payload": "note: String"
+        },
+        {
+          "src": "33",
+          "dst": "48",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverRefuses",
+          "payload": "note: String"
+        },
+        {
+          "src": "33",
+          "dst": "73",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided3",
+          "payload": "note: String"
+        },
+        {
+          "src": "35",
+          "dst": "37",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "35",
+          "dst": "40",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "37",
+          "dst": "38",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "40",
+          "dst": "42",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationSent2",
+          "payload": "note: String"
+        },
+        {
+          "src": "40",
+          "dst": "45",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationNotYet2",
+          "payload": "note: String"
+        },
+        {
+          "src": "42",
+          "dst": "43",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "45",
+          "dst": "46",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "48",
+          "dst": "50",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "48",
+          "dst": "52",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "52",
+          "dst": "54",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverOverturnsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "52",
+          "dst": "67",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverUpholdsDenial2",
+          "payload": "note: String"
+        },
+        {
+          "src": "52",
+          "dst": "69",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "54",
+          "dst": "56",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "54",
+          "dst": "59",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "56",
+          "dst": "57",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "59",
+          "dst": "61",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationSent3",
+          "payload": "note: String"
+        },
+        {
+          "src": "59",
+          "dst": "64",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationNotYet3",
+          "payload": "note: String"
+        },
+        {
+          "src": "61",
+          "dst": "62",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "64",
+          "dst": "65",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "69",
+          "dst": "70",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "70",
+          "dst": "71",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "73",
+          "dst": "74",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "74",
+          "dst": "75",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "77",
+          "dst": "79",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAcceptsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "77",
+          "dst": "81",
+          "dir": "receive",
+          "peer": "Claimant",
+          "label": "ClaimantAppealsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "81",
+          "dst": "83",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverOverturnsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "81",
+          "dst": "96",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "SeniorApproverUpholdsDenial",
+          "payload": "note: String"
+        },
+        {
+          "src": "81",
+          "dst": "98",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "83",
+          "dst": "85",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "83",
+          "dst": "88",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "PayoutApproval",
+          "payload": "approved_amount: Double, note: String"
+        },
+        {
+          "src": "85",
+          "dst": "86",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "88",
+          "dst": "90",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "88",
+          "dst": "93",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmationNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "90",
+          "dst": "91",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "PayoutConfirmation",
+          "payload": "paid_amount: Double, note: String"
+        },
+        {
+          "src": "93",
+          "dst": "94",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "98",
+          "dst": "99",
+          "dir": "receive",
+          "peer": "SeniorApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "99",
+          "dst": "100",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "102",
+          "dst": "103",
+          "dir": "receive",
+          "peer": "IntakeAgent",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "103",
+          "dst": "104",
+          "dir": "send",
+          "peer": "Claimant",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    }
+  },
+  "bounds": {},
+  "notices": {
+    "PayoutConfirmationSent": {
+      "by": "Payments",
+      "when": "PayoutConfirmation can be sent",
+      "branch": "PayoutConfirmationSent",
+      "guards": "PayoutConfirmation"
+    },
+    "PayoutConfirmationNotYet": {
+      "by": "Payments",
+      "when": "PayoutConfirmation not possible yet",
+      "branch": "PayoutConfirmationNotYet",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "PayoutApprovalSent": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval can be sent",
+      "branch": "PayoutApprovalSent",
+      "guards": "PayoutApproval"
+    },
+    "PayoutApprovalNotYet": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval not possible yet",
+      "branch": "PayoutApprovalNotYet",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "SeniorApproverOverturnsDenial": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover overturns the denial",
+      "branch": "SeniorApproverOverturnsDenial"
+    },
+    "SeniorApproverUpholdsDenial": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover upholds the denial",
+      "branch": "SeniorApproverUpholdsDenial"
+    },
+    "NotDecided": {
+      "by": "SeniorApprover",
+      "when": "not decided",
+      "branch": "NotDecided",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "ClaimantAppealsDenial": {
+      "by": "Claimant",
+      "when": "Claimant appeals the denial",
+      "branch": "ClaimantAppealsDenial"
+    },
+    "ClaimantAcceptsDenial": {
+      "by": "Claimant",
+      "when": "Claimant accepts the denial",
+      "branch": "ClaimantAcceptsDenial"
+    },
+    "PayoutConfirmationSent2": {
+      "by": "Payments",
+      "when": "PayoutConfirmation can be sent",
+      "branch": "PayoutConfirmationSent2",
+      "guards": "PayoutConfirmation"
+    },
+    "PayoutConfirmationNotYet2": {
+      "by": "Payments",
+      "when": "PayoutConfirmation not possible yet",
+      "branch": "PayoutConfirmationNotYet2",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "PayoutApprovalSent2": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval can be sent",
+      "branch": "PayoutApprovalSent2",
+      "guards": "PayoutApproval"
+    },
+    "PayoutApprovalNotYet2": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval not possible yet",
+      "branch": "PayoutApprovalNotYet2",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "PayoutConfirmationSent3": {
+      "by": "Payments",
+      "when": "PayoutConfirmation can be sent",
+      "branch": "PayoutConfirmationSent3",
+      "guards": "PayoutConfirmation"
+    },
+    "PayoutConfirmationNotYet3": {
+      "by": "Payments",
+      "when": "PayoutConfirmation not possible yet",
+      "branch": "PayoutConfirmationNotYet3",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "PayoutApprovalSent3": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval can be sent",
+      "branch": "PayoutApprovalSent3",
+      "guards": "PayoutApproval"
+    },
+    "PayoutApprovalNotYet3": {
+      "by": "SeniorApprover",
+      "when": "PayoutApproval not possible yet",
+      "branch": "PayoutApprovalNotYet3",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "SeniorApproverOverturnsDenial2": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover overturns the denial",
+      "branch": "SeniorApproverOverturnsDenial2"
+    },
+    "SeniorApproverUpholdsDenial2": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover upholds the denial",
+      "branch": "SeniorApproverUpholdsDenial2"
+    },
+    "NotDecided2": {
+      "by": "SeniorApprover",
+      "when": "not decided",
+      "branch": "NotDecided2",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "ClaimantAppealsDenial2": {
+      "by": "Claimant",
+      "when": "Claimant appeals the denial",
+      "branch": "ClaimantAppealsDenial2"
+    },
+    "ClaimantAcceptsDenial2": {
+      "by": "Claimant",
+      "when": "Claimant accepts the denial",
+      "branch": "ClaimantAcceptsDenial2"
+    },
+    "SeniorApproverApproves": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover approves",
+      "branch": "SeniorApproverApproves"
+    },
+    "SeniorApproverRefuses": {
+      "by": "SeniorApprover",
+      "when": "SeniorApprover refuses",
+      "branch": "SeniorApproverRefuses"
+    },
+    "NotDecided3": {
+      "by": "SeniorApprover",
+      "when": "not decided",
+      "branch": "NotDecided3",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "PayoutConfirmationSent4": {
+      "by": "Payments",
+      "when": "PayoutConfirmation can be sent",
+      "branch": "PayoutConfirmationSent4",
+      "guards": "PayoutConfirmation"
+    },
+    "PayoutConfirmationNotYet4": {
+      "by": "Payments",
+      "when": "PayoutConfirmation not possible yet",
+      "branch": "PayoutConfirmationNotYet4",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "PayoutApprovalSent4": {
+      "by": "IntakeAgent",
+      "when": "PayoutApproval can be sent",
+      "branch": "PayoutApprovalSent4",
+      "guards": "PayoutApproval"
+    },
+    "PayoutApprovalNotYet4": {
+      "by": "IntakeAgent",
+      "when": "PayoutApproval not possible yet",
+      "branch": "PayoutApprovalNotYet4",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "ClaimReportedSuspicious": {
+      "by": "IntakeAgent",
+      "when": "claim reported suspicious",
+      "branch": "ClaimReportedSuspicious",
+      "if": "FraudReport.verdict == \"suspicious\""
+    },
+    "ClaimClearSettlementAboveAuthority": {
+      "by": "IntakeAgent",
+      "when": "claim clear and settlement above the authority limit",
+      "branch": "ClaimClearSettlementAboveAuthority",
+      "if": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000"
+    },
+    "ClaimClearSettlementBelowAuthority": {
+      "by": "IntakeAgent",
+      "when": "claim clear and settlement at or below the authority limit",
+      "branch": "ClaimClearSettlementBelowAuthority",
+      "if": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000"
+    },
+    "NotDecided4": {
+      "by": "IntakeAgent",
+      "when": "not decided",
+      "branch": "NotDecided4",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "FraudReportSent": {
+      "by": "FraudAnalyst",
+      "when": "FraudReport can be sent",
+      "branch": "FraudReportSent",
+      "guards": "FraudReport"
+    },
+    "FraudReportNotYet": {
+      "by": "FraudAnalyst",
+      "when": "FraudReport not possible yet",
+      "branch": "FraudReportNotYet",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "AssessmentReportSent": {
+      "by": "Adjuster",
+      "when": "AssessmentReport can be sent",
+      "branch": "AssessmentReportSent",
+      "guards": "AssessmentReport"
+    },
+    "AssessmentReportNotYet": {
+      "by": "Adjuster",
+      "when": "AssessmentReport not possible yet",
+      "branch": "AssessmentReportNotYet",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "FileClaimSent": {
+      "by": "Claimant",
+      "when": "FileClaim can be sent",
+      "branch": "FileClaimSent",
+      "guards": "FileClaim"
+    },
+    "FileClaimNotYet": {
+      "by": "Claimant",
+      "when": "FileClaim not possible yet",
+      "branch": "FileClaimNotYet",
+      "kind": "not_yet",
+      "stop": true
+    }
+  },
+  "descriptions": {
+    "FileClaim": "claim with loss description, evidence and requested payout",
+    "Unresolved": "why the process cannot go on, with the facts",
+    "InterimResult": "what is known so far, marked UNRESOLVED, with the reason and what is still needed",
+    "AssessClaim": "claim forwarded for damage assessment",
+    "ScreenClaim": "claim forwarded for fraud screening",
+    "AssessmentReport": "damage assessment and proposed settlement amount",
+    "FraudReport": "fraud screening result clear or suspicious with reasons",
+    "Denial": "claim denied (reported suspicious), with the right to one appeal",
+    "Appeal": "appeal against the denial with grounds",
+    "AppealReferral": "appeal with the claim, adjuster report and fraud report",
+    "PayoutApproval": "approval to pay the claim with the approved amount",
+    "PayoutConfirmation": "confirmation that the approved payout was paid",
+    "FinalDenial": "final denial after appeal, with reason",
+    "ApprovalRequest": "request for explicit senior approval with reports",
+    "ApprovalRefused": "refusal of approval with reason",
+    "PayoutConfirmationSent": "Payments chose the branch: PayoutConfirmation can be sent",
+    "PayoutConfirmationNotYet": "PayoutConfirmation cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "PayoutApprovalSent": "SeniorApprover chose the branch: PayoutApproval can be sent",
+    "PayoutApprovalNotYet": "PayoutApproval cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "SeniorApproverOverturnsDenial": "SeniorApprover chose the branch: SeniorApprover overturns the denial",
+    "SeniorApproverUpholdsDenial": "SeniorApprover chose the branch: SeniorApprover upholds the denial",
+    "NotDecided": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "ClaimantAppealsDenial": "Claimant chose the branch: Claimant appeals the denial",
+    "ClaimantAcceptsDenial": "Claimant chose the branch: Claimant accepts the denial",
+    "PayoutConfirmationSent2": "Payments chose the branch: PayoutConfirmation can be sent",
+    "PayoutConfirmationNotYet2": "PayoutConfirmation cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "PayoutApprovalSent2": "SeniorApprover chose the branch: PayoutApproval can be sent",
+    "PayoutApprovalNotYet2": "PayoutApproval cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "PayoutConfirmationSent3": "Payments chose the branch: PayoutConfirmation can be sent",
+    "PayoutConfirmationNotYet3": "PayoutConfirmation cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "PayoutApprovalSent3": "SeniorApprover chose the branch: PayoutApproval can be sent",
+    "PayoutApprovalNotYet3": "PayoutApproval cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "SeniorApproverOverturnsDenial2": "SeniorApprover chose the branch: SeniorApprover overturns the denial",
+    "SeniorApproverUpholdsDenial2": "SeniorApprover chose the branch: SeniorApprover upholds the denial",
+    "NotDecided2": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "ClaimantAppealsDenial2": "Claimant chose the branch: Claimant appeals the denial",
+    "ClaimantAcceptsDenial2": "Claimant chose the branch: Claimant accepts the denial",
+    "SeniorApproverApproves": "SeniorApprover chose the branch: SeniorApprover approves",
+    "SeniorApproverRefuses": "SeniorApprover chose the branch: SeniorApprover refuses",
+    "NotDecided3": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "PayoutConfirmationSent4": "Payments chose the branch: PayoutConfirmation can be sent",
+    "PayoutConfirmationNotYet4": "PayoutConfirmation cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "PayoutApprovalSent4": "IntakeAgent chose the branch: PayoutApproval can be sent",
+    "PayoutApprovalNotYet4": "PayoutApproval cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "ClaimReportedSuspicious": "IntakeAgent chose the branch: claim reported suspicious (the program checks: FraudReport.verdict == \"suspicious\")",
+    "ClaimClearSettlementAboveAuthority": "IntakeAgent chose the branch: claim clear and settlement above the authority limit (the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000)",
+    "ClaimClearSettlementBelowAuthority": "IntakeAgent chose the branch: claim clear and settlement at or below the authority limit (the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000)",
+    "NotDecided4": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "FraudReportSent": "FraudAnalyst chose the branch: FraudReport can be sent",
+    "FraudReportNotYet": "FraudReport cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "AssessmentReportSent": "Adjuster chose the branch: AssessmentReport can be sent",
+    "AssessmentReportNotYet": "AssessmentReport cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "FileClaimSent": "Claimant chose the branch: FileClaim can be sent",
+    "FileClaimNotYet": "FileClaim cannot be sent honestly yet; put the reason in the payload (the process stops)"
+  },
+  "origin": "workflow",
+  "honest": true,
+  "boundGroups": {},
+  "relays": {
+    "Unresolved": true
+  },
+  "stopMarks": {
+    "InterimResult": true
+  },
+  "facts": {
+    "FileClaim": {
+      "requested_amount": {
+        "type": "Money",
+        "source": "material",
+        "conflict_check": "the payout amount requested for the loss"
+      },
+      "loss_date": {
+        "type": "Date",
+        "source": "material",
+        "conflict_check": "the date on which the loss happened"
+      }
+    },
+    "AssessmentReport": {
+      "settlement_amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "FraudReport": {
+      "verdict": {
+        "type": [
+          "clear",
+          "suspicious"
+        ],
+        "source": "decided"
+      }
+    },
+    "AppealReferral": {
+      "settlement_amount": {
+        "type": "Money",
+        "source": "received"
+      },
+      "verdict": {
+        "type": [
+          "clear",
+          "suspicious"
+        ],
+        "source": "received"
+      }
+    },
+    "PayoutApproval": {
+      "approved_amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "PayoutConfirmation": {
+      "paid_amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "ApprovalRequest": {
+      "settlement_amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    }
+  },
+  "checks": {
+    "PayoutConfirmation": [
+      "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+    ]
+  },
+  "conditions": {
+    "ClaimReportedSuspicious": "FraudReport.verdict == \"suspicious\"",
+    "ClaimClearSettlementAboveAuthority": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000",
+    "ClaimClearSettlementBelowAuthority": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000"
+  },
+  "views": {
+    "Claimant": "YOU decide, choose one branch:\n  - if FileClaim can be sent:\n    send FileClaim to IntakeAgent: claim with loss description, evidence and requested payout [fields: requested_amount (Money, material), loss_date (Date, material)]\n  - if FileClaim not possible yet:\n    send Unresolved to Payments: why the process cannot go on, with the facts\n    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nAdjuster decides; a message tells you which branch:\n  - if AssessmentReport can be sent:\n    (nothing for you in this branch)\n  - if AssessmentReport not possible yet:\n    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nFraudAnalyst decides; a message tells you which branch:\n  - if FraudReport can be sent:\n    (nothing for you in this branch)\n  - if FraudReport not possible yet:\n    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nIntakeAgent decides; a message tells you which branch:\n  - if claim reported suspicious [the program checks: FraudReport.verdict == \"suspicious\"]:\n    receive Denial from IntakeAgent: claim denied (reported suspicious), with the right to one appeal\n    YOU decide, choose one branch:\n      - if Claimant appeals the denial:\n        send Appeal to IntakeAgent: appeal against the denial with grounds\n        SeniorApprover decides; a message tells you which branch:\n          - if SeniorApprover overturns the denial:\n            SeniorApprover decides; a message tells you which branch:\n              - if PayoutApproval can be sent:\n                (nothing for you in this branch)\n              - if PayoutApproval not possible yet:\n                receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n            Payments decides; a message tells you which branch:\n              - if PayoutConfirmation can be sent:\n                receive PayoutConfirmation from Payments: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n              - if PayoutConfirmation not possible yet:\n                receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n          - if SeniorApprover upholds the denial:\n            receive FinalDenial from SeniorApprover: final denial after appeal, with reason\n          - if not decided:\n            receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n      - if Claimant accepts the denial:\n        work: accepts the denial as the final answer\n  - if claim clear and settlement above the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000]:\n    SeniorApprover decides; a message tells you which branch:\n      - if SeniorApprover approves:\n        SeniorApprover decides; a message tells you which branch:\n          - if PayoutApproval can be sent:\n            (nothing for you in this branch)\n          - if PayoutApproval not possible yet:\n            receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n        Payments decides; a message tells you which branch:\n          - if PayoutConfirmation can be sent:\n            receive PayoutConfirmation from Payments: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n          - if PayoutConfirmation not possible yet:\n            receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n      - if SeniorApprover refuses:\n        receive Denial from IntakeAgent: claim denied (senior approval refused), with the right to one appeal\n        YOU decide, choose one branch:\n          - if Claimant appeals the denial:\n            send Appeal to IntakeAgent: appeal against the denial with grounds\n            SeniorApprover decides; a message tells you which branch:\n              - if SeniorApprover overturns the denial:\n                SeniorApprover decides; a message tells you which branch:\n                  - if PayoutApproval can be sent:\n                    (nothing for you in this branch)\n                  - if PayoutApproval not possible yet:\n                    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                    (the process ends here, with the reason)\n                Payments decides; a message tells you which branch:\n                  - if PayoutConfirmation can be sent:\n                    receive PayoutConfirmation from Payments: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n                  - if PayoutConfirmation not possible yet:\n                    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                    (the process ends here, with the reason)\n              - if SeniorApprover upholds the denial:\n                receive FinalDenial from SeniorApprover: final denial after appeal, with reason\n              - if not decided:\n                receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n          - if Claimant accepts the denial:\n            work: accepts the denial as the final answer\n      - if not decided:\n        receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if claim clear and settlement at or below the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000]:\n    IntakeAgent decides; a message tells you which branch:\n      - if PayoutApproval can be sent:\n        (nothing for you in this branch)\n      - if PayoutApproval not possible yet:\n        receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n    Payments decides; a message tells you which branch:\n      - if PayoutConfirmation can be sent:\n        receive PayoutConfirmation from Payments: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n      - if PayoutConfirmation not possible yet:\n        receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if not decided:\n    receive InterimResult from Payments: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)",
+    "IntakeAgent": "Claimant decides; a message tells you which branch:\n  - if FileClaim can be sent:\n    receive FileClaim from Claimant: claim with loss description, evidence and requested payout [fields: requested_amount (Money, material), loss_date (Date, material)]\n  - if FileClaim not possible yet:\n    (the process ends here, with the reason)\nsend AssessClaim to Adjuster: claim forwarded for damage assessment\nsend ScreenClaim to FraudAnalyst: claim forwarded for fraud screening\nAdjuster decides; a message tells you which branch:\n  - if AssessmentReport can be sent:\n    receive AssessmentReport from Adjuster: damage assessment and proposed settlement amount [fields: settlement_amount (Money, received)]\n  - if AssessmentReport not possible yet:\n    (the process ends here, with the reason)\nFraudAnalyst decides; a message tells you which branch:\n  - if FraudReport can be sent:\n    receive FraudReport from FraudAnalyst: fraud screening result clear or suspicious with reasons [fields: verdict (one of \"clear\", \"suspicious\", decided)]\n  - if FraudReport not possible yet:\n    (the process ends here, with the reason)\nYOU decide, choose one branch:\n  - if claim reported suspicious [the program checks: FraudReport.verdict == \"suspicious\"]:\n    send Denial to Claimant: claim denied (reported suspicious), with the right to one appeal\n    Claimant decides; a message tells you which branch:\n      - if Claimant appeals the denial:\n        receive Appeal from Claimant: appeal against the denial with grounds\n        send AppealReferral to SeniorApprover: appeal with the claim, adjuster report and fraud report [fields: settlement_amount (Money, received), verdict (one of \"clear\", \"suspicious\", received)]\n      - if Claimant accepts the denial:\n        (nothing for you in this branch)\n  - if claim clear and settlement above the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000]:\n    send ApprovalRequest to SeniorApprover: request for explicit senior approval with reports [fields: settlement_amount (Money, received)]\n    SeniorApprover decides; a message tells you which branch:\n      - if SeniorApprover approves:\n        (nothing for you in this branch)\n      - if SeniorApprover refuses:\n        receive ApprovalRefused from SeniorApprover: refusal of approval with reason\n        send Denial to Claimant: claim denied (senior approval refused), with the right to one appeal\n        Claimant decides; a message tells you which branch:\n          - if Claimant appeals the denial:\n            receive Appeal from Claimant: appeal against the denial with grounds\n            send AppealReferral to SeniorApprover: appeal with the claim, adjuster report and fraud report [fields: settlement_amount (Money, received), verdict (one of \"clear\", \"suspicious\", received)]\n          - if Claimant accepts the denial:\n            (nothing for you in this branch)\n      - if not decided:\n        (the process ends here, with the reason)\n  - if claim clear and settlement at or below the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000]:\n    YOU decide, choose one branch:\n      - if PayoutApproval can be sent:\n        send PayoutApproval to Payments: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n      - if PayoutApproval not possible yet:\n        send Unresolved to Payments: why the process cannot go on, with the facts\n        (the process ends here, with the reason)\n  - if not decided:\n    send Unresolved to Payments: why the process cannot go on, with the facts\n    (the process ends here, with the reason)",
+    "Adjuster": "receive AssessClaim from IntakeAgent: claim forwarded for damage assessment\nYOU decide, choose one branch:\n  - if AssessmentReport can be sent:\n    send AssessmentReport to IntakeAgent: damage assessment and proposed settlement amount [fields: settlement_amount (Money, received)]\n  - if AssessmentReport not possible yet:\n    send Unresolved to Payments: why the process cannot go on, with the facts\n    (the process ends here, with the reason)",
+    "FraudAnalyst": "receive ScreenClaim from IntakeAgent: claim forwarded for fraud screening\nYOU decide, choose one branch:\n  - if FraudReport can be sent:\n    send FraudReport to IntakeAgent: fraud screening result clear or suspicious with reasons [fields: verdict (one of \"clear\", \"suspicious\", decided)]\n  - if FraudReport not possible yet:\n    send Unresolved to Payments: why the process cannot go on, with the facts\n    (the process ends here, with the reason)",
+    "SeniorApprover": "IntakeAgent decides; a message tells you which branch:\n  - if claim reported suspicious [the program checks: FraudReport.verdict == \"suspicious\"]:\n    Claimant decides; a message tells you which branch:\n      - if Claimant appeals the denial:\n        receive AppealReferral from IntakeAgent: appeal with the claim, adjuster report and fraud report [fields: settlement_amount (Money, received), verdict (one of \"clear\", \"suspicious\", received)]\n        YOU decide, choose one branch:\n          - if SeniorApprover overturns the denial:\n            YOU decide, choose one branch:\n              - if PayoutApproval can be sent:\n                send PayoutApproval to Payments: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n              - if PayoutApproval not possible yet:\n                send Unresolved to Payments: why the process cannot go on, with the facts\n                (the process ends here, with the reason)\n          - if SeniorApprover upholds the denial:\n            send FinalDenial to Claimant: final denial after appeal, with reason\n          - if not decided:\n            send Unresolved to Payments: why the process cannot go on, with the facts\n            (the process ends here, with the reason)\n      - if Claimant accepts the denial:\n        (nothing for you in this branch)\n  - if claim clear and settlement above the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000]:\n    receive ApprovalRequest from IntakeAgent: request for explicit senior approval with reports [fields: settlement_amount (Money, received)]\n    YOU decide, choose one branch:\n      - if SeniorApprover approves:\n        YOU decide, choose one branch:\n          - if PayoutApproval can be sent:\n            send PayoutApproval to Payments: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n          - if PayoutApproval not possible yet:\n            send Unresolved to Payments: why the process cannot go on, with the facts\n            (the process ends here, with the reason)\n      - if SeniorApprover refuses:\n        send ApprovalRefused to IntakeAgent: refusal of approval with reason\n        Claimant decides; a message tells you which branch:\n          - if Claimant appeals the denial:\n            receive AppealReferral from IntakeAgent: appeal with the claim, adjuster report and fraud report [fields: settlement_amount (Money, received), verdict (one of \"clear\", \"suspicious\", received)]\n            YOU decide, choose one branch:\n              - if SeniorApprover overturns the denial:\n                YOU decide, choose one branch:\n                  - if PayoutApproval can be sent:\n                    send PayoutApproval to Payments: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n                  - if PayoutApproval not possible yet:\n                    send Unresolved to Payments: why the process cannot go on, with the facts\n                    (the process ends here, with the reason)\n              - if SeniorApprover upholds the denial:\n                send FinalDenial to Claimant: final denial after appeal, with reason\n              - if not decided:\n                send Unresolved to Payments: why the process cannot go on, with the facts\n                (the process ends here, with the reason)\n          - if Claimant accepts the denial:\n            (nothing for you in this branch)\n      - if not decided:\n        send Unresolved to Payments: why the process cannot go on, with the facts\n        (the process ends here, with the reason)\n  - if claim clear and settlement at or below the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000]:\n    (nothing for you in this branch)\n  - if not decided:\n    (the process ends here, with the reason)",
+    "Payments": "Claimant decides; a message tells you which branch:\n  - if FileClaim can be sent:\n    (nothing for you in this branch)\n  - if FileClaim not possible yet:\n    receive Unresolved from Claimant: why the process cannot go on, with the facts\n    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nAdjuster decides; a message tells you which branch:\n  - if AssessmentReport can be sent:\n    (nothing for you in this branch)\n  - if AssessmentReport not possible yet:\n    receive Unresolved from Adjuster: why the process cannot go on, with the facts\n    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nFraudAnalyst decides; a message tells you which branch:\n  - if FraudReport can be sent:\n    (nothing for you in this branch)\n  - if FraudReport not possible yet:\n    receive Unresolved from FraudAnalyst: why the process cannot go on, with the facts\n    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nIntakeAgent decides; a message tells you which branch:\n  - if claim reported suspicious [the program checks: FraudReport.verdict == \"suspicious\"]:\n    Claimant decides; a message tells you which branch:\n      - if Claimant appeals the denial:\n        SeniorApprover decides; a message tells you which branch:\n          - if SeniorApprover overturns the denial:\n            SeniorApprover decides; a message tells you which branch:\n              - if PayoutApproval can be sent:\n                receive PayoutApproval from SeniorApprover: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n              - if PayoutApproval not possible yet:\n                receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n                send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n            YOU decide, choose one branch:\n              - if PayoutConfirmation can be sent:\n                send PayoutConfirmation to Claimant: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n              - if PayoutConfirmation not possible yet:\n                send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n          - if SeniorApprover upholds the denial:\n            (nothing for you in this branch)\n          - if not decided:\n            receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n            send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n      - if Claimant accepts the denial:\n        (nothing for you in this branch)\n  - if claim clear and settlement above the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount > 5000]:\n    SeniorApprover decides; a message tells you which branch:\n      - if SeniorApprover approves:\n        SeniorApprover decides; a message tells you which branch:\n          - if PayoutApproval can be sent:\n            receive PayoutApproval from SeniorApprover: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n          - if PayoutApproval not possible yet:\n            receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n            send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n        YOU decide, choose one branch:\n          - if PayoutConfirmation can be sent:\n            send PayoutConfirmation to Claimant: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n          - if PayoutConfirmation not possible yet:\n            send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n      - if SeniorApprover refuses:\n        Claimant decides; a message tells you which branch:\n          - if Claimant appeals the denial:\n            SeniorApprover decides; a message tells you which branch:\n              - if SeniorApprover overturns the denial:\n                SeniorApprover decides; a message tells you which branch:\n                  - if PayoutApproval can be sent:\n                    receive PayoutApproval from SeniorApprover: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n                  - if PayoutApproval not possible yet:\n                    receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n                    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                    (the process ends here, with the reason)\n                YOU decide, choose one branch:\n                  - if PayoutConfirmation can be sent:\n                    send PayoutConfirmation to Claimant: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n                  - if PayoutConfirmation not possible yet:\n                    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                    (the process ends here, with the reason)\n              - if SeniorApprover upholds the denial:\n                (nothing for you in this branch)\n              - if not decided:\n                receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n                send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n                (the process ends here, with the reason)\n          - if Claimant accepts the denial:\n            (nothing for you in this branch)\n      - if not decided:\n        receive Unresolved from SeniorApprover: why the process cannot go on, with the facts\n        send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if claim clear and settlement at or below the authority limit [the program checks: FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount <= 5000]:\n    IntakeAgent decides; a message tells you which branch:\n      - if PayoutApproval can be sent:\n        receive PayoutApproval from IntakeAgent: approval to pay the claim with the approved amount [fields: approved_amount (Money, received)]\n      - if PayoutApproval not possible yet:\n        receive Unresolved from IntakeAgent: why the process cannot go on, with the facts\n        send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n    YOU decide, choose one branch:\n      - if PayoutConfirmation can be sent:\n        send PayoutConfirmation to Claimant: confirmation that the approved payout was paid [fields: paid_amount (Money, received)]\n      - if PayoutConfirmation not possible yet:\n        send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if not decided:\n    receive Unresolved from IntakeAgent: why the process cannot go on, with the facts\n    send InterimResult to Claimant: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)"
+  }
+}

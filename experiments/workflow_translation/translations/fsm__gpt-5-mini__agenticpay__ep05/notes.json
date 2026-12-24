@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts these eight messages only in the stated linear order with fixed sender and receiver roles.",
+  "reachable_end": false,
+  "stuck_state": "If the configured roles omit Buyer at the initial state, no role is eligible to send FundEscrow and the state is not terminal.",
+  "left_out": [
+    "The configured role list is dynamic, while the protocol declares fixed roles.",
+    "The controller validates envelope fields and string types for sender, receiver, and label; payload can be any JSON value, while the protocol uses String.",
+    "The controller records payloads, history, and an accepted-message counter, but does not validate payload content or use the counter to gate messages."
+  ]
+}

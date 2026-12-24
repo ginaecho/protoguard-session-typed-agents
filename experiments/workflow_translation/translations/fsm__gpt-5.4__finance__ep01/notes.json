@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "With all six roles declared, the controller restricts accepted messages to this workflow, with a high-or-standard branch and independent messages linearized in a fixed order.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload validation, including amount parsing and sign, substantive text, path wording, and approval prefixes.",
+    "The revenue threshold that determines the high or standard branch.",
+    "Runtime role declarations and the eligibility checks that depend on the current state."
+  ]
+}

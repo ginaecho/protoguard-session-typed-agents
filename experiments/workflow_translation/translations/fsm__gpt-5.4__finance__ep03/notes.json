@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "The controller sends one RevenuePath notification to TaxVerifier, Writer, and TaxSpecialist as a single message, but the required protocol message form has one receiver.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload checks, including numeric extraction, sign constraints, the revenue threshold, branch-specific text, substantive length, required numeric content, and the approval prefix.",
+    "Alternative accepted spellings for each message label.",
+    "The configured role subset, which can omit roles needed to complete the workflow."
+  ]
+}

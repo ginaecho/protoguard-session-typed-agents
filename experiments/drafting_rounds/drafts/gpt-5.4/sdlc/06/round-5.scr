@@ -1,0 +1,46 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    rec ReviewCycle {
+        SubmitArtifact(String) from Author to Merger;
+        ReviewRequest(String) from Merger to QualityReviewer;
+        ReviewRequest(String) from Merger to SecurityReviewer;
+        ReviewRequest(String) from Merger to ArchReviewer;
+        ReviewRequest(String) from Merger to ResponsibleAIReviewer;
+        QualityVerdict(String) from QualityReviewer to Merger;
+        SecurityVerdict(String) from SecurityReviewer to Merger;
+        ArchVerdict(String) from ArchReviewer to Merger;
+        RAIVerdict(String) from ResponsibleAIReviewer to Merger;
+        OutcomeToAuthor(String) from Merger to Author;
+        OutcomeToDevOps(String) from Merger to DevOps;
+        OutcomeToQuality(String) from Merger to QualityReviewer;
+        OutcomeToSecurity(String) from Merger to SecurityReviewer;
+        OutcomeToArch(String) from Merger to ArchReviewer;
+        OutcomeToRAI(String) from Merger to ResponsibleAIReviewer;
+        choice at Merger {
+            Approve(String) from Merger to Author;
+            Deploy(String) from Merger to DevOps;
+            NotifyQualityApproved(String) from Merger to QualityReviewer;
+            NotifySecurityApproved(String) from Merger to SecurityReviewer;
+            NotifyArchApproved(String) from Merger to ArchReviewer;
+            NotifyRAIApproved(String) from Merger to ResponsibleAIReviewer;
+        } or {
+            Revise(String) from Merger to Author;
+            Hold(String) from Merger to DevOps;
+            NotifyQualityRevision(String) from Merger to QualityReviewer;
+            NotifySecurityRevision(String) from Merger to SecurityReviewer;
+            NotifyArchRevision(String) from Merger to ArchReviewer;
+            NotifyRAIRevision(String) from Merger to ResponsibleAIReviewer;
+            continue ReviewCycle;
+        } or {
+            Reject(String) from Merger to Author;
+            AbortDeploy(String) from Merger to DevOps;
+            NotifyQualityRejected(String) from Merger to QualityReviewer;
+            NotifySecurityRejected(String) from Merger to SecurityReviewer;
+            NotifyArchRejected(String) from Merger to ArchReviewer;
+            NotifyRAIRejected(String) from Merger to ResponsibleAIReviewer;
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts only one fixed sequence of eight role-to-role messages, so its accepted order is translatable.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The msg_count and max_messages counter can mark the controller finished before SettlementComplete; Scribble cannot express this counter-based terminal condition.",
+    "The controller's internal state flags and outcome value are not messages."
+  ]
+}

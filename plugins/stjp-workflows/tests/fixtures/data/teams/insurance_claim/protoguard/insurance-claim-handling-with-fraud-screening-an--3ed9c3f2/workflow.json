@@ -1,0 +1,663 @@
+{
+  "workflow_name": "InsuranceClaimFraudTieredApproval",
+  "steps": [
+    {
+      "message": {
+        "from": "Claimant",
+        "to": "IntakeAgent",
+        "label": "FileClaim",
+        "content": "claim with loss description, evidence and requested payout",
+        "fields": {
+          "requested_amount": {
+            "type": "Money",
+            "source": "material",
+            "conflict_check": "the payout amount requested for the loss"
+          },
+          "loss_date": {
+            "type": "Date",
+            "source": "material",
+            "conflict_check": "the date on which the loss happened"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "IntakeAgent",
+        "to": "Adjuster",
+        "label": "AssessClaim",
+        "content": "claim forwarded for damage assessment"
+      }
+    },
+    {
+      "message": {
+        "from": "IntakeAgent",
+        "to": "FraudAnalyst",
+        "label": "ScreenClaim",
+        "content": "claim forwarded for fraud screening"
+      }
+    },
+    {
+      "message": {
+        "from": "Adjuster",
+        "to": "IntakeAgent",
+        "label": "AssessmentReport",
+        "content": "damage assessment and proposed settlement amount",
+        "fields": {
+          "settlement_amount": {
+            "type": "Money",
+            "source": "received"
+          }
+        },
+        "can_fail": true
+      }
+    },
+    {
+      "message": {
+        "from": "FraudAnalyst",
+        "to": "IntakeAgent",
+        "label": "FraudReport",
+        "content": "fraud screening result clear or suspicious with reasons",
+        "fields": {
+          "verdict": {
+            "type": [
+              "clear",
+              "suspicious"
+            ],
+            "source": "decided"
+          }
+        },
+        "can_fail": true
+      }
+    },
+    {
+      "decision": {
+        "by": "IntakeAgent",
+        "branches": [
+          {
+            "when": "claim reported suspicious",
+            "if": "FraudReport.verdict == \"suspicious\"",
+            "steps": [
+              {
+                "message": {
+                  "from": "IntakeAgent",
+                  "to": "Claimant",
+                  "label": "Denial",
+                  "content": "claim denied (reported suspicious), with the right to one appeal"
+                }
+              },
+              {
+                "decision": {
+                  "by": "Claimant",
+                  "not_decided": false,
+                  "branches": [
+                    {
+                      "when": "Claimant appeals the denial",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Claimant",
+                            "to": "IntakeAgent",
+                            "label": "Appeal",
+                            "content": "appeal against the denial with grounds"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "IntakeAgent",
+                            "to": "SeniorApprover",
+                            "label": "AppealReferral",
+                            "content": "appeal with the claim, adjuster report and fraud report",
+                            "fields": {
+                              "settlement_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              },
+                              "verdict": {
+                                "type": [
+                                  "clear",
+                                  "suspicious"
+                                ],
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "SeniorApprover",
+                            "branches": [
+                              {
+                                "when": "SeniorApprover overturns the denial",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "SeniorApprover",
+                                      "to": "Payments",
+                                      "label": "PayoutApproval",
+                                      "content": "approval to pay the claim with the approved amount",
+                                      "fields": {
+                                        "approved_amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      },
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Payments",
+                                      "to": "Claimant",
+                                      "label": "PayoutConfirmation",
+                                      "content": "confirmation that the approved payout was paid",
+                                      "fields": {
+                                        "paid_amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      },
+                                      "checks": [
+                                        "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+                                      ],
+                                      "can_fail": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "SeniorApprover upholds the denial",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "SeniorApprover",
+                                      "to": "Claimant",
+                                      "label": "FinalDenial",
+                                      "content": "final denial after appeal, with reason"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "Claimant accepts the denial",
+                      "steps": [
+                        {
+                          "work": {
+                            "by": "Claimant",
+                            "what": "accepts the denial as the final answer"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "claim clear and settlement above the authority limit",
+            "if": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount >= 5000",
+            "steps": [
+              {
+                "message": {
+                  "from": "IntakeAgent",
+                  "to": "SeniorApprover",
+                  "label": "ApprovalRequest",
+                  "content": "request for explicit senior approval with reports",
+                  "fields": {
+                    "settlement_amount": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "SeniorApprover",
+                  "branches": [
+                    {
+                      "when": "SeniorApprover approves",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SeniorApprover",
+                            "to": "Payments",
+                            "label": "PayoutApproval",
+                            "content": "approval to pay the claim with the approved amount",
+                            "fields": {
+                              "approved_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Payments",
+                            "to": "Claimant",
+                            "label": "PayoutConfirmation",
+                            "content": "confirmation that the approved payout was paid",
+                            "fields": {
+                              "paid_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+                            ],
+                            "can_fail": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "SeniorApprover refuses",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SeniorApprover",
+                            "to": "IntakeAgent",
+                            "label": "ApprovalRefused",
+                            "content": "refusal of approval with reason"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "IntakeAgent",
+                            "to": "Claimant",
+                            "label": "Denial",
+                            "content": "claim denied (senior approval refused), with the right to one appeal"
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "Claimant",
+                            "not_decided": false,
+                            "branches": [
+                              {
+                                "when": "Claimant appeals the denial",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Claimant",
+                                      "to": "IntakeAgent",
+                                      "label": "Appeal",
+                                      "content": "appeal against the denial with grounds"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "IntakeAgent",
+                                      "to": "SeniorApprover",
+                                      "label": "AppealReferral",
+                                      "content": "appeal with the claim, adjuster report and fraud report",
+                                      "fields": {
+                                        "settlement_amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        },
+                                        "verdict": {
+                                          "type": [
+                                            "clear",
+                                            "suspicious"
+                                          ],
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "decision": {
+                                      "by": "SeniorApprover",
+                                      "branches": [
+                                        {
+                                          "when": "SeniorApprover overturns the denial",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "SeniorApprover",
+                                                "to": "Payments",
+                                                "label": "PayoutApproval",
+                                                "content": "approval to pay the claim with the approved amount",
+                                                "fields": {
+                                                  "approved_amount": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                },
+                                                "can_fail": true
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Payments",
+                                                "to": "Claimant",
+                                                "label": "PayoutConfirmation",
+                                                "content": "confirmation that the approved payout was paid",
+                                                "fields": {
+                                                  "paid_amount": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                },
+                                                "checks": [
+                                                  "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+                                                ],
+                                                "can_fail": true
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "when": "SeniorApprover upholds the denial",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "SeniorApprover",
+                                                "to": "Claimant",
+                                                "label": "FinalDenial",
+                                                "content": "final denial after appeal, with reason"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "Claimant accepts the denial",
+                                "steps": [
+                                  {
+                                    "work": {
+                                      "by": "Claimant",
+                                      "what": "accepts the denial as the final answer"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "claim clear and settlement at or below the authority limit",
+            "if": "FraudReport.verdict == \"clear\" and AssessmentReport.settlement_amount < 5000",
+            "steps": [
+              {
+                "decision": {
+                  "by": "IntakeAgent",
+                  "branches": [
+                    {
+                      "when": "the IntakeAgent approves",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "IntakeAgent",
+                            "to": "Payments",
+                            "label": "PayoutApproval",
+                            "content": "approval to pay the claim with the approved amount",
+                            "fields": {
+                              "approved_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Payments",
+                            "to": "Claimant",
+                            "label": "PayoutConfirmation",
+                            "content": "confirmation that the approved payout was paid",
+                            "fields": {
+                              "paid_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+                            ],
+                            "can_fail": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the IntakeAgent declines, with the reason",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "IntakeAgent",
+                            "to": "Claimant",
+                            "label": "Denial",
+                            "content": "claim denied (senior approval refused), with the right to one appeal"
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "Claimant",
+                            "not_decided": false,
+                            "branches": [
+                              {
+                                "when": "Claimant appeals the denial",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Claimant",
+                                      "to": "IntakeAgent",
+                                      "label": "Appeal",
+                                      "content": "appeal against the denial with grounds"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "IntakeAgent",
+                                      "to": "SeniorApprover",
+                                      "label": "AppealReferral",
+                                      "content": "appeal with the claim, adjuster report and fraud report",
+                                      "fields": {
+                                        "settlement_amount": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        },
+                                        "verdict": {
+                                          "type": [
+                                            "clear",
+                                            "suspicious"
+                                          ],
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "decision": {
+                                      "by": "SeniorApprover",
+                                      "branches": [
+                                        {
+                                          "when": "SeniorApprover overturns the denial",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "SeniorApprover",
+                                                "to": "Payments",
+                                                "label": "PayoutApproval",
+                                                "content": "approval to pay the claim with the approved amount",
+                                                "fields": {
+                                                  "approved_amount": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                },
+                                                "can_fail": true
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Payments",
+                                                "to": "Claimant",
+                                                "label": "PayoutConfirmation",
+                                                "content": "confirmation that the approved payout was paid",
+                                                "fields": {
+                                                  "paid_amount": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                },
+                                                "checks": [
+                                                  "PayoutConfirmation.paid_amount == PayoutApproval.approved_amount"
+                                                ],
+                                                "can_fail": true
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "when": "SeniorApprover upholds the denial",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "SeniorApprover",
+                                                "to": "Claimant",
+                                                "label": "FinalDenial",
+                                                "content": "final denial after appeal, with reason"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "Claimant accepts the denial",
+                                "steps": [
+                                  {
+                                    "work": {
+                                      "by": "Claimant",
+                                      "what": "accepts the denial as the final answer"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "The IntakeAgent may decide only after it has both reports.",
+      "enforced_by": [
+        "AssessmentReport"
+      ],
+      "before": "PayoutApproval"
+    },
+    {
+      "rule": "The IntakeAgent may decide only after it has both reports.",
+      "enforced_by": [
+        "FraudReport"
+      ],
+      "before": "PayoutApproval"
+    },
+    {
+      "rule": "The IntakeAgent may decide only after it has both reports.",
+      "enforced_by": [
+        "AssessmentReport"
+      ],
+      "before": "Denial"
+    },
+    {
+      "rule": "The IntakeAgent may decide only after it has both reports.",
+      "enforced_by": [
+        "FraudReport"
+      ],
+      "before": "Denial"
+    },
+    {
+      "rule": "A clear claim with a settlement above the authority limit needs the SeniorApprover's explicit approval; below the limit the IntakeAgent may approve alone.",
+      "enforced_by": [
+        "PayoutApproval"
+      ],
+      "before": "PayoutConfirmation"
+    },
+    {
+      "rule": "A denied claim entitles the Claimant to one appeal: if the Claimant appeals, the SeniorApprover re-decides and that decision is final.",
+      "enforced_by": [
+        "PayoutApproval",
+        "FinalDenial"
+      ],
+      "after": "Appeal"
+    },
+    {
+      "rule": "In every case the Claimant must receive a final answer (paid or denied), no payout may be issued without an approval, and no payout may be issued for a claim reported suspicious unless the SeniorApprover overturned the denial on appeal.",
+      "enforced_by": [
+        "PayoutConfirmation",
+        "Denial",
+        "FinalDenial"
+      ]
+    },
+    {
+      "rule": "In every case the Claimant must receive a final answer (paid or denied), no payout may be issued without an approval, and no payout may be issued for a claim reported suspicious unless the SeniorApprover overturned the denial on appeal.",
+      "enforced_by": [
+        "PayoutConfirmation"
+      ],
+      "after": "PayoutApproval"
+    },
+    {
+      "rule": "An approved claim is paid by Payments, which confirms the payout.",
+      "enforced_by": [
+        "PayoutConfirmation"
+      ],
+      "after": "PayoutApproval"
+    }
+  ],
+  "result": {
+    "from": "Payments",
+    "to": "Claimant"
+  },
+  "not_outcomes": [
+    {
+      "label": "AssessmentReport",
+      "reason": "the Adjuster's report the IntakeAgent decides on (\"may decide only after it has both reports\"); the results are the approval, the denial and the payout"
+    },
+    {
+      "label": "FraudReport",
+      "reason": "the FraudAnalyst's screening report the IntakeAgent decides on; the results are the approval, the denial and the payout"
+    },
+    {
+      "label": "ApprovalRequest",
+      "reason": "the IntakeAgent asks the SeniorApprover for explicit approval above the authority limit; the result is the SeniorApprover's decision"
+    }
+  ]
+}

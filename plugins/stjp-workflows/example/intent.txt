@@ -1,0 +1,21 @@
+PURPOSE: Decide on a customer's refund request and give the customer a final answer.
+
+ROLES: Customer, SupportAgent, FinanceApprover.
+
+FLOW:
+1. Customer sends SupportAgent a RefundRequest: order 4471, a kettle that arrived broken on 2026-10-02, amount 180 EUR.
+2. SupportAgent checks the request against the order record and the return policy, then decides whether it is eligible. Under the policy, damaged goods reported within 14 days of delivery are eligible.
+3. If it is not eligible, SupportAgent sends the Customer a refusal with the reason.
+4. If it is eligible and the amount is above 150 EUR, SupportAgent sends an ApprovalRequest to FinanceApprover, and FinanceApprover sends back an ApprovalDecision (approve or reject). If approved, SupportAgent tells the Customer the refund is granted. If rejected, SupportAgent sends the Customer a refusal with the reason.
+5. If it is eligible and the amount is 150 EUR or less, SupportAgent tells the Customer the refund is granted, with no approval step.
+6. The final answer always goes from SupportAgent to the Customer.
+
+RULES:
+- "a refund above 150 EUR must be approved by a finance approver before the customer is told the outcome" (your prompt)
+- "the customer must get a final answer." (your prompt)
+- "A refund above 150 EUR must be approved by the finance approver before the customer is told the outcome." (return policy)
+
+MATERIAL:
+- Customer: the request (order 4471, kettle arrived broken on 2026-10-02, 180 EUR).
+- SupportAgent: the order record (order 4471, "Steel kettle 1.7 L", price 180 EUR, purchased 2026-09-28, delivered 2026-10-02, damage reported 2026-10-03: "arrived broken, lid cracked") and the return policy text.
+- FinanceApprover: no material of its own.

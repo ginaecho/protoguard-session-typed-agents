@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts only the next message in one fixed eight-message sequence with fixed sender and receiver roles.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The controller rejects non-dict envelopes and envelopes missing a truthy sender, receiver, or label.",
+    "The controller does not check payload type or contents; action_request describes business content but evaluate accepts any payload.",
+    "Configured state.roles does not control eligibility or routing; enforcement always uses the fixed role mappings."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "The only reachable state is a non-terminal startup deadlock, which a Scribble protocol cannot distinguish from normal completion.",
+  "reachable_end": false,
+  "stuck_state": "At startup, no role can send: Buyer requires DeliverGoods, Escrow requires a new FundEscrow, Seller requires FundsSecured, and Carrier requires ShipGoods.",
+  "left_out": [
+    "The FundEscrow and FundsSecured counters and their equality/inequality checks.",
+    "The sent flags, including the rule that all labels except FundEscrow can be sent only once.",
+    "The state-dependent eligibility predicates and the terminal-state test."
+  ]
+}

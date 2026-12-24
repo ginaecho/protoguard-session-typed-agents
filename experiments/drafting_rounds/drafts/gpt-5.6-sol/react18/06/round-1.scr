@@ -1,0 +1,67 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(
+    role Commander,
+    role Auditor,
+    role DepSurgeon,
+    role ClassSurgeon,
+    role BatchingFixer,
+    role TestGuardian
+) {
+    BeginAudit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+
+    BeginDependencyUpgrade(String) from Commander to DepSurgeon;
+    DependencyUpgradeComplete(String) from DepSurgeon to Commander;
+
+    BeginClassComponentMigration(String) from Commander to ClassSurgeon;
+    ClassComponentMigrationComplete(String) from ClassSurgeon to Commander;
+
+    BeginBatchingMigration(String) from Commander to BatchingFixer;
+    BatchingMigrationComplete(String) from BatchingFixer to Commander;
+
+    rec Verify {
+        RunTestSuite(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            TestsPassed(String) from TestGuardian to Auditor;
+            TestsPassed(String) from TestGuardian to DepSurgeon;
+            TestsPassed(String) from TestGuardian to ClassSurgeon;
+            TestsPassed(String) from TestGuardian to BatchingFixer;
+            MigrationSignedOff(String) from Commander to Auditor;
+            MigrationSignedOff(String) from Commander to DepSurgeon;
+            MigrationSignedOff(String) from Commander to ClassSurgeon;
+            MigrationSignedOff(String) from Commander to BatchingFixer;
+            MigrationSignedOff(String) from Commander to TestGuardian;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            DependencyRegression(String) from TestGuardian to Auditor;
+            DependencyRegression(String) from TestGuardian to DepSurgeon;
+            DependencyRegression(String) from TestGuardian to ClassSurgeon;
+            DependencyRegression(String) from TestGuardian to BatchingFixer;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependencyRegressionFixed(String) from DepSurgeon to Commander;
+            continue Verify;
+        } or {
+            ClassComponentRegression(String) from TestGuardian to Commander;
+            ClassComponentRegression(String) from TestGuardian to Auditor;
+            ClassComponentRegression(String) from TestGuardian to DepSurgeon;
+            ClassComponentRegression(String) from TestGuardian to ClassSurgeon;
+            ClassComponentRegression(String) from TestGuardian to BatchingFixer;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassComponentRegressionFixed(String) from ClassSurgeon to Commander;
+            continue Verify;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            BatchingRegression(String) from TestGuardian to Auditor;
+            BatchingRegression(String) from TestGuardian to DepSurgeon;
+            BatchingRegression(String) from TestGuardian to ClassSurgeon;
+            BatchingRegression(String) from TestGuardian to BatchingFixer;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingRegressionFixed(String) from BatchingFixer to Commander;
+            continue Verify;
+        }
+    }
+}

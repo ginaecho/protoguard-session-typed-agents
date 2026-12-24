@@ -1,0 +1,50 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.4",
+ "episode": 4,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role DevOps, but got Author at 18:59 to 18:65\n       in: /work/_stjp_tmp/round-1.nuscr"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role Author, but got DevOps at 26:59 to 26:65\n       in: /work/_stjp_tmp/round-2.nuscr"
+  },
+  {
+   "round": 3,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 4,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 5,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 6,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 8"
+  },
+  {
+   "round": 7,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 10"
+  },
+  {
+   "round": 8,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 5"
+  }
+ ],
+ "valid_at_round": null,
+ "tokens": 38875,
+ "faithful": null
+}

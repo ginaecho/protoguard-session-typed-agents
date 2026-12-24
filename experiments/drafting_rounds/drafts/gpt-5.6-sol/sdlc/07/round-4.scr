@@ -1,0 +1,53 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(
+    role Author,
+    role QualityReviewer,
+    role SecurityReviewer,
+    role ArchReviewer,
+    role ResponsibleAIReviewer,
+    role Merger,
+    role DevOps
+) {
+    rec Round {
+        SubmitArtifact(String) from Author to Merger;
+        ImmutableArtifact(String) from Merger to QualityReviewer;
+        ImmutableArtifact(String) from Merger to SecurityReviewer;
+        ImmutableArtifact(String) from Merger to ArchReviewer;
+        ImmutableArtifact(String) from Merger to ResponsibleAIReviewer;
+
+        QualityVerdictOKOrNOWithReason(String) from QualityReviewer to Merger;
+        SecurityVerdictOKOrNOWithReason(String) from SecurityReviewer to Merger;
+        ArchitectureVerdictOKOrNOWithReason(String) from ArchReviewer to Merger;
+        ResponsibleAIVerdictOKOrNOWithReason(String) from ResponsibleAIReviewer to Merger;
+
+        choice at Merger {
+            ApprovedZeroNO(String) from Merger to Author;
+            QualityApprovalNotice(String) from Merger to QualityReviewer;
+            SecurityApprovalNotice(String) from Merger to SecurityReviewer;
+            ArchitectureApprovalNotice(String) from Merger to ArchReviewer;
+            ResponsibleAIApprovalNotice(String) from Merger to ResponsibleAIReviewer;
+            ReleaseApproved(String) from Merger to DevOps;
+            Deployed(String) from DevOps to Merger;
+        } or {
+            RevisionRequiredExactlyOneNO(String) from Merger to Author;
+            QualityRevisionNotice(String) from Merger to QualityReviewer;
+            SecurityRevisionNotice(String) from Merger to SecurityReviewer;
+            ArchitectureRevisionNotice(String) from Merger to ArchReviewer;
+            ResponsibleAIRevisionNotice(String) from Merger to ResponsibleAIReviewer;
+            ReleaseHeld(String) from Merger to DevOps;
+            ReleaseHoldAcknowledged(String) from DevOps to Merger;
+            continue Round;
+        } or {
+            RejectedTwoOrMoreNO(String) from Merger to Author;
+            QualityRejectionNotice(String) from Merger to QualityReviewer;
+            SecurityRejectionNotice(String) from Merger to SecurityReviewer;
+            ArchitectureRejectionNotice(String) from Merger to ArchReviewer;
+            ResponsibleAIRejectionNotice(String) from Merger to ResponsibleAIReviewer;
+            ReleaseCancelled(String) from Merger to DevOps;
+            ReleaseCancellationAcknowledged(String) from DevOps to Merger;
+        }
+    }
+}

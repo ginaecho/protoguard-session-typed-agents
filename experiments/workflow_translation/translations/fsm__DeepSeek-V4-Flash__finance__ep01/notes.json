@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller enforces a stateful message order that can be represented as a global protocol, including its accepted early-audit branch.",
+  "reachable_end": false,
+  "stuck_state": "After the early-audit branch reaches phase=writer_ready with path_sent_to[Writer] false, Writer is the only eligible role but quarterly_report is rejected because the required Writer path notification is missing.",
+  "left_out": [
+    "Payload validation: numeric and positive/non-negative fetched amounts, non-empty analysis/report text, and approval text starting with Approved or Verified.",
+    "Revenue threshold calculation and the matching high/standard condition for audit_report versus acknowledge_standard.",
+    "Duplicate-message guards and state flags/counters that control eligibility and completion.",
+    "The controller's distinction between completed partial and completed success outcomes."
+  ]
+}

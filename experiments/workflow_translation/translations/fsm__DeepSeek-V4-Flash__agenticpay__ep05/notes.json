@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "From the initial state, the controller accepts one fixed sequence of messages and then reaches its complete phase.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The controller requires sender, receiver, and label to be non-empty.",
+    "The controller checks evidence flags and duplicate-message flags in state.",
+    "The payload is read but has no validation rules."
+  ]
+}

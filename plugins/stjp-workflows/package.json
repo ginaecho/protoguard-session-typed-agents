@@ -1,0 +1,19 @@
+{
+  "name": "stjp-workflows",
+  "version": "0.2.0",
+  "description": "Session-typed workflows for groups of subagents: nuScr-validated, cached, gated and scheduled",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "stjp": "bin/stjp.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "jsdom": "29.1.1"
+  },
+  "scripts": {
+    "test": "node --test tests/lazy.test.js tests/engine.test.js tests/hook.test.js tests/runtime.test.js tests/bounds.test.js tests/confidence.test.js tests/compile.test.js tests/escape.test.js tests/honest.test.js tests/rules.test.js tests/review.test.js tests/again.test.js tests/intent.test.js tests/mechanize.test.js tests/causal.test.js tests/facts.test.js tests/source-contract.test.js tests/cache-task.test.js tests/chain-once.test.js tests/routing.test.js tests/extend.test.js tests/stops.test.js tests/outcome.test.js tests/redo.test.js tests/availability.test.js tests/scheduler.test.js tests/input.test.js tests/helper.test.js tests/tokens.test.js tests/program-roles.test.js tests/connections.test.js tests/links.test.js tests/validate.test.js tests/instance.test.js tests/gate-route.test.js tests/needs.test.js tests/decided.test.js tests/condition-outcome.test.js tests/knowledge.test.js tests/checks-split.test.js tests/evidence.test.js tests/aggregate.test.js tests/decision-facts.test.js tests/foundry.test.js tests/feedback.test.js tests/checker.test.js tests/code.test.js"
+  }
+}

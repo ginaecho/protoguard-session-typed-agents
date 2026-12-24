@@ -1,0 +1,39 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    Commander -> Auditor: run_task(String);
+    Auditor -> Commander: report_results(String);
+    Commander -> DepSurgeon: run_task(String);
+    choice at DepSurgeon {
+        DepSurgeon -> Commander: report_results(String);
+    } or {
+        DepSurgeon -> Commander: report_results(String);
+        Commander -> ClassSurgeon: run_task(String);
+        ClassSurgeon -> Commander: report_results(String);
+        Commander -> BatchingFixer: run_task(String);
+        BatchingFixer -> Commander: report_results(String);
+        Commander -> TestGuardian: run_task(String);
+        choice at TestGuardian {
+            TestGuardian -> Commander: report_results(String);
+        } or {
+            TestGuardian -> Commander: report_results(String);
+            rec Regression {
+                choice at Commander {
+                    Commander -> ClassSurgeon: run_task(String);
+                    ClassSurgeon -> Commander: report_results(String);
+                } or {
+                    Commander -> BatchingFixer: run_task(String);
+                    BatchingFixer -> Commander: report_results(String);
+                }
+                Commander -> TestGuardian: run_task(String);
+                choice at TestGuardian {
+                    TestGuardian -> Commander: report_results(String);
+                } or {
+                    TestGuardian -> Commander: report_results(String);
+                    continue Regression;
+                }
+            }
+        }
+    }
+}

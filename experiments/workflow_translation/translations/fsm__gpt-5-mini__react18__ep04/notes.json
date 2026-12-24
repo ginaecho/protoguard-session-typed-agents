@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "In the deps_blocked phase, either Commander or TestGuardian may send next, which cannot be expressed as a choice controlled by one role.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload JSON shape, required fields, and values such as the exact React version and zero test failures.",
+    "State checks and counters, including completion flags, revision counts, and test-run history.",
+    "Validation and rejection behavior for malformed envelopes, ineligible senders, and invalid messages."
+  ]
+}

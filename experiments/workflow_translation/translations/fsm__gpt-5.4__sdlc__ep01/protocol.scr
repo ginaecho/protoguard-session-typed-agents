@@ -1,0 +1,42 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+  rec Round {
+    AuthorStart(String) from Author to QualityReviewer;
+    AuthorStart(String) from Author to SecurityReviewer;
+    AuthorStart(String) from Author to ArchReviewer;
+    AuthorStart(String) from Author to ResponsibleAIReviewer;
+
+    Verdict(String) from QualityReviewer to Merger;
+    Verdict(String) from SecurityReviewer to Merger;
+    Verdict(String) from ArchReviewer to Merger;
+    Verdict(String) from ResponsibleAIReviewer to Merger;
+
+    choice at Merger {
+      approve(String) from Merger to Author;
+      approve(String) from Merger to QualityReviewer;
+      approve(String) from Merger to SecurityReviewer;
+      approve(String) from Merger to ArchReviewer;
+      approve(String) from Merger to ResponsibleAIReviewer;
+      approve(String) from Merger to DevOps;
+      deploy_result(String) from DevOps to Merger;
+    } or {
+      revise(String) from Merger to Author;
+      revise(String) from Merger to QualityReviewer;
+      revise(String) from Merger to SecurityReviewer;
+      revise(String) from Merger to ArchReviewer;
+      revise(String) from Merger to ResponsibleAIReviewer;
+      revise(String) from Merger to DevOps;
+      continue Round;
+    } or {
+      reject(String) from Merger to Author;
+      reject(String) from Merger to QualityReviewer;
+      reject(String) from Merger to SecurityReviewer;
+      reject(String) from Merger to ArchReviewer;
+      reject(String) from Merger to ResponsibleAIReviewer;
+      reject(String) from Merger to DevOps;
+      withheld(String) from DevOps to Merger;
+    }
+  }
+}

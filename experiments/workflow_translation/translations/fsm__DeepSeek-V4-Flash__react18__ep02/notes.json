@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller's accepted messages follow a phase-ordered flow, with its payload-selected branches representable as alternatives.",
+  "reachable_end": false,
+  "stuck_state": "After TestGuardian sends tests_failed with a payload selecting class-surgeon or batching-fixer, the phase becomes class-surgeon or batching-fixer, which no phase handler recognizes, so no role is eligible and every message is rejected.",
+  "left_out": [
+    "Payload keyword checks that select the responsible surgeon and the next phase, including the phase-name mismatch that causes tests_failed to deadlock for class-surgeon and batching-fixer payloads.",
+    "Payload requirements and content, including issue counts, evidence, file counts, and flushSync counts.",
+    "State predicates and counters such as completion flags, failure counts, and regression loop counts.",
+    "The controller's config value and audit-report-exists flag."
+  ]
+}

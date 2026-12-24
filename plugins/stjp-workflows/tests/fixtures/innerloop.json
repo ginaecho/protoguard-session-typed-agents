@@ -1,0 +1,9 @@
+{"workflow_name":"Approval","rules":[{"rule":"the manager must approve","enforced_by":["Approve"]}],"steps":[
+ {"message":{"from":"Clerk","to":"Manager","label":"Request","content":"r"}},
+ {"decision":{"by":"Manager","branches":[
+   {"when":"approvable","steps":[{"message":{"from":"Manager","to":"Clerk","label":"Approve","content":"a"}}]}],
+  "not_decided":[{"loop":{"name":"Clarify","max":2,"steps":[
+    {"message":{"from":"Manager","to":"Clerk","label":"Question","content":"q"}},
+    {"decision":{"by":"Clerk","not_decided":false,"branches":[
+      {"when":"needs another question","steps":[{"message":{"from":"Clerk","to":"Manager","label":"PartialAnswer","content":"p"}},{"repeat":"Clarify"}]},
+      {"when":"answered","steps":[{"message":{"from":"Clerk","to":"Manager","label":"Answer","content":"a"}}]}]}}]}}]}}]}

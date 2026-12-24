@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "Every accepted message advances the same eight-message chain, which can be written as a fixed protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Message payloads are read but are not validated.",
+    "The total-message limit and its terminal outcome are not represented.",
+    "Rejected messages increment the consecutive-rejection counter, which can make the controller terminal.",
+    "The controller's configurable role list and case ID are not represented."
+  ]
+}

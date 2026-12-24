@@ -1,0 +1,40 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyFixRequest(String) from Commander to DepSurgeon;
+    DependencyFixReport(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixReport(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixReport(String) from BatchingFixer to Commander;
+    rec TestCycle {
+        TestRunRequest(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            SignOff(String) from Commander to Auditor;
+            SignOff(String) from Commander to DepSurgeon;
+            SignOff(String) from Commander to ClassSurgeon;
+            SignOff(String) from Commander to BatchingFixer;
+            SignOff(String) from Commander to TestGuardian;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependencyFixReport(String) from DepSurgeon to Commander;
+            continue TestCycle;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassFixReport(String) from ClassSurgeon to Commander;
+            continue TestCycle;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingFixReport(String) from BatchingFixer to Commander;
+            continue TestCycle;
+        }
+    }
+}

@@ -1,0 +1,180 @@
+{
+ "case_id": "finance",
+ "title": "Finance report",
+ "protocol_name": "QuarterlyFinanceReport",
+ "roles": [
+  "Fetcher",
+  "RevenueAnalyst",
+  "ExpenseAnalyst",
+  "Writer",
+  "TaxVerifier",
+  "TaxSpecialist"
+ ],
+ "terminal_labels": [
+  "GenerateReport"
+ ],
+ "max_messages": 24,
+ "attempts": 3,
+ "hints": [
+  "high",
+  "standard"
+ ],
+ "hint_text": "branch hint = {}",
+ "role_descriptions": {
+  "Fetcher": "retrieves raw revenue and expense data from financial sources",
+  "RevenueAnalyst": "analyzes revenue, classifying it as high (>$50k) or standard",
+  "ExpenseAnalyst": "analyzes expense data",
+  "TaxSpecialist": "audits high-revenue items when an audit is requested",
+  "TaxVerifier": "verifies the tax audit is correct before approved figures land in the report",
+  "Writer": "composes the final quarterly report from approved analyses and delivers it back to the user (the Fetcher)"
+ },
+ "goals": [
+  {
+   "id": "G1",
+   "description": "Fetcher supplies a positive revenue amount to RevenueAnalyst",
+   "predicate": "float(x) > 0",
+   "anchor": {
+    "sender": "Fetcher",
+    "receiver": "RevenueAnalyst",
+    "label": "RawRevenueData"
+   }
+  },
+  {
+   "id": "G2",
+   "description": "Fetcher supplies a nonnegative expense amount to ExpenseAnalyst",
+   "predicate": "float(x) >= 0",
+   "anchor": {
+    "sender": "Fetcher",
+    "receiver": "ExpenseAnalyst",
+    "label": "RawExpenseData"
+   }
+  },
+  {
+   "id": "G3",
+   "description": "ExpenseAnalyst supplies a nonnegative expense amount for combined analysis",
+   "predicate": "float(x) >= 0",
+   "anchor": {
+    "sender": "ExpenseAnalyst",
+    "receiver": "RevenueAnalyst",
+    "label": "ExpenseData"
+   }
+  },
+  {
+   "id": "G4",
+   "description": "TaxVerifier explicitly approves the revenue analysis",
+   "predicate": "(\"approv\" in x.lower() or \"verified\" in x.lower() or x.lower() == \"true\") and not matches(x, \"(?i).*(reject|denied|not approved|false).*\")",
+   "anchor": {
+    "sender": "TaxVerifier",
+    "receiver": "RevenueAnalyst",
+    "label": "Approval"
+   }
+  },
+  {
+   "id": "G5",
+   "description": "ExpenseAnalyst supplies a substantive expense analysis to Writer",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "ExpenseAnalyst",
+    "receiver": "Writer",
+    "label": "ExpenseAnalysis"
+   }
+  },
+  {
+   "id": "G6",
+   "description": "RevenueAnalyst supplies a substantive approved revenue analysis to Writer",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "Writer",
+    "label": "FinalRevenueAnalysis"
+   }
+  },
+  {
+   "id": "G7",
+   "description": "Writer delivers a substantive final quarterly report to Fetcher",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Writer",
+    "receiver": "Fetcher",
+    "label": "GenerateReport"
+   }
+  },
+  {
+   "id": "G8",
+   "description": "TaxVerifier receives the high-revenue branch notice",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "TaxVerifier",
+    "label": "HighRevenueNotification"
+   },
+   "branch_entry": "HighRevenueNotification"
+  },
+  {
+   "id": "G9",
+   "description": "Writer receives the high-revenue branch notice",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "Writer",
+    "label": "HighBranchNotification"
+   },
+   "branch_entry": "HighRevenueNotification"
+  },
+  {
+   "id": "G10",
+   "description": "TaxSpecialist receives a substantive high-revenue audit request",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "TaxSpecialist",
+    "label": "NotifyTaxSpecialist"
+   },
+   "branch_entry": "HighRevenueNotification"
+  },
+  {
+   "id": "G11",
+   "description": "TaxSpecialist sends TaxVerifier a substantive high-revenue audit report",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "TaxSpecialist",
+    "receiver": "TaxVerifier",
+    "label": "AuditReport"
+   },
+   "branch_entry": "HighRevenueNotification"
+  },
+  {
+   "id": "G12",
+   "description": "TaxVerifier receives the standard-revenue branch notice",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "TaxVerifier",
+    "label": "StandardRevenueNotification"
+   },
+   "branch_entry": "StandardRevenueNotification"
+  },
+  {
+   "id": "G13",
+   "description": "Writer receives the standard-revenue branch notice",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "Writer",
+    "label": "StandardBranchNotification"
+   },
+   "branch_entry": "StandardRevenueNotification"
+  },
+  {
+   "id": "G14",
+   "description": "TaxSpecialist receives notice that no high-revenue audit is required",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "RevenueAnalyst",
+    "receiver": "TaxSpecialist",
+    "label": "NotifyStandardRole"
+   },
+   "branch_entry": "StandardRevenueNotification"
+  }
+ ]
+}

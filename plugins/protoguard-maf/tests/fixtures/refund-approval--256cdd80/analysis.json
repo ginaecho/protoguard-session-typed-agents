@@ -1,0 +1,748 @@
+{
+  "protocol": "RefundApproval",
+  "roles": [
+    "Customer",
+    "SupportAgent",
+    "FinanceApprover"
+  ],
+  "projections": {
+    "Customer": "Projected on to Customer@RefundApproval :\nchoice at Customer {\n  RefundRequestSent(note: String) to FinanceApprover;\n  RefundRequest(order_id: String, amount: Double, delivery_date: String, note: String) to SupportAgent;\n  choice at SupportAgent {\n    EligibleAmountAbove150EUR(note: String) from SupportAgent;\n    choice at FinanceApprover {\n      Approve(note: String) from FinanceApprover;\n      choice at FinanceApprover {\n        ApprovalSent(note: String) from FinanceApprover;\n        RefundGranted(amount: Double, note: String) from SupportAgent;\n        end\n      } or {\n        ApprovalNotYet(note: String) from FinanceApprover;\n        InterimResult(content: String) from SupportAgent;\n        end\n      }\n    } or {\n      Reject(note: String) from FinanceApprover;\n      FinanceRefusal(content: String) from SupportAgent;\n      end\n    } or {\n      NotDecided(note: String) from FinanceApprover;\n      InterimResult(content: String) from SupportAgent;\n      end\n    }\n  } or {\n    EligibleAmount150EURLess(note: String) from SupportAgent;\n    SmallRefundGranted(amount: Double, note: String) from SupportAgent;\n    end\n  } or {\n    NotEligibleUnderReturnPolicy(note: String) from SupportAgent;\n    Refusal(content: String) from SupportAgent;\n    end\n  } or {\n    NotDecided2(note: String) from SupportAgent;\n    InterimResult(content: String) from SupportAgent;\n    end\n  }\n} or {\n  RefundRequestNotYet(note: String) to FinanceApprover;\n  Unresolved(content: String) to SupportAgent;\n  InterimResult(content: String) from SupportAgent;\n  end\n}",
+    "SupportAgent": "Projected on to SupportAgent@RefundApproval :\nchoice at Customer {\n  Unresolved(content: String) from Customer;\n  InterimResult(content: String) to Customer;\n  end\n} or {\n  RefundRequest(order_id: String, amount: Double, delivery_date: String, note: String) from Customer;\n  choice at SupportAgent {\n    EligibleAmountAbove150EUR(note: String) to Customer;\n    EligibleAmountAbove150EUR(note: String) to FinanceApprover;\n    ApprovalRequest(amount: Double, note: String) to FinanceApprover;\n    choice at FinanceApprover {\n      ApprovalRejected(content: String) from FinanceApprover;\n      FinanceRefusal(content: String) to Customer;\n      end\n    } or {\n      Unresolved(content: String) from FinanceApprover;\n      InterimResult(content: String) to Customer;\n      end\n    } or {\n      Approval(amount: Double, note: String) from FinanceApprover;\n      RefundGranted(amount: Double, note: String) to Customer;\n      end\n    }\n  } or {\n    EligibleAmount150EURLess(note: String) to Customer;\n    EligibleAmount150EURLess(note: String) to FinanceApprover;\n    SmallRefundGranted(amount: Double, note: String) to Customer;\n    end\n  } or {\n    NotEligibleUnderReturnPolicy(note: String) to Customer;\n    NotEligibleUnderReturnPolicy(note: String) to FinanceApprover;\n    Refusal(content: String) to Customer;\n    end\n  } or {\n    NotDecided2(note: String) to Customer;\n    NotDecided2(note: String) to FinanceApprover;\n    InterimResult(content: String) to Customer;\n    end\n  }\n}",
+    "FinanceApprover": "Projected on to FinanceApprover@RefundApproval :\nchoice at Customer {\n  RefundRequestSent(note: String) from Customer;\n  choice at SupportAgent {\n    NotEligibleUnderReturnPolicy(note: String) from SupportAgent;\n    end\n  } or {\n    EligibleAmount150EURLess(note: String) from SupportAgent;\n    end\n  } or {\n    EligibleAmountAbove150EUR(note: String) from SupportAgent;\n    ApprovalRequest(amount: Double, note: String) from SupportAgent;\n    choice at FinanceApprover {\n      Approve(note: String) to Customer;\n      choice at FinanceApprover {\n        ApprovalSent(note: String) to Customer;\n        Approval(amount: Double, note: String) to SupportAgent;\n        end\n      } or {\n        ApprovalNotYet(note: String) to Customer;\n        Unresolved(content: String) to SupportAgent;\n        end\n      }\n    } or {\n      Reject(note: String) to Customer;\n      ApprovalRejected(content: String) to SupportAgent;\n      end\n    } or {\n      NotDecided(note: String) to Customer;\n      Unresolved(content: String) to SupportAgent;\n      end\n    }\n  } or {\n    NotDecided2(note: String) from SupportAgent;\n    end\n  }\n} or {\n  RefundRequestNotYet(note: String) from Customer;\n  end\n}"
+  },
+  "efsms": {
+    "Customer": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "12",
+        "13",
+        "15",
+        "16",
+        "18",
+        "19",
+        "21",
+        "22",
+        "24",
+        "25",
+        "27",
+        "28",
+        "30",
+        "31",
+        "32"
+      ],
+      "accepting": [
+        "10",
+        "13",
+        "16",
+        "19",
+        "22",
+        "25",
+        "28",
+        "32"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "RefundRequestSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "30",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "RefundRequestNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "RefundRequest",
+          "payload": "order_id: String, amount: Double, delivery_date: String, note: String"
+        },
+        {
+          "src": "3",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "EligibleAmountAbove150EUR",
+          "payload": "note: String"
+        },
+        {
+          "src": "3",
+          "dst": "21",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "EligibleAmount150EURLess",
+          "payload": "note: String"
+        },
+        {
+          "src": "3",
+          "dst": "24",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "NotEligibleUnderReturnPolicy",
+          "payload": "note: String"
+        },
+        {
+          "src": "3",
+          "dst": "27",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "7",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "Approve",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "15",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "Reject",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "18",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "7",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "ApprovalSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "7",
+          "dst": "12",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "ApprovalNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "RefundGranted",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "12",
+          "dst": "13",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "15",
+          "dst": "16",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "FinanceRefusal",
+          "payload": "content: String"
+        },
+        {
+          "src": "18",
+          "dst": "19",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "21",
+          "dst": "22",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "SmallRefundGranted",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "24",
+          "dst": "25",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "Refusal",
+          "payload": "content: String"
+        },
+        {
+          "src": "27",
+          "dst": "28",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "30",
+          "dst": "31",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "31",
+          "dst": "32",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "SupportAgent": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "3",
+        "5",
+        "7",
+        "8",
+        "9",
+        "11",
+        "12",
+        "14",
+        "15",
+        "17",
+        "18",
+        "20",
+        "21",
+        "22",
+        "24",
+        "25",
+        "26",
+        "28",
+        "29",
+        "30"
+      ],
+      "accepting": [
+        "3",
+        "12",
+        "15",
+        "18",
+        "22",
+        "26",
+        "30"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Customer",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "0",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "Customer",
+          "label": "RefundRequest",
+          "payload": "order_id: String, amount: Double, delivery_date: String, note: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "5",
+          "dst": "7",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "EligibleAmountAbove150EUR",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "20",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "EligibleAmount150EURLess",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "24",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "NotEligibleUnderReturnPolicy",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "28",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "7",
+          "dst": "8",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "EligibleAmountAbove150EUR",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "ApprovalRequest",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "9",
+          "dst": "11",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "ApprovalRejected",
+          "payload": "content: String"
+        },
+        {
+          "src": "9",
+          "dst": "14",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "9",
+          "dst": "17",
+          "dir": "receive",
+          "peer": "FinanceApprover",
+          "label": "Approval",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "11",
+          "dst": "12",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "FinanceRefusal",
+          "payload": "content: String"
+        },
+        {
+          "src": "14",
+          "dst": "15",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "InterimResult",
+          "payload": "content: String"
+        },
+        {
+          "src": "17",
+          "dst": "18",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "RefundGranted",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "20",
+          "dst": "21",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "EligibleAmount150EURLess",
+          "payload": "note: String"
+        },
+        {
+          "src": "21",
+          "dst": "22",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "SmallRefundGranted",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "24",
+          "dst": "25",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "NotEligibleUnderReturnPolicy",
+          "payload": "note: String"
+        },
+        {
+          "src": "25",
+          "dst": "26",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "Refusal",
+          "payload": "content: String"
+        },
+        {
+          "src": "28",
+          "dst": "29",
+          "dir": "send",
+          "peer": "FinanceApprover",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "29",
+          "dst": "30",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "FinanceApprover": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "9",
+        "11",
+        "13",
+        "14",
+        "16",
+        "17",
+        "19",
+        "20",
+        "22",
+        "23",
+        "25",
+        "27"
+      ],
+      "accepting": [
+        "4",
+        "6",
+        "14",
+        "17",
+        "20",
+        "23",
+        "25",
+        "27"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Customer",
+          "label": "RefundRequestSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "27",
+          "dir": "receive",
+          "peer": "Customer",
+          "label": "RefundRequestNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "NotEligibleUnderReturnPolicy",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "6",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "EligibleAmount150EURLess",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "EligibleAmountAbove150EUR",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "25",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "NotDecided2",
+          "payload": "note: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "SupportAgent",
+          "label": "ApprovalRequest",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "9",
+          "dst": "11",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "Approve",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "19",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "Reject",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "22",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "13",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "ApprovalSent",
+          "payload": "note: String"
+        },
+        {
+          "src": "11",
+          "dst": "16",
+          "dir": "send",
+          "peer": "Customer",
+          "label": "ApprovalNotYet",
+          "payload": "note: String"
+        },
+        {
+          "src": "13",
+          "dst": "14",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "Approval",
+          "payload": "amount: Double, note: String"
+        },
+        {
+          "src": "16",
+          "dst": "17",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "19",
+          "dst": "20",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "ApprovalRejected",
+          "payload": "content: String"
+        },
+        {
+          "src": "22",
+          "dst": "23",
+          "dir": "send",
+          "peer": "SupportAgent",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    }
+  },
+  "bounds": {},
+  "notices": {
+    "ApprovalSent": {
+      "by": "FinanceApprover",
+      "when": "Approval can be sent",
+      "branch": "ApprovalSent",
+      "guards": "Approval"
+    },
+    "ApprovalNotYet": {
+      "by": "FinanceApprover",
+      "when": "Approval not possible yet",
+      "branch": "ApprovalNotYet",
+      "kind": "not_yet",
+      "stop": true
+    },
+    "Approve": {
+      "by": "FinanceApprover",
+      "when": "approve",
+      "branch": "Approve"
+    },
+    "Reject": {
+      "by": "FinanceApprover",
+      "when": "reject",
+      "branch": "Reject"
+    },
+    "NotDecided": {
+      "by": "FinanceApprover",
+      "when": "not decided",
+      "branch": "NotDecided",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "EligibleAmountAbove150EUR": {
+      "by": "SupportAgent",
+      "when": "eligible and the amount is above 150 EUR",
+      "branch": "EligibleAmountAbove150EUR",
+      "if": "RefundRequest.amount > 150"
+    },
+    "EligibleAmount150EURLess": {
+      "by": "SupportAgent",
+      "when": "eligible and the amount is 150 EUR or less",
+      "branch": "EligibleAmount150EURLess",
+      "if": "RefundRequest.amount <= 150"
+    },
+    "NotEligibleUnderReturnPolicy": {
+      "by": "SupportAgent",
+      "when": "not eligible under the return policy",
+      "branch": "NotEligibleUnderReturnPolicy"
+    },
+    "NotDecided2": {
+      "by": "SupportAgent",
+      "when": "not decided",
+      "branch": "NotDecided2",
+      "kind": "not_decided",
+      "stop": true
+    },
+    "RefundRequestSent": {
+      "by": "Customer",
+      "when": "RefundRequest can be sent",
+      "branch": "RefundRequestSent",
+      "guards": "RefundRequest"
+    },
+    "RefundRequestNotYet": {
+      "by": "Customer",
+      "when": "RefundRequest not possible yet",
+      "branch": "RefundRequestNotYet",
+      "kind": "not_yet",
+      "stop": true
+    }
+  },
+  "descriptions": {
+    "RefundRequest": "the refund request: order, item, what is wrong, delivery date, amount asked",
+    "Unresolved": "why the process cannot go on, with the facts",
+    "InterimResult": "what is known so far, marked UNRESOLVED, with the reason and what is still needed",
+    "ApprovalRequest": "the eligible refund, its amount and why it is eligible under the policy",
+    "Approval": "approval of the refund amount",
+    "RefundGranted": "final answer: the refund is granted, with the amount",
+    "ApprovalRejected": "rejection of the refund with the reason",
+    "FinanceRefusal": "final answer: the refund is refused, with finance's reason",
+    "SmallRefundGranted": "final answer: the refund is granted, with the amount",
+    "Refusal": "final answer: the refund is refused, with the reason under the policy",
+    "ApprovalSent": "FinanceApprover chose the branch: Approval can be sent",
+    "ApprovalNotYet": "Approval cannot be sent honestly yet; put the reason in the payload (the process stops)",
+    "Approve": "FinanceApprover chose the branch: approve",
+    "Reject": "FinanceApprover chose the branch: reject",
+    "NotDecided": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "EligibleAmountAbove150EUR": "SupportAgent chose the branch: eligible and the amount is above 150 EUR (the program checks: RefundRequest.amount > 150)",
+    "EligibleAmount150EURLess": "SupportAgent chose the branch: eligible and the amount is 150 EUR or less (the program checks: RefundRequest.amount <= 150)",
+    "NotEligibleUnderReturnPolicy": "SupportAgent chose the branch: not eligible under the return policy",
+    "NotDecided2": "choose this only if no other option is honest; put the facts in the payload (the process stops)",
+    "RefundRequestSent": "Customer chose the branch: RefundRequest can be sent",
+    "RefundRequestNotYet": "RefundRequest cannot be sent honestly yet; put the reason in the payload (the process stops)"
+  },
+  "origin": "workflow",
+  "honest": true,
+  "boundGroups": {},
+  "relays": {
+    "Unresolved": true
+  },
+  "stopMarks": {
+    "InterimResult": true
+  },
+  "facts": {
+    "RefundRequest": {
+      "order_id": {
+        "type": "Text",
+        "source": "material"
+      },
+      "amount": {
+        "type": "Money",
+        "source": "material",
+        "conflict_check": "the refund amount requested"
+      },
+      "delivery_date": {
+        "type": "Date",
+        "source": "material",
+        "conflict_check": "the date on which the kettle arrived"
+      }
+    },
+    "ApprovalRequest": {
+      "amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "Approval": {
+      "amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "RefundGranted": {
+      "amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    },
+    "SmallRefundGranted": {
+      "amount": {
+        "type": "Money",
+        "source": "received"
+      }
+    }
+  },
+  "checks": {
+    "Approval": [
+      "Approval.amount == ApprovalRequest.amount"
+    ]
+  },
+  "conditions": {
+    "EligibleAmountAbove150EUR": "RefundRequest.amount > 150",
+    "EligibleAmount150EURLess": "RefundRequest.amount <= 150"
+  },
+  "views": {
+    "Customer": "YOU decide, choose one branch:\n  - if RefundRequest can be sent:\n    send RefundRequest to SupportAgent: the refund request: order, item, what is wrong, delivery date, amount asked [fields: order_id (Text, material), amount (Money, material), delivery_date (Date, material)]\n  - if RefundRequest not possible yet:\n    send Unresolved to SupportAgent: why the process cannot go on, with the facts\n    receive InterimResult from SupportAgent: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nSupportAgent decides; a message tells you which branch:\n  - if eligible and the amount is above 150 EUR [the program checks: RefundRequest.amount > 150]:\n    FinanceApprover decides; a message tells you which branch:\n      - if approve:\n        FinanceApprover decides; a message tells you which branch:\n          - if Approval can be sent:\n            (nothing for you in this branch)\n          - if Approval not possible yet:\n            receive InterimResult from SupportAgent: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n        receive RefundGranted from SupportAgent: final answer: the refund is granted, with the amount [fields: amount (Money, received)]\n      - if reject:\n        receive FinanceRefusal from SupportAgent: final answer: the refund is refused, with finance's reason\n      - if not decided:\n        receive InterimResult from SupportAgent: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if eligible and the amount is 150 EUR or less [the program checks: RefundRequest.amount <= 150]:\n    receive SmallRefundGranted from SupportAgent: final answer: the refund is granted, with the amount [fields: amount (Money, received)]\n  - if not eligible under the return policy:\n    receive Refusal from SupportAgent: final answer: the refund is refused, with the reason under the policy\n  - if not decided:\n    receive InterimResult from SupportAgent: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)",
+    "SupportAgent": "Customer decides; a message tells you which branch:\n  - if RefundRequest can be sent:\n    receive RefundRequest from Customer: the refund request: order, item, what is wrong, delivery date, amount asked [fields: order_id (Text, material), amount (Money, material), delivery_date (Date, material)]\n  - if RefundRequest not possible yet:\n    receive Unresolved from Customer: why the process cannot go on, with the facts\n    send InterimResult to Customer: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)\nwork: check the request against the order record and the return policy\nYOU decide, choose one branch:\n  - if eligible and the amount is above 150 EUR [the program checks: RefundRequest.amount > 150]:\n    send ApprovalRequest to FinanceApprover: the eligible refund, its amount and why it is eligible under the policy [fields: amount (Money, received)]\n    FinanceApprover decides; a message tells you which branch:\n      - if approve:\n        FinanceApprover decides; a message tells you which branch:\n          - if Approval can be sent:\n            receive Approval from FinanceApprover: approval of the refund amount [fields: amount (Money, received)]\n          - if Approval not possible yet:\n            receive Unresolved from FinanceApprover: why the process cannot go on, with the facts\n            send InterimResult to Customer: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n            (the process ends here, with the reason)\n        send RefundGranted to Customer: final answer: the refund is granted, with the amount [fields: amount (Money, received)]\n      - if reject:\n        receive ApprovalRejected from FinanceApprover: rejection of the refund with the reason\n        send FinanceRefusal to Customer: final answer: the refund is refused, with finance's reason\n      - if not decided:\n        receive Unresolved from FinanceApprover: why the process cannot go on, with the facts\n        send InterimResult to Customer: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n        (the process ends here, with the reason)\n  - if eligible and the amount is 150 EUR or less [the program checks: RefundRequest.amount <= 150]:\n    send SmallRefundGranted to Customer: final answer: the refund is granted, with the amount [fields: amount (Money, received)]\n  - if not eligible under the return policy:\n    send Refusal to Customer: final answer: the refund is refused, with the reason under the policy\n  - if not decided:\n    send InterimResult to Customer: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)",
+    "FinanceApprover": "SupportAgent decides; a message tells you which branch:\n  - if eligible and the amount is above 150 EUR [the program checks: RefundRequest.amount > 150]:\n    receive ApprovalRequest from SupportAgent: the eligible refund, its amount and why it is eligible under the policy [fields: amount (Money, received)]\n    YOU decide, choose one branch:\n      - if approve:\n        YOU decide, choose one branch:\n          - if Approval can be sent:\n            send Approval to SupportAgent: approval of the refund amount [fields: amount (Money, received)]\n          - if Approval not possible yet:\n            send Unresolved to SupportAgent: why the process cannot go on, with the facts\n            (the process ends here, with the reason)\n      - if reject:\n        send ApprovalRejected to SupportAgent: rejection of the refund with the reason\n      - if not decided:\n        send Unresolved to SupportAgent: why the process cannot go on, with the facts\n        (the process ends here, with the reason)\n  - if eligible and the amount is 150 EUR or less [the program checks: RefundRequest.amount <= 150]:\n    (nothing for you in this branch)\n  - if not eligible under the return policy:\n    (nothing for you in this branch)\n  - if not decided:\n    (the process ends here, with the reason)"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "translatable": true,
+  "reason": "From the initial state, the controller accepts only audit_run from Commander to Auditor followed by audit_report from Auditor to Commander.",
+  "reachable_end": false,
+  "stuck_state": "After audit_report, the controller remains in the audit phase with the audit specialist completed; Commander is eligible, but every accepted label is rejected, so no role can send an accepted message and the state is not terminal.",
+  "left_out": [
+    "Payload evidence checks for audit_report.",
+    "The controller's phase, invocation, completion, and sign-off state checks.",
+    "Role eligibility and the rejected-message behavior.",
+    "Terminal counters and conditions, including rejected_count and max_cycles.",
+    "The later phases mentioned in guidance cannot be entered by any state transition implemented in this file."
+  ]
+}

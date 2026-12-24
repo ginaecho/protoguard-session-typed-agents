@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "choice_guard",
+  "role": "Commander",
+  "when": "contains(TestResult.lower(), \"tests_failed=0\") and contains(TestResult.lower(), \"build=pass\") and contains(TestResult.lower(), \"warnings=0\")",
+  "require": "StopDepsRework",
+  "over": [
+   "ReworkDeps"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "TestGuardian",
+  "receiver": "Commander",
+  "label": "TestResult",
+  "declared_type": "",
+  "predicates": [
+   "contains(x.lower(), \"tests_failed=\") and contains(x.lower(), \"build=\") and contains(x.lower(), \"warnings=\")"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "TestGuardian",
+  "receiver": "Commander",
+  "label": "Migrated",
+  "declared_type": "",
+  "predicates": [
+   "contains(x.lower(), \"tests_failed=0\") and contains(x.lower(), \"build=pass\") and contains(x.lower(), \"warnings=0\")"
+  ]
+ }
+]

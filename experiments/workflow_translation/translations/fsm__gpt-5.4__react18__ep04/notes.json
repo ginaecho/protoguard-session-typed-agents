@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller's accepted messages follow a fixed phase order with TestGuardian-selected retry paths that can be represented as a global choice and recursion.",
+  "reachable_end": false,
+  "stuck_state": "If configured roles omit Commander, the initial audit state has no eligible sender because Commander is the only role allowed to send there.",
+  "left_out": [
+    "Payload text and its phrase-matching gates, including the test result that selects a retry branch.",
+    "The configured role list and role-presence checks.",
+    "Revision, completion and awaiting counters/state, plus recorded history and artifacts.",
+    "The max_messages configuration value, which the controller does not enforce."
+  ]
+}

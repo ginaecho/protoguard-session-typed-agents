@@ -1,0 +1,34 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    REQUEST_AUDIT(String) from Commander to Auditor;
+    AUDIT_REPORT(String) from Auditor to Commander;
+    REQUEST_DEPS(String) from Commander to DepSurgeon;
+    choice at DepSurgeon {
+        DEPS_RESULT(String) from DepSurgeon to Commander;
+        REQUEST_CLASS_SURGERY(String) from Commander to ClassSurgeon;
+        CLASS_SURGERY_RESULT(String) from ClassSurgeon to Commander;
+        REQUEST_BATCHING_FIX(String) from Commander to BatchingFixer;
+        BATCHING_RESULT(String) from BatchingFixer to Commander;
+        rec TestCycle {
+            REQUEST_TESTS(String) from Commander to TestGuardian;
+            TEST_RESULT(String) from TestGuardian to Commander;
+            choice at Commander {
+                SIGN_OFF(String) from Commander to Commander;
+            } or {
+                REQUEST_CLASS_REVISION(String) from Commander to ClassSurgeon;
+                CLASS_REVISION_RESULT(String) from ClassSurgeon to Commander;
+                continue TestCycle;
+            } or {
+                REQUEST_BATCHING_REVISION(String) from Commander to BatchingFixer;
+                BATCHING_REVISION_RESULT(String) from BatchingFixer to Commander;
+                continue TestCycle;
+            } or {
+                continue TestCycle;
+            }
+        }
+    } or {
+        DEPS_RESULT(String) from DepSurgeon to Commander;
+    }
+}

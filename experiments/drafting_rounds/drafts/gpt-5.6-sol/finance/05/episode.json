@@ -1,0 +1,20 @@
+{
+ "case": "finance",
+ "model": "gpt-5.6-sol",
+ "episode": 5,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 1,
+ "tokens": 1946,
+ "faithful": false,
+ "coverage_missing": [
+  "ExpenseAnalyst->RevenueAnalyst",
+  "RevenueAnalyst->TaxSpecialist"
+ ],
+ "order_rules_broken": []
+}

@@ -1,0 +1,5 @@
+global protocol SalesDigest(role Analyst, role SalesDB, role Writer) {
+  Query(content: String) from Analyst to SalesDB;
+  Rows(content: String) from SalesDB to Analyst;
+  Report(content: String) from Analyst to Writer;
+}

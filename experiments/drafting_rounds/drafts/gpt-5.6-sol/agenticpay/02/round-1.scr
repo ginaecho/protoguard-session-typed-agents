@@ -1,0 +1,18 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol PurchaseSettlement(role Buyer, role Seller, role Escrow, role Carrier) {
+    SettlementTerms(String) from Seller to Escrow;
+    FundingRequest(String) from Escrow to Buyer;
+    SecuredDeposit(String) from Buyer to Escrow;
+    FundsSecured(String) from Escrow to Seller;
+    GoodsHandover(String) from Seller to Carrier;
+    PickupConfirmed(String) from Carrier to Seller;
+    GoodsDelivered(String) from Carrier to Buyer;
+    DeliveryAccepted(String) from Buyer to Escrow;
+    DeliveryProof(String) from Carrier to Escrow;
+    PaymentReleased(String) from Escrow to Seller;
+    PaymentReceiptConfirmed(String) from Seller to Escrow;
+    SettlementCompleted(String) from Escrow to Buyer;
+}

@@ -1,0 +1,52 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(
+    role Commander,
+    role Auditor,
+    role DepSurgeon,
+    role ClassSurgeon,
+    role BatchingFixer,
+    role TestGuardian
+) {
+    BeginAudit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+
+    AuthorizeDependencyMigration(String) from Commander to DepSurgeon;
+    DependencyMigrationComplete(String) from DepSurgeon to Commander;
+
+    AuthorizeClassMigration(String) from Commander to ClassSurgeon;
+    ClassMigrationComplete(String) from ClassSurgeon to Commander;
+
+    AuthorizeBatchingMigration(String) from Commander to BatchingFixer;
+    BatchingMigrationComplete(String) from BatchingFixer to Commander;
+
+    RunTestSuite(String) from Commander to TestGuardian;
+
+    rec Verification {
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            MigrationSignedOff(String) from Commander to Auditor;
+            DependencySignOff(String) from Commander to DepSurgeon;
+            ClassSignOff(String) from Commander to ClassSurgeon;
+            BatchingSignOff(String) from Commander to BatchingFixer;
+            TestSignOff(String) from Commander to TestGuardian;
+        } or {
+            DependencyRegression(String) from TestGuardian to DepSurgeon;
+            DependencyRepairComplete(String) from DepSurgeon to Commander;
+            RetestDependencyRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        } or {
+            ClassRegression(String) from TestGuardian to ClassSurgeon;
+            ClassRepairComplete(String) from ClassSurgeon to Commander;
+            RetestClassRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        } or {
+            BatchingRegression(String) from TestGuardian to BatchingFixer;
+            BatchingRepairComplete(String) from BatchingFixer to Commander;
+            RetestBatchingRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        }
+    }
+}

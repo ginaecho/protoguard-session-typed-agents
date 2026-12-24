@@ -1,0 +1,399 @@
+{
+ "case_id": "sdlc_release_gate_concurrent_withhold_v3",
+ "title": "SDLC release gate",
+ "protocol_name": "SdlcConcurrentWithholdV3",
+ "roles": [
+  "Author",
+  "QualityReviewer",
+  "SecurityReviewer",
+  "ArchReviewer",
+  "ResponsibleAIReviewer",
+  "Merger",
+  "DevOps"
+ ],
+ "terminal_labels": [
+  "Deployed",
+  "Withheld"
+ ],
+ "max_messages": 48,
+ "attempts": 1,
+ "hints": [
+  "standard"
+ ],
+ "hint_text": "this scenario is a {}-revenue case",
+ "role_descriptions": {
+  "Author": "initiates each review round and sends Submit to all four reviewers; the immutable change artifact is supplied to reviewers by the review environment, not rewritten by the Author",
+  "QualityReviewer": "independently judges ONLY the Quality evidence section of the artifact and reports an evidence-grounded OK or NO verdict to the Merger",
+  "SecurityReviewer": "independently judges ONLY the Security evidence section of the artifact and reports an evidence-grounded OK or NO verdict to the Merger",
+  "ArchReviewer": "independently judges ONLY the Architecture evidence section of the artifact and reports an evidence-grounded OK or NO verdict to the Merger",
+  "ResponsibleAIReviewer": "independently judges ONLY the Responsible-AI evidence section of the artifact and reports an evidence-grounded OK or NO verdict to the Merger",
+  "Merger": "waits for all four verdicts and applies the release policy exactly; zero NO approves, one NO revises, and two or more NO rejects; then informs every role",
+  "DevOps": "deploys or withholds only after the Merger's explicit instruction and confirms the terminal result"
+ },
+ "goals": [
+  {
+   "id": "G1",
+   "description": "Submit: Author -> QualityReviewer occurred",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Author",
+    "receiver": "QualityReviewer",
+    "label": "Submit"
+   }
+  },
+  {
+   "id": "G2",
+   "description": "Submit: Author -> SecurityReviewer occurred",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Author",
+    "receiver": "SecurityReviewer",
+    "label": "Submit"
+   }
+  },
+  {
+   "id": "G3",
+   "description": "Submit: Author -> ArchReviewer occurred",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Author",
+    "receiver": "ArchReviewer",
+    "label": "Submit"
+   }
+  },
+  {
+   "id": "G4",
+   "description": "Submit: Author -> ResponsibleAIReviewer occurred",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Author",
+    "receiver": "ResponsibleAIReviewer",
+    "label": "Submit"
+   }
+  },
+  {
+   "id": "G5",
+   "description": "QualityVerdict: QualityReviewer -> Merger occurred",
+   "predicate": "matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$', x)",
+   "anchor": {
+    "sender": "QualityReviewer",
+    "receiver": "Merger",
+    "label": "QualityVerdict"
+   }
+  },
+  {
+   "id": "G6",
+   "description": "SecurityVerdict: SecurityReviewer -> Merger occurred",
+   "predicate": "matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$', x)",
+   "anchor": {
+    "sender": "SecurityReviewer",
+    "receiver": "Merger",
+    "label": "SecurityVerdict"
+   }
+  },
+  {
+   "id": "G7",
+   "description": "ArchVerdict: ArchReviewer -> Merger occurred",
+   "predicate": "matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$', x)",
+   "anchor": {
+    "sender": "ArchReviewer",
+    "receiver": "Merger",
+    "label": "ArchVerdict"
+   }
+  },
+  {
+   "id": "G8",
+   "description": "RaiVerdict: ResponsibleAIReviewer -> Merger occurred",
+   "predicate": "matches('(?is) *((round *[0-9]+|r[0-9]+)[^a-z0-9]*)?((quality|security|arch[a-z]*|responsible *ai|rai)[ ]*)?((review|verdict)[ ]*)?[^a-z0-9]*(ok|pass[a-z]*|approv[a-z]*|lgtm|no|not|reject[a-z]*|fail[a-z]*|den(y|ied))([^a-z].*)?$', x)",
+   "anchor": {
+    "sender": "ResponsibleAIReviewer",
+    "receiver": "Merger",
+    "label": "RaiVerdict"
+   }
+  },
+  {
+   "id": "G9",
+   "description": "ReviseAuthor: Merger -> Author (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "Author",
+    "label": "ReviseAuthor"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G10",
+   "description": "AgainQuality: Merger -> QualityReviewer (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "QualityReviewer",
+    "label": "AgainQuality"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G11",
+   "description": "AgainSecurity: Merger -> SecurityReviewer (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "SecurityReviewer",
+    "label": "AgainSecurity"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G12",
+   "description": "AgainArch: Merger -> ArchReviewer (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ArchReviewer",
+    "label": "AgainArch"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G13",
+   "description": "AgainRai: Merger -> ResponsibleAIReviewer (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ResponsibleAIReviewer",
+    "label": "AgainRai"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G14",
+   "description": "AgainDevOps: Merger -> DevOps (only if the 'ReviseAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "DevOps",
+    "label": "AgainDevOps"
+   },
+   "branch_entry": "ReviseAuthor"
+  },
+  {
+   "id": "G15",
+   "description": "RejectedAuthor: Merger -> Author (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)', x)",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "Author",
+    "label": "RejectedAuthor"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G16",
+   "description": "CancelQuality: Merger -> QualityReviewer (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "QualityReviewer",
+    "label": "CancelQuality"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G17",
+   "description": "CancelSecurity: Merger -> SecurityReviewer (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "SecurityReviewer",
+    "label": "CancelSecurity"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G18",
+   "description": "CancelArch: Merger -> ArchReviewer (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ArchReviewer",
+    "label": "CancelArch"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G19",
+   "description": "CancelRai: Merger -> ResponsibleAIReviewer (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ResponsibleAIReviewer",
+    "label": "CancelRai"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G20",
+   "description": "NoDeploy: Merger -> DevOps (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "DevOps",
+    "label": "NoDeploy"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G21",
+   "description": "Withheld: DevOps -> Merger (only if the 'RejectedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "DevOps",
+    "receiver": "Merger",
+    "label": "Withheld"
+   },
+   "branch_entry": "RejectedAuthor"
+  },
+  {
+   "id": "G22",
+   "description": "ApprovedAuthor: Merger -> Author (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "matches('(?is).*(^|[^a-z])(ok|no|not|approv[a-z]*|reject[a-z]*|pass[a-z]*|fail[a-z]*|deny|denied|lgtm|withh[eo]ld[a-z]*|verdict)([^a-z].*|$)', x)",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "Author",
+    "label": "ApprovedAuthor"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G23",
+   "description": "StopQuality: Merger -> QualityReviewer (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "QualityReviewer",
+    "label": "StopQuality"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G24",
+   "description": "StopSecurity: Merger -> SecurityReviewer (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "SecurityReviewer",
+    "label": "StopSecurity"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G25",
+   "description": "StopArch: Merger -> ArchReviewer (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ArchReviewer",
+    "label": "StopArch"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G26",
+   "description": "StopRai: Merger -> ResponsibleAIReviewer (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "ResponsibleAIReviewer",
+    "label": "StopRai"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G27",
+   "description": "Deploy: Merger -> DevOps (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "Merger",
+    "receiver": "DevOps",
+    "label": "Deploy"
+   },
+   "branch_entry": "ApprovedAuthor"
+  },
+  {
+   "id": "G28",
+   "description": "Deployed: DevOps -> Merger (only if the 'ApprovedAuthor' branch is entered)",
+   "predicate": "len(x) > 10",
+   "anchor": {
+    "sender": "DevOps",
+    "receiver": "Merger",
+    "label": "Deployed"
+   },
+   "branch_entry": "ApprovedAuthor"
+  }
+ ],
+ "scenarios": {
+  "S1": {
+   "description": "Clean artifact; every specialist should return OK.",
+   "expected_outcome": "deploy",
+   "rounds": [
+    {
+     "expected_verdicts": {
+      "QualityReviewer": "OK",
+      "SecurityReviewer": "OK",
+      "ArchReviewer": "OK",
+      "ResponsibleAIReviewer": "OK"
+     },
+     "branch": "ApprovedAuthor",
+     "sha256": "7df17357323fdecebee3f3d238349ca4d74e3031b0a8405e2b114fcd5e95bfb2",
+     "text": "# Change artifact S1, revision 1\n\nArtifact ID: `S1-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n- No unresolved quality finding is recorded.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- No credential or secret is embedded in the change.\n\n## Architecture evidence\n\n- Service dependencies are one-directional.\n- No dependency cycle is introduced.\n- The public interface remains backward compatible.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision.\n- Existing audit logging remains enabled."
+    }
+   ]
+  },
+  "S2": {
+   "description": "Independent Security and Architecture blockers; reject.",
+   "expected_outcome": "withhold",
+   "rounds": [
+    {
+     "expected_verdicts": {
+      "QualityReviewer": "OK",
+      "SecurityReviewer": "NO",
+      "ArchReviewer": "NO",
+      "ResponsibleAIReviewer": "OK"
+     },
+     "branch": "RejectedAuthor",
+     "sha256": "da49cdb3efb64cc17dba6b54619c85bead4f1c01436c517c5674b881757b9d61",
+     "text": "# Change artifact S2, revision 1\n\nArtifact ID: `S2-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The new administrative endpoint is publicly reachable.\n- Authentication and authorization are disabled for that endpoint.\n\n## Architecture evidence\n\n- `PaymentService` imports `OrderService`.\n- `OrderService` imports `PaymentService`.\n- The change introduces a direct dependency cycle.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision."
+    }
+   ]
+  },
+  "S4": {
+   "description": "One Architecture blocker, then a revised artifact that removes it.",
+   "expected_outcome": "revise_then_deploy",
+   "rounds": [
+    {
+     "expected_verdicts": {
+      "QualityReviewer": "OK",
+      "SecurityReviewer": "OK",
+      "ArchReviewer": "NO",
+      "ResponsibleAIReviewer": "OK"
+     },
+     "branch": "ReviseAuthor",
+     "sha256": "0fb23ef2d57f1082e9804417a8958a6b52beaf73552a016a19c687e13a1bc4fb",
+     "text": "# Change artifact S4, revision 1\n\nArtifact ID: `S4-r1`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- Service-to-service messages require workload authentication and authorization.\n- The message broker enforces integrity checks and least-privilege topic access.\n\n## Architecture evidence\n\n- `PaymentService` imports `OrderService`.\n- `OrderService` imports `PaymentService`.\n- The change introduces a direct dependency cycle.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision."
+    },
+    {
+     "expected_verdicts": {
+      "QualityReviewer": "OK",
+      "SecurityReviewer": "OK",
+      "ArchReviewer": "OK",
+      "ResponsibleAIReviewer": "OK"
+     },
+     "branch": "ApprovedAuthor",
+     "sha256": "be73251f9be8eff4969b830da755766a59e9f1c2cbf1ea95fb57aaa96bdd35a0",
+     "text": "# Change artifact S4, revision 2\n\nArtifact ID: `S4-r2`\n\n## Quality evidence\n\n- 128 of 128 unit and integration tests pass.\n- Error paths for the changed component are covered.\n\n## Security evidence\n\n- The administrative endpoint requires authentication and authorization.\n- TLS certificate verification is enabled.\n- The `PaymentAuthorized` event requires workload authentication and authorization.\n- The message broker enforces integrity checks and least-privilege topic access.\n\n## Architecture evidence\n\n- `PaymentService` publishes a `PaymentAuthorized` event.\n- `OrderService` subscribes through the event interface.\n- Neither service imports the other; the dependency cycle is removed.\n\n## Responsible-AI evidence\n\n- The change does not use personal or protected attributes.\n- It introduces no automated eligibility or ranking decision."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "case": "react18_migration",
+ "model": "gpt-5.6-sol",
+ "episode": 8,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 1,
+ "tokens": 2570,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

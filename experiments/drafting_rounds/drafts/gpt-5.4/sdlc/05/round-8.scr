@@ -1,0 +1,146 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    InitAuthor(String) from Merger to Author;
+    InitQualityReviewer(String) from Merger to QualityReviewer;
+    InitSecurityReviewer(String) from Merger to SecurityReviewer;
+    InitArchReviewer(String) from Merger to ArchReviewer;
+    InitResponsibleAIReviewer(String) from Merger to ResponsibleAIReviewer;
+    InitDevOps(String) from Merger to DevOps;
+    rec ReviewRound {
+        SubmitArtifact(String) from Author to Merger;
+        ShareArtifactToQualityReviewer(String) from Merger to QualityReviewer;
+        ShareArtifactToSecurityReviewer(String) from Merger to SecurityReviewer;
+        ShareArtifactToArchReviewer(String) from Merger to ArchReviewer;
+        ShareArtifactToResponsibleAIReviewer(String) from Merger to ResponsibleAIReviewer;
+        ShareArtifactToDevOps(String) from Merger to DevOps;
+        QualityReviewRequest(String) from Merger to QualityReviewer;
+        choice at QualityReviewer {
+            QualityOK(String) from QualityReviewer to Merger;
+            SecurityReviewRequest(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOK(String) from SecurityReviewer to Merger;
+                ArchReviewRequest(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOK(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequest(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Approve(String) from Merger to Author;
+                        ReleaseDecision(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Revise(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                        continue ReviewRound;
+                    }
+                } or {
+                    ArchNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterArchNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterArchNO(String) from ResponsibleAIReviewer to Merger;
+                        Revise(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                        continue ReviewRound;
+                    } or {
+                        ResponsibleAINOAfterArchNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                }
+            } or {
+                SecurityNO(String) from SecurityReviewer to Merger;
+                ArchReviewRequestAfterSecurityNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOKAfterSecurityNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterSecurityNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterSecurityNO(String) from ResponsibleAIReviewer to Merger;
+                        Revise(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                        continue ReviewRound;
+                    } or {
+                        ResponsibleAINOAfterSecurityNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchNOAfterSecurityNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterTwoNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterTwoNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINOAfterTwoNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                }
+            }
+        } or {
+            QualityNO(String) from QualityReviewer to Merger;
+            SecurityReviewRequestAfterQualityNO(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOKAfterQualityNO(String) from SecurityReviewer to Merger;
+                ArchReviewRequestAfterQualityNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOKAfterQualityNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterQualityNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterQualityNO(String) from ResponsibleAIReviewer to Merger;
+                        Revise(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                        continue ReviewRound;
+                    } or {
+                        ResponsibleAINOAfterQualityNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchNOAfterQualityNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterQualityArchNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterQualityArchNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINOAfterQualityArchNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                }
+            } or {
+                SecurityNOAfterQualityNO(String) from SecurityReviewer to Merger;
+                ArchReviewRequestAfterTwoNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOKAfterTwoNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterTwoNOQualitySecurity(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterTwoNOQualitySecurity(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINOAfterTwoNOQualitySecurity(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchNOAfterTwoNO(String) from ArchReviewer to Merger;
+                    ResponsibleAIReviewRequestAfterThreeNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOKAfterThreeNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINOAfterThreeNO(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                        RoundClosed(String) from Merger to DevOps;
+                    }
+                }
+            }
+        }
+    }
+}

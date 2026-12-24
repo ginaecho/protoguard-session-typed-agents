@@ -1,0 +1,50 @@
+{
+ "case": "react18_migration",
+ "model": "gpt-5.4",
+ "episode": 2,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 3,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 4,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role DepSurgeon, but got Auditor at 41:51 to\n       41:58 in: /work/_stjp_tmp/round-4.nuscr"
+  },
+  {
+   "round": 5,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role DepSurgeon, but got Auditor at 41:46 to\n       41:53 in: /work/_stjp_tmp/round-5.nuscr"
+  },
+  {
+   "round": 6,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 7,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 3"
+  },
+  {
+   "round": 8,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role Auditor, but got TestGuardian at 18:50 to\n       18:62 in: /work/_stjp_tmp/round-8.nuscr"
+  }
+ ],
+ "valid_at_round": null,
+ "tokens": 26204,
+ "faithful": null
+}

@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts messages to an ordered review-and-decision flow, with reviewer messages represented in one fixed order.",
+  "reachable_end": false,
+  "stuck_state": "After a correction round has started, if its verdicts contain exactly one NO, the controller returns to CORRECTION_REQUESTED with new_round_started still true, so eligible_roles returns no roles.",
+  "left_out": [
+    "Payload checks: non-empty review requests; verdicts must start with OK or NO; decision and DevOps payloads must contain outcome keywords.",
+    "The controller's outcome-dependent NO counts and round counters.",
+    "The Author's permitted reviewer notification order and reviewers' response order are not fixed by the controller; this protocol uses one fixed order.",
+    "The correction-round deadlock and eligibility state cannot be expressed as a Scribble message sequence."
+  ]
+}

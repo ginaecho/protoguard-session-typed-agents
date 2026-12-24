@@ -1,0 +1,22 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.6-sol",
+ "episode": 1,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 1,
+ "tokens": 4404,
+ "faithful": false,
+ "coverage_missing": [
+  "Author->ArchReviewer",
+  "Author->QualityReviewer",
+  "Author->ResponsibleAIReviewer",
+  "Author->SecurityReviewer"
+ ],
+ "order_rules_broken": []
+}

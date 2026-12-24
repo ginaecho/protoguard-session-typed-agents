@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts one fixed sequence of messages from the designated sender to the designated receiver.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "FundEscrow payloads are accepted regardless of type or whether they can be converted to a float; conversion only sets agreed_amount when it succeeds, and all other payloads are ignored.",
+    "The controller's internal duplicate and prerequisite flag checks, state fields, outcome, and terminal-status calculation are not represented separately from the message order."
+  ]
+}

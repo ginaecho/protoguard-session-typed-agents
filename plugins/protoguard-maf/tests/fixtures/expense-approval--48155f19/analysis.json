@@ -1,0 +1,343 @@
+{
+  "protocol": "ExpenseApproval",
+  "roles": [
+    "Employee",
+    "Manager",
+    "Finance"
+  ],
+  "projections": {
+    "Employee": "Projected on to Employee@ExpenseApproval :\nClaim(content: String) to Manager;\nrec Review {\n  choice at Manager {\n    ClaimApproved(note: String) from Manager;\n    Paid(content: String) from Finance;\n    end\n  } or {\n    ClaimNeedsCorrection(note: String) from Manager;\n    Correction(content: String) from Manager;\n    Corrected(content: String) to Manager;\n    continue Review;\n  } or {\n    NotDecided(note: String) from Manager;\n    InterimResult(content: String) from Finance;\n    end\n  }\n}",
+    "Manager": "Projected on to Manager@ExpenseApproval :\nClaim(content: String) from Employee;\nrec Review {\n  choice at Manager {\n    ClaimApproved(note: String) to Employee;\n    ClaimApproved(note: String) to Finance;\n    Approved(content: String) to Finance;\n    end\n  } or {\n    ClaimNeedsCorrection(note: String) to Employee;\n    ClaimNeedsCorrectionInfo(note: String) to Finance;\n    Correction(content: String) to Employee;\n    Corrected(content: String) from Employee;\n    continue Review;\n  } or {\n    NotDecided(note: String) to Employee;\n    NotDecided(note: String) to Finance;\n    Unresolved(content: String) to Finance;\n    end\n  }\n}",
+    "Finance": "Projected on to Finance@ExpenseApproval :\nrec Review {\n  choice at Manager {\n    ClaimApproved(note: String) from Manager;\n    Approved(content: String) from Manager;\n    Paid(content: String) to Employee;\n    end\n  } or {\n    ClaimNeedsCorrectionInfo(note: String) from Manager;\n    continue Review;\n  } or {\n    NotDecided(note: String) from Manager;\n    Unresolved(content: String) from Manager;\n    InterimResult(content: String) to Employee;\n    end\n  }\n}"
+  },
+  "efsms": {
+    "Employee": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "4",
+        "5",
+        "7",
+        "8",
+        "10",
+        "11"
+      ],
+      "accepting": [
+        "5",
+        "11"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "send",
+          "peer": "Manager",
+          "label": "Claim",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "ClaimApproved",
+          "payload": "note: String"
+        },
+        {
+          "src": "1",
+          "dst": "7",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "ClaimNeedsCorrection",
+          "payload": "note: String"
+        },
+        {
+          "src": "1",
+          "dst": "10",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "Finance",
+          "label": "Paid",
+          "payload": "content: String"
+        },
+        {
+          "src": "7",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "Correction",
+          "payload": "content: String"
+        },
+        {
+          "src": "8",
+          "dst": "1",
+          "dir": "send",
+          "peer": "Manager",
+          "label": "Corrected",
+          "payload": "content: String"
+        },
+        {
+          "src": "10",
+          "dst": "11",
+          "dir": "receive",
+          "peer": "Finance",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Manager": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9",
+        "10",
+        "12",
+        "13",
+        "14"
+      ],
+      "accepting": [
+        "6",
+        "14"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "receive",
+          "peer": "Employee",
+          "label": "Claim",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "4",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "ClaimApproved",
+          "payload": "note: String"
+        },
+        {
+          "src": "1",
+          "dst": "8",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "ClaimNeedsCorrection",
+          "payload": "note: String"
+        },
+        {
+          "src": "1",
+          "dst": "12",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "send",
+          "peer": "Finance",
+          "label": "ClaimApproved",
+          "payload": "note: String"
+        },
+        {
+          "src": "5",
+          "dst": "6",
+          "dir": "send",
+          "peer": "Finance",
+          "label": "Approved",
+          "payload": "content: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "send",
+          "peer": "Finance",
+          "label": "ClaimNeedsCorrectionInfo",
+          "payload": "note: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "Correction",
+          "payload": "content: String"
+        },
+        {
+          "src": "10",
+          "dst": "1",
+          "dir": "receive",
+          "peer": "Employee",
+          "label": "Corrected",
+          "payload": "content: String"
+        },
+        {
+          "src": "12",
+          "dst": "13",
+          "dir": "send",
+          "peer": "Finance",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "13",
+          "dst": "14",
+          "dir": "send",
+          "peer": "Finance",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Finance": {
+      "initial": "0",
+      "states": [
+        "0",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9",
+        "10"
+      ],
+      "accepting": [
+        "5",
+        "10"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "0",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "ClaimNeedsCorrectionInfo",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "3",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "ClaimApproved",
+          "payload": "note: String"
+        },
+        {
+          "src": "0",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "3",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "Approved",
+          "payload": "content: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "Paid",
+          "payload": "content: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Manager",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "send",
+          "peer": "Employee",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    }
+  },
+  "bounds": {
+    "ClaimNeedsCorrection": 2
+  },
+  "notices": {
+    "ClaimApproved": {
+      "by": "Manager",
+      "when": "the claim is approved",
+      "branch": "ClaimApproved"
+    },
+    "ClaimNeedsCorrectionInfo": {
+      "by": "Manager",
+      "when": "the claim needs a correction",
+      "branch": "ClaimNeedsCorrection"
+    },
+    "ClaimNeedsCorrection": {
+      "by": "Manager",
+      "when": "the claim needs a correction",
+      "branch": "ClaimNeedsCorrection"
+    },
+    "NotDecided": {
+      "by": "Manager",
+      "when": "not decided",
+      "branch": "NotDecided",
+      "kind": "not_decided",
+      "stop": true
+    }
+  },
+  "descriptions": {
+    "Claim": "the expense claim with amount and reason",
+    "Approved": "the approved claim",
+    "Paid": "payment confirmation",
+    "Correction": "what to correct",
+    "Corrected": "the corrected claim",
+    "Unresolved": "why the process cannot go on, with the facts",
+    "InterimResult": "what is known so far, marked UNRESOLVED, with the reason and what is still needed",
+    "ClaimApproved": "Manager chose the branch: the claim is approved",
+    "ClaimNeedsCorrectionInfo": "Manager chose the branch: the claim needs a correction",
+    "ClaimNeedsCorrection": "Manager chose the branch: the claim needs a correction",
+    "NotDecided": "choose this only if no other option is honest; put the facts in the payload (the process stops)"
+  },
+  "origin": "workflow",
+  "honest": true,
+  "boundGroups": {
+    "ClaimNeedsCorrection": [
+      "ClaimNeedsCorrection"
+    ]
+  },
+  "relays": {
+    "Unresolved": true
+  },
+  "stopMarks": {
+    "InterimResult": true
+  },
+  "facts": {},
+  "checks": {},
+  "conditions": {},
+  "views": {
+    "Employee": "send Claim to Manager: the expense claim with amount and reason\nloop Review (repeats at most 2 times):\n  Manager decides; a message tells you which branch:\n    - if the claim is approved:\n      receive Paid from Finance: payment confirmation\n    - if the claim needs a correction:\n      receive Correction from Manager: what to correct\n      send Corrected to Manager: the corrected claim\n      (back to the start of loop Review)\n    - if not decided:\n      receive InterimResult from Finance: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n      (the process ends here, with the reason)",
+    "Manager": "receive Claim from Employee: the expense claim with amount and reason\nloop Review (repeats at most 2 times):\n  YOU decide, choose one branch:\n    - if the claim is approved:\n      send Approved to Finance: the approved claim\n    - if the claim needs a correction:\n      send Correction to Employee: what to correct\n      receive Corrected from Employee: the corrected claim\n      (back to the start of loop Review)\n    - if not decided:\n      send Unresolved to Finance: why the process cannot go on, with the facts\n      (the process ends here, with the reason)",
+    "Finance": "loop Review (repeats at most 2 times):\n  Manager decides; a message tells you which branch:\n    - if the claim is approved:\n      receive Approved from Manager: the approved claim\n      send Paid to Employee: payment confirmation\n    - if the claim needs a correction:\n      (back to the start of loop Review)\n    - if not decided:\n      receive Unresolved from Manager: why the process cannot go on, with the facts\n      send InterimResult to Employee: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n      (the process ends here, with the reason)"
+  }
+}

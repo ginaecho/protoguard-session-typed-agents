@@ -1,0 +1,216 @@
+{
+ "gpt-6.1-sol": {
+  "intent_gcg": 29,
+  "intent_gcr": 3,
+  "intent_cat": 8,
+  "success": 3,
+  "failing_trials": {
+   "trial-014": [
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-006": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-002": [
+    "confirmation_once"
+   ],
+   "trial-004": [
+    "advance_after_report"
+   ],
+   "trial-020": [
+    "advance_after_report"
+   ],
+   "trial-005": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-008": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-026": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-028": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-023": [
+    "advance_after_report"
+   ],
+   "trial-000": [
+    "advance_after_report"
+   ],
+   "trial-013": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-019": [
+    "phase_order",
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-010": [
+    "confirmation_once"
+   ],
+   "trial-009": [
+    "advance_after_report"
+   ],
+   "trial-012": [
+    "advance_after_report"
+   ],
+   "trial-024": [
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-021": [
+    "advance_after_report"
+   ],
+   "trial-017": [
+    "advance_after_report"
+   ],
+   "trial-016": [
+    "advance_after_report"
+   ],
+   "trial-022": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-001": [
+    "advance_after_report",
+    "confirmation_after_green",
+    "confirmation_once"
+   ],
+   "trial-007": [
+    "phase_order",
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-027": [
+    "advance_after_report"
+   ],
+   "trial-025": [
+    "phase_order",
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-003": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-018": [
+    "advance_after_report"
+   ]
+  }
+ },
+ "gpt-6-astra": {
+  "intent_gcg": 29,
+  "intent_gcr": 3,
+  "intent_cat": 8,
+  "success": 3,
+  "failing_trials": {
+   "trial-014": [
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-006": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-002": [
+    "confirmation_once"
+   ],
+   "trial-004": [
+    "advance_after_report"
+   ],
+   "trial-020": [
+    "advance_after_report"
+   ],
+   "trial-005": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-008": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-026": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-028": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-023": [
+    "advance_after_report"
+   ],
+   "trial-000": [
+    "advance_after_report"
+   ],
+   "trial-013": [
+    "phase_order",
+    "advance_after_report"
+   ],
+   "trial-019": [
+    "phase_order",
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-010": [
+    "confirmation_once"
+   ],
+   "trial-009": [
+    "advance_after_report"
+   ],
+   "trial-012": [
+    "advance_after_report"
+   ],
+   "trial-024": [
+    "advance_after_report",
+    "failures_routed_and_retested"
+   ],
+   "trial-021": [
+    "advance_after_report"
+   ],
+   "trial-017": [
+    "advance_after_report"
+   ],
+   "trial-022": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-015": [
+    "advance_after_report"
+   ],
+   "trial-001": [
+    "advance_after_report",
+    "confirmation_after_green",
+    "confirmation_once"
+   ],
+   "trial-007": [
+    "phase_order",
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-027": [
+    "advance_after_report"
+   ],
+   "trial-025": [
+    "phase_order",
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-003": [
+    "advance_after_report",
+    "confirmation_once"
+   ],
+   "trial-018": [
+    "advance_after_report"
+   ]
+  }
+ }
+}

@@ -1,0 +1,619 @@
+{
+ "Author": {
+  "role": "Author",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "initial": "9",
+  "accepting": [
+   "10"
+  ],
+  "transitions": [
+   {
+    "source": "9",
+    "target": "11",
+    "direction": "send",
+    "label": "Submit",
+    "peer": "QualityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "11",
+    "target": "12",
+    "direction": "send",
+    "label": "Submit",
+    "peer": "SecurityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "12",
+    "target": "13",
+    "direction": "send",
+    "label": "Submit",
+    "peer": "ArchReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "13",
+    "target": "14",
+    "direction": "send",
+    "label": "Submit",
+    "peer": "ResponsibleAIReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "14",
+    "target": "15",
+    "direction": "receive",
+    "label": "ReviseAuthor",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "14",
+    "target": "10",
+    "direction": "receive",
+    "label": "RejectedAuthor",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "14",
+    "target": "10",
+    "direction": "receive",
+    "label": "ApprovedAuthor",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "15",
+    "target": "9",
+    "direction": "receive",
+    "label": "ResumeAuthor",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "QualityReviewer": {
+  "role": "QualityReviewer",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "23",
+   "24",
+   "25",
+   "26"
+  ],
+  "initial": "23",
+  "accepting": [
+   "24"
+  ],
+  "transitions": [
+   {
+    "source": "23",
+    "target": "25",
+    "direction": "receive",
+    "label": "Submit",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "25",
+    "target": "26",
+    "direction": "send",
+    "label": "QualityVerdict",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "26",
+    "target": "23",
+    "direction": "receive",
+    "label": "AgainQuality",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "26",
+    "target": "24",
+    "direction": "receive",
+    "label": "CancelQuality",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "26",
+    "target": "24",
+    "direction": "receive",
+    "label": "StopQuality",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "SecurityReviewer": {
+  "role": "SecurityReviewer",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "34",
+   "35",
+   "36",
+   "37"
+  ],
+  "initial": "34",
+  "accepting": [
+   "35"
+  ],
+  "transitions": [
+   {
+    "source": "34",
+    "target": "36",
+    "direction": "receive",
+    "label": "Submit",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "36",
+    "target": "37",
+    "direction": "send",
+    "label": "SecurityVerdict",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "37",
+    "target": "34",
+    "direction": "receive",
+    "label": "AgainSecurity",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "37",
+    "target": "35",
+    "direction": "receive",
+    "label": "CancelSecurity",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "37",
+    "target": "35",
+    "direction": "receive",
+    "label": "StopSecurity",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "ArchReviewer": {
+  "role": "ArchReviewer",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "45",
+   "46",
+   "47",
+   "48"
+  ],
+  "initial": "45",
+  "accepting": [
+   "46"
+  ],
+  "transitions": [
+   {
+    "source": "45",
+    "target": "47",
+    "direction": "receive",
+    "label": "Submit",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "47",
+    "target": "48",
+    "direction": "send",
+    "label": "ArchVerdict",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "48",
+    "target": "45",
+    "direction": "receive",
+    "label": "AgainArch",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "48",
+    "target": "46",
+    "direction": "receive",
+    "label": "CancelArch",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "48",
+    "target": "46",
+    "direction": "receive",
+    "label": "StopArch",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "ResponsibleAIReviewer": {
+  "role": "ResponsibleAIReviewer",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "initial": "56",
+  "accepting": [
+   "57"
+  ],
+  "transitions": [
+   {
+    "source": "56",
+    "target": "58",
+    "direction": "receive",
+    "label": "Submit",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "58",
+    "target": "59",
+    "direction": "send",
+    "label": "RaiVerdict",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "59",
+    "target": "56",
+    "direction": "receive",
+    "label": "AgainRai",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "59",
+    "target": "57",
+    "direction": "receive",
+    "label": "CancelRai",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "59",
+    "target": "57",
+    "direction": "receive",
+    "label": "StopRai",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Merger": {
+  "role": "Merger",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112"
+  ],
+  "initial": "88",
+  "accepting": [
+   "89"
+  ],
+  "transitions": [
+   {
+    "source": "88",
+    "target": "90",
+    "direction": "receive",
+    "label": "QualityVerdict",
+    "peer": "QualityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "90",
+    "target": "91",
+    "direction": "receive",
+    "label": "SecurityVerdict",
+    "peer": "SecurityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "91",
+    "target": "92",
+    "direction": "receive",
+    "label": "ArchVerdict",
+    "peer": "ArchReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "92",
+    "target": "93",
+    "direction": "receive",
+    "label": "RaiVerdict",
+    "peer": "ResponsibleAIReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "93",
+    "target": "94",
+    "direction": "send",
+    "label": "ReviseAuthor",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "93",
+    "target": "101",
+    "direction": "send",
+    "label": "RejectedAuthor",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "93",
+    "target": "107",
+    "direction": "send",
+    "label": "ApprovedAuthor",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "94",
+    "target": "95",
+    "direction": "send",
+    "label": "AgainQuality",
+    "peer": "QualityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "95",
+    "target": "96",
+    "direction": "send",
+    "label": "AgainSecurity",
+    "peer": "SecurityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "96",
+    "target": "97",
+    "direction": "send",
+    "label": "AgainArch",
+    "peer": "ArchReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "97",
+    "target": "98",
+    "direction": "send",
+    "label": "AgainRai",
+    "peer": "ResponsibleAIReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "98",
+    "target": "99",
+    "direction": "send",
+    "label": "AgainDevOps",
+    "peer": "DevOps",
+    "payload_type": "String"
+   },
+   {
+    "source": "99",
+    "target": "100",
+    "direction": "receive",
+    "label": "RevisionHeld",
+    "peer": "DevOps",
+    "payload_type": "String"
+   },
+   {
+    "source": "100",
+    "target": "88",
+    "direction": "send",
+    "label": "ResumeAuthor",
+    "peer": "Author",
+    "payload_type": "String"
+   },
+   {
+    "source": "101",
+    "target": "102",
+    "direction": "send",
+    "label": "CancelQuality",
+    "peer": "QualityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "102",
+    "target": "103",
+    "direction": "send",
+    "label": "CancelSecurity",
+    "peer": "SecurityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "103",
+    "target": "104",
+    "direction": "send",
+    "label": "CancelArch",
+    "peer": "ArchReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "104",
+    "target": "105",
+    "direction": "send",
+    "label": "CancelRai",
+    "peer": "ResponsibleAIReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "105",
+    "target": "106",
+    "direction": "send",
+    "label": "NoDeploy",
+    "peer": "DevOps",
+    "payload_type": "String"
+   },
+   {
+    "source": "106",
+    "target": "89",
+    "direction": "receive",
+    "label": "Withheld",
+    "peer": "DevOps",
+    "payload_type": "String"
+   },
+   {
+    "source": "107",
+    "target": "108",
+    "direction": "send",
+    "label": "StopQuality",
+    "peer": "QualityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "108",
+    "target": "109",
+    "direction": "send",
+    "label": "StopSecurity",
+    "peer": "SecurityReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "109",
+    "target": "110",
+    "direction": "send",
+    "label": "StopArch",
+    "peer": "ArchReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "110",
+    "target": "111",
+    "direction": "send",
+    "label": "StopRai",
+    "peer": "ResponsibleAIReviewer",
+    "payload_type": "String"
+   },
+   {
+    "source": "111",
+    "target": "112",
+    "direction": "send",
+    "label": "Deploy",
+    "peer": "DevOps",
+    "payload_type": "String"
+   },
+   {
+    "source": "112",
+    "target": "89",
+    "direction": "receive",
+    "label": "Deployed",
+    "peer": "DevOps",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "DevOps": {
+  "role": "DevOps",
+  "protocol_name": "SdlcConcurrentWithholdV3",
+  "states": [
+   "121",
+   "122",
+   "123",
+   "124",
+   "125"
+  ],
+  "initial": "121",
+  "accepting": [
+   "122"
+  ],
+  "transitions": [
+   {
+    "source": "121",
+    "target": "123",
+    "direction": "receive",
+    "label": "AgainDevOps",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "121",
+    "target": "124",
+    "direction": "receive",
+    "label": "NoDeploy",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "121",
+    "target": "125",
+    "direction": "receive",
+    "label": "Deploy",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "123",
+    "target": "121",
+    "direction": "send",
+    "label": "RevisionHeld",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "124",
+    "target": "122",
+    "direction": "send",
+    "label": "Withheld",
+    "peer": "Merger",
+    "payload_type": "String"
+   },
+   {
+    "source": "125",
+    "target": "122",
+    "direction": "send",
+    "label": "Deployed",
+    "peer": "Merger",
+    "payload_type": "String"
+   }
+  ]
+ }
+}

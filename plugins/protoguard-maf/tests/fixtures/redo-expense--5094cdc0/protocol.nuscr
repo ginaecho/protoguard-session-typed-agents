@@ -1,0 +1,48 @@
+global protocol RedoExpense(role Employee, role Manager, role Finance) {
+  Expense(amount: Double, note: String) from Employee to Manager;
+  choice at Manager {
+    Approves3(note: String) from Manager to Employee;
+    Approves3(note: String) from Manager to Finance;
+    ManagerApproval(content: String) from Manager to Finance;
+    Paid(content: String) from Finance to Employee;
+  } or {
+    DeclinesReason3(note: String) from Manager to Employee;
+    DeclinesReason3(note: String) from Manager to Finance;
+    ManagerDecline(content: String) from Manager to Employee;
+  } or {
+    NotDecided3(note: String) from Manager to Employee;
+    NotDecided3(note: String) from Manager to Finance;
+    RecheckExpense(content: String) from Manager to Employee;
+    ExpenseRechecked(amount: Double, note: String) from Employee to Manager;
+    choice at Manager {
+      Approves2(note: String) from Manager to Employee;
+      Approves2(note: String) from Manager to Finance;
+      ManagerApproval(content: String) from Manager to Finance;
+      Paid(content: String) from Finance to Employee;
+    } or {
+      DeclinesReason2(note: String) from Manager to Employee;
+      DeclinesReason2(note: String) from Manager to Finance;
+      ManagerDecline(content: String) from Manager to Employee;
+    } or {
+      NotDecided2(note: String) from Manager to Employee;
+      NotDecided2(note: String) from Manager to Finance;
+      RecheckExpense(content: String) from Manager to Employee;
+      ExpenseRechecked(amount: Double, note: String) from Employee to Manager;
+      choice at Manager {
+        Approves(note: String) from Manager to Employee;
+        Approves(note: String) from Manager to Finance;
+        ManagerApproval(content: String) from Manager to Finance;
+        Paid(content: String) from Finance to Employee;
+      } or {
+        DeclinesReason(note: String) from Manager to Employee;
+        DeclinesReason(note: String) from Manager to Finance;
+        ManagerDecline(content: String) from Manager to Employee;
+      } or {
+        NotDecided(note: String) from Manager to Employee;
+        NotDecided(note: String) from Manager to Finance;
+        Unresolved(content: String) from Manager to Finance;
+        InterimResult(content: String) from Finance to Employee;
+      }
+    }
+  }
+}

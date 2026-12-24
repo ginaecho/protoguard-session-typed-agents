@@ -1,0 +1,198 @@
+{
+ "Buyer": {
+  "role": "Buyer",
+  "protocol_name": "AgenticPaySettlement",
+  "states": [
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "initial": "6",
+  "accepting": [
+   "7"
+  ],
+  "transitions": [
+   {
+    "source": "6",
+    "target": "8",
+    "direction": "send",
+    "label": "FundEscrow",
+    "peer": "Escrow",
+    "payload_type": "Double"
+   },
+   {
+    "source": "8",
+    "target": "9",
+    "direction": "receive",
+    "label": "DeliverGoods",
+    "peer": "Carrier",
+    "payload_type": "String"
+   },
+   {
+    "source": "9",
+    "target": "10",
+    "direction": "send",
+    "label": "ConfirmReceipt",
+    "peer": "Escrow",
+    "payload_type": "String"
+   },
+   {
+    "source": "10",
+    "target": "7",
+    "direction": "receive",
+    "label": "SettlementComplete",
+    "peer": "Escrow",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Seller": {
+  "role": "Seller",
+  "protocol_name": "AgenticPaySettlement",
+  "states": [
+   "18",
+   "19",
+   "20",
+   "21",
+   "22"
+  ],
+  "initial": "18",
+  "accepting": [
+   "19"
+  ],
+  "transitions": [
+   {
+    "source": "18",
+    "target": "20",
+    "direction": "receive",
+    "label": "FundsSecured",
+    "peer": "Escrow",
+    "payload_type": "String"
+   },
+   {
+    "source": "20",
+    "target": "21",
+    "direction": "send",
+    "label": "ShipGoods",
+    "peer": "Carrier",
+    "payload_type": "String"
+   },
+   {
+    "source": "21",
+    "target": "22",
+    "direction": "receive",
+    "label": "ReleasePayment",
+    "peer": "Escrow",
+    "payload_type": "Double"
+   },
+   {
+    "source": "22",
+    "target": "19",
+    "direction": "send",
+    "label": "PaymentReceived",
+    "peer": "Escrow",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Escrow": {
+  "role": "Escrow",
+  "protocol_name": "AgenticPaySettlement",
+  "states": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38"
+  ],
+  "initial": "32",
+  "accepting": [
+   "33"
+  ],
+  "transitions": [
+   {
+    "source": "32",
+    "target": "34",
+    "direction": "receive",
+    "label": "FundEscrow",
+    "peer": "Buyer",
+    "payload_type": "Double"
+   },
+   {
+    "source": "35",
+    "target": "36",
+    "direction": "receive",
+    "label": "ConfirmReceipt",
+    "peer": "Buyer",
+    "payload_type": "String"
+   },
+   {
+    "source": "36",
+    "target": "37",
+    "direction": "send",
+    "label": "ReleasePayment",
+    "peer": "Seller",
+    "payload_type": "Double"
+   },
+   {
+    "source": "37",
+    "target": "38",
+    "direction": "receive",
+    "label": "PaymentReceived",
+    "peer": "Seller",
+    "payload_type": "String"
+   },
+   {
+    "source": "38",
+    "target": "33",
+    "direction": "send",
+    "label": "SettlementComplete",
+    "peer": "Buyer",
+    "payload_type": "String"
+   },
+   {
+    "source": "34",
+    "target": "35",
+    "direction": "send",
+    "label": "FundsSecured",
+    "peer": "Seller",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Carrier": {
+  "role": "Carrier",
+  "protocol_name": "AgenticPaySettlement",
+  "states": [
+   "44",
+   "45",
+   "46"
+  ],
+  "initial": "44",
+  "accepting": [
+   "45"
+  ],
+  "transitions": [
+   {
+    "source": "44",
+    "target": "46",
+    "direction": "receive",
+    "label": "ShipGoods",
+    "peer": "Seller",
+    "payload_type": "String"
+   },
+   {
+    "source": "46",
+    "target": "45",
+    "direction": "send",
+    "label": "DeliverGoods",
+    "peer": "Buyer",
+    "payload_type": "String"
+   }
+  ]
+ }
+}

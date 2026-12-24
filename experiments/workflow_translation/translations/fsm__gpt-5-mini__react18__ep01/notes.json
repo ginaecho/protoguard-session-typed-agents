@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "In several phases both Commander and the phase specialist may send next, including repeated Commander requests, so the accepted order cannot be represented by Scribble choices whose branches begin with the choosing role's message.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload text and regex checks, including report content and extracted numeric values.",
+    "Retry counters and the maximum-retry rejection rules.",
+    "Test-failure keyword heuristics and the resulting phase routing.",
+    "Enzyme-presence state and its dependency-report condition."
+  ]
+}

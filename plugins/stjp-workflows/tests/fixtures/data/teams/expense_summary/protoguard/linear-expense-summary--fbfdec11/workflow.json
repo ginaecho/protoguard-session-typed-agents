@@ -1,0 +1,152 @@
+{
+  "workflow_name": "LinearExpenseSummary",
+  "steps": [
+    {
+      "message": {
+        "from": "Requester",
+        "to": "Analyst",
+        "label": "ReceiptEntries",
+        "content": "the three receipt entries (id, description, amount or 'not supplied')",
+        "fields": {
+          "receipt_a_amount": {
+            "type": "Money",
+            "source": "material",
+            "may_be_missing": true
+          },
+          "receipt_b_amount": {
+            "type": "Money",
+            "source": "material",
+            "may_be_missing": true
+          },
+          "receipt_c_amount": {
+            "type": "Money",
+            "source": "material",
+            "may_be_missing": true
+          }
+        }
+      }
+    },
+    {
+      "work": {
+        "by": "Analyst",
+        "what": "total the supplied amounts only, noting any amount not supplied"
+      }
+    },
+    {
+      "message": {
+        "from": "Analyst",
+        "to": "Writer",
+        "label": "Calculation",
+        "content": "the entries with their amounts, the total of known amounts, and any amounts not supplied",
+        "fields": {
+          "receipt_a_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "receipt_b_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "receipt_c_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "known_total": {
+            "type": "Money",
+            "source": "received"
+          },
+          "total_complete": {
+            "type": "Bool",
+            "source": "decided"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "Writer",
+        "to": "Requester",
+        "label": "Summary",
+        "content": "one expense summary naming every entry and its amount, the total of known amounts, any amount not supplied, and stating the total is incomplete if data is missing",
+        "fields": {
+          "receipt_a_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "receipt_b_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "receipt_c_amount": {
+            "type": "Money",
+            "source": "received",
+            "may_be_missing": true
+          },
+          "known_total": {
+            "type": "Money",
+            "source": "received"
+          },
+          "total_complete": {
+            "type": "Bool",
+            "source": "received"
+          }
+        },
+        "checks": [
+          "Summary.known_total == Calculation.known_total",
+          "Summary.total_complete == Calculation.total_complete"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "The Requester sends the three receipt entries to the Analyst.",
+      "enforced_by": [
+        "ReceiptEntries"
+      ],
+      "before": "Calculation"
+    },
+    {
+      "rule": "The Analyst totals the supplied amounts and sends the entries and calculation to the Writer.",
+      "enforced_by": [
+        "Calculation"
+      ],
+      "after": "ReceiptEntries",
+      "before": "Summary"
+    },
+    {
+      "rule": "The Writer sends one summary to the Requester.",
+      "enforced_by": [
+        "Summary"
+      ],
+      "after": "Calculation"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "The summary must name every entry and its amount, show the total of known amounts, and identify any amount that was not supplied.",
+      "reason": "content rule of the Summary, carried in the Writer's brief"
+    },
+    {
+      "text": "No role may invent or estimate a missing amount.",
+      "reason": "content rule for every role's brief; amounts are also checked against material by code"
+    },
+    {
+      "text": "A summary with missing data must say that its total is incomplete.",
+      "reason": "content rule of the Summary, carried in the Writer's brief"
+    },
+    {
+      "text": "This is a single pass; no approval, payment, retry or external lookup is part of this process.",
+      "reason": "scope: the workflow has no loop and no such messages"
+    }
+  ],
+  "result": {
+    "from": "Writer",
+    "to": "Requester"
+  }
+}

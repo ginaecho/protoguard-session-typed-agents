@@ -1,0 +1,151 @@
+[
+ {
+  "kind": "choice_guard",
+  "role": "RevenueAnalyst",
+  "when": "float(RawRevenueData) > 50000",
+  "require": "HighRevenueNotification",
+  "over": [
+   "StandardRevenueNotification"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Fetcher",
+  "receiver": "RevenueAnalyst",
+  "label": "RawRevenueData",
+  "declared_type": "float",
+  "predicates": [
+   "float(x) > 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Fetcher",
+  "receiver": "ExpenseAnalyst",
+  "label": "RawExpenseData",
+  "declared_type": "float",
+  "predicates": [
+   "float(x) >= 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "ExpenseAnalyst",
+  "receiver": "RevenueAnalyst",
+  "label": "ExpenseData",
+  "declared_type": "float",
+  "predicates": [
+   "float(x) >= 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "TaxVerifier",
+  "label": "HighRevenueNotification",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "Writer",
+  "label": "HighBranchNotification",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "TaxSpecialist",
+  "label": "NotifyTaxSpecialist",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "TaxSpecialist",
+  "receiver": "TaxVerifier",
+  "label": "AuditReport",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "TaxVerifier",
+  "label": "StandardRevenueNotification",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "Writer",
+  "label": "StandardBranchNotification",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "TaxSpecialist",
+  "label": "NotifyStandardRole",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "TaxVerifier",
+  "receiver": "RevenueAnalyst",
+  "label": "Approval",
+  "declared_type": "str",
+  "predicates": [
+   "(\"approv\" in x.lower() or \"verified\" in x.lower() or x.lower() == \"true\") and not matches(\"(?i).*(reject|denied|not approved|false).*\", x)"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "ExpenseAnalyst",
+  "receiver": "Writer",
+  "label": "ExpenseAnalysis",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "RevenueAnalyst",
+  "receiver": "Writer",
+  "label": "FinalRevenueAnalysis",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Writer",
+  "receiver": "Fetcher",
+  "label": "GenerateReport",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ }
+]

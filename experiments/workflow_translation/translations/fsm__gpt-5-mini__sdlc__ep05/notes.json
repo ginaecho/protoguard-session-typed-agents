@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts each message type to specific roles and receivers, so its exchanges can be represented as a global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload rules: Verdict must be non-empty after trimming and start case-insensitively with OK or NO; the decision depends on the number of NO verdicts; DeploymentResult must match the final decision. The evaluator does not enforce the requested factual reason.",
+    "Round state: each reviewer may be started and may submit one verdict per round, and a REVISE decision begins another round.",
+    "Notification state: each role must receive the decision exactly once; on REVISE, the Author may start the next round before notification finishes.",
+    "This protocol uses one fixed ordering for messages the controller permits in other orders."
+  ]
+}

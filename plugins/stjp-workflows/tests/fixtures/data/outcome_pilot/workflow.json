@@ -1,0 +1,18 @@
+{
+  "workflow_name": "BuyCoffee",
+  "outcomes": ["Buy", "Delivered", "NotBuy", "Complain"],
+  "rules": [],
+  "steps": [
+    {"message": {"from": "Buyer", "to": "Seller", "label": "Inquiry", "content": "what the Buyer wants to buy: product, quantity, requirements"}},
+    {"message": {"from": "Seller", "to": "Buyer", "label": "Offer", "content": "the Seller's offer: lot, quantity, price and the stated quality"}},
+    {"decision": {"by": "Buyer", "branches": [
+      {"when": "the offer meets every requirement", "steps": [
+        {"message": {"from": "Buyer", "to": "Seller", "label": "Buy", "content": "the order for the offered lot"}},
+        {"message": {"from": "Seller", "to": "Buyer", "label": "Delivered", "content": "the lot is delivered"}}]},
+      {"when": "the offer does not meet the requirements", "steps": [
+        {"message": {"from": "Buyer", "to": "Seller", "label": "NotBuy", "content": "the Buyer declines the offer, with the reason"}}]},
+      {"when": "the offer contradicts its own documents", "steps": [
+        {"message": {"from": "Buyer", "to": "Seller", "label": "Complain", "content": "the complaint: what contradicts what"}}]}
+    ]}}
+  ]
+}

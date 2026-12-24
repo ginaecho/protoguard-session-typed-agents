@@ -1,0 +1,132 @@
+{
+  "protocol": "SalesDigest",
+  "roles": [
+    "Analyst",
+    "SalesDB",
+    "Writer"
+  ],
+  "projections": {
+    "Analyst": "Projected on to Analyst@SalesDigest :\nQuery(content: String) to SalesDB;\nRows(content: String) from SalesDB;\nReport(content: String) to Writer;\nend",
+    "SalesDB": "Projected on to SalesDB@SalesDigest :\nQuery(content: String) from Analyst;\nRows(content: String) to Analyst;\nend",
+    "Writer": "Projected on to Writer@SalesDigest :\nReport(content: String) from Analyst;\nend"
+  },
+  "efsms": {
+    "Analyst": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "accepting": [
+        "3"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "send",
+          "peer": "SalesDB",
+          "label": "Query",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "SalesDB",
+          "label": "Rows",
+          "payload": "content: String"
+        },
+        {
+          "src": "2",
+          "dst": "3",
+          "dir": "send",
+          "peer": "Writer",
+          "label": "Report",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "SalesDB": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "2"
+      ],
+      "accepting": [
+        "2"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "receive",
+          "peer": "Analyst",
+          "label": "Query",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "2",
+          "dir": "send",
+          "peer": "Analyst",
+          "label": "Rows",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Writer": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1"
+      ],
+      "accepting": [
+        "1"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "receive",
+          "peer": "Analyst",
+          "label": "Report",
+          "payload": "content: String"
+        }
+      ]
+    }
+  },
+  "bounds": {},
+  "notices": {},
+  "descriptions": {
+    "Query": "the query",
+    "Rows": "the rows",
+    "Report": "the digest"
+  },
+  "origin": "workflow",
+  "honest": true,
+  "boundGroups": {},
+  "relays": {},
+  "stopMarks": {},
+  "facts": {},
+  "checks": {},
+  "conditions": {},
+  "roleKinds": {
+    "SalesDB": {
+      "name": "SalesDB",
+      "kind": "tool",
+      "via": "mock",
+      "needs": [],
+      "executor": "mock",
+      "description": "the sales database"
+    }
+  },
+  "views": {
+    "Analyst": "send Query to SalesDB: the query\nreceive Rows from SalesDB: the rows\nsend Report to Writer: the digest",
+    "SalesDB": "receive Query from Analyst: the query\nsend Rows to Analyst: the rows",
+    "Writer": "receive Report from Analyst: the digest"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "stjp-workflows",
+  "version": "0.2.0",
+  "description": "Session-typed workflows for groups of subagents: nuScr-validated global protocols, cached for reuse, with a scheduler and a gate on every message",
+  "author": { "name": "Gina Chen" },
+  "license": "MIT"
+}

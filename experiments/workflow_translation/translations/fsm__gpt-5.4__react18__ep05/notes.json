@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to an ordered sequence with explicit role-based alternatives and cycles.",
+  "reachable_end": false,
+  "stuck_state": "After a class rework report, the phase is batching while batching is still complete, so neither the Commander can request batching work nor the BatchingFixer can report.",
+  "left_out": [
+    "Payload-content requirements and the parsing of evidence, booleans, and integers.",
+    "Counters, status flags, and payload-based routing priorities that select a branch.",
+    "Configured role availability and the controller's distinction between a nonterminal deadlock and a finished state."
+  ]
+}

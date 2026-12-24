@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The role-specific prerequisites admit this fixed ordering, although payload checks and repeatable path announcements are outside the protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Numeric payload parsing, revenue positivity, expense nonnegativity, and matching expense_analyzed to the raw expense.",
+    "Nonempty or substantive text requirements and tax_approval's Approved/Verified prefix.",
+    "Path payload prefix, consistency across announcements, and the revenue-analysis numeric-context soft check.",
+    "The controller accepts repeated consistent path announcements, which the protocol does not represent."
+  ]
+}

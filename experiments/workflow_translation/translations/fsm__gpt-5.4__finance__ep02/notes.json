@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "With all six named roles configured, the controller admits a finite, branch-dependent sequence whose unordered sends can be serialized in one valid order.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload validation: numeric and nonnegative/positive amounts, substantive analyses and reports, path phrases, and approval prefixes.",
+    "The high-revenue branch condition, which is selected by parsing revenue and comparing it with 50000.",
+    "The runtime role-list configuration and checks that sender and receiver are configured roles."
+  ]
+}

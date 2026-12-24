@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "With all four named roles configured, every accepted message has a forced successor and the order is expressible as a Scribble sequence.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "FundEscrow payload must contain a number matching the controller's amount pattern.",
+    "All four roles must be present in the configured role list; the protocol fixes them as participants.",
+    "Rejected proposals and their per-role diagnostic text are not represented."
+  ]
+}

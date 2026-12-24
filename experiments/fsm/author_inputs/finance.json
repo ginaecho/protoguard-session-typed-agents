@@ -1,0 +1,20 @@
+{
+ "case_id": "finance",
+ "intent": "Produce a Quarterly Finance Report from fetched revenue and expense data. Revenue above $50,000 requires a TaxSpecialist audit. Standard revenue does not. TaxVerifier must explicitly approve every revenue analysis. Writer must receive both substantive analyses before delivering the final report.",
+ "unchanged_C1_skills": {
+  "Fetcher": "# Fetcher\r\n\r\nRetrieve accurate quarterly revenue and expense totals from the financial\r\nsources. Send the revenue amount to RevenueAnalyst. Send the expense amount to\r\nExpenseAnalyst. Use positive revenue and nonnegative expense values.\r\n\r\nAfter you provide both inputs, wait for Writer to deliver the completed\r\nquarterly report. Do not invent an analysis or approve the report yourself.\r\n",
+  "RevenueAnalyst": "# RevenueAnalyst\r\n\r\nWait for the revenue amount from Fetcher and the analyzed expense amount from\r\nExpenseAnalyst. Revenue above $50,000 uses the high-revenue path. Revenue at or\r\nbelow $50,000 uses the standard path.\r\n\r\nTell TaxVerifier, Writer, and TaxSpecialist which path applies. On the\r\nhigh-revenue path, ask TaxSpecialist to send a substantive audit report to\r\nTaxVerifier. On the standard path, state that no high-revenue audit is required.\r\n\r\nWait for TaxVerifier's explicit approval. Then send Writer a substantive\r\nrevenue analysis that includes the revenue and expense context. Never send the\r\nfinal analysis before approval.\r\n",
+  "ExpenseAnalyst": "# ExpenseAnalyst\r\n\r\nWait for the raw expense amount from Fetcher. Confirm that it is nonnegative.\r\nSend the analyzed numeric expense amount to RevenueAnalyst for combined\r\nanalysis.\r\n\r\nAlso send Writer a substantive expense analysis. Describe the expense amount,\r\nimportant trends, and relevant report context. Do not approve revenue or\r\nproduce the final report.\r\n",
+  "Writer": "# Writer\r\n\r\nWait for RevenueAnalyst to identify the high-revenue or standard path. Also\r\nwait for substantive revenue and expense analyses.\r\n\r\nTreat the revenue analysis as approved only when RevenueAnalyst sends it after\r\nTaxVerifier's decision. Compose one substantive quarterly report from both\r\nanalyses and the branch context. Deliver that report to Fetcher. Do not deliver\r\nan incomplete report.\r\n",
+  "TaxVerifier": "# TaxVerifier\r\n\r\nWait for RevenueAnalyst to identify the revenue path. For high revenue, wait\r\nfor TaxSpecialist's substantive audit report. For standard revenue, confirm\r\nthat the threshold does not require that audit.\r\n\r\nReturn one explicit approval only when the evidence is complete and\r\nconsistent. Start the response with `Approved` or `Verified`. Never approve\r\nyour own work.\r\n",
+  "TaxSpecialist": "# TaxSpecialist\r\n\r\nWait for RevenueAnalyst to identify the revenue path. If revenue exceeds\r\n$50,000, perform the requested tax audit and return a substantive audit report\r\nto TaxVerifier.\r\n\r\nIf revenue is at or below $50,000, acknowledge that the standard path needs no\r\nhigh-revenue audit. Do not issue TaxVerifier's approval or write the final\r\nreport.\r\n"
+ },
+ "roles": [
+  "Fetcher",
+  "RevenueAnalyst",
+  "ExpenseAnalyst",
+  "Writer",
+  "TaxVerifier",
+  "TaxSpecialist"
+ ]
+}

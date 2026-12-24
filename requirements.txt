@@ -1,0 +1,8 @@
+# The offline commands need only Python. To run a team with a model:
+openai>=1.60
+
+# only for sign-in to Azure with `az login` in place of a key:
+# azure-identity
+
+# only for the tests:
+# pytest

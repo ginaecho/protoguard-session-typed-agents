@@ -1,0 +1,49 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    REQUEST_AUDIT(String) from Commander to Auditor;
+    AUDIT_REPORT(String) from Auditor to Commander;
+    REQUEST_DEPS(String) from Commander to DepSurgeon;
+    DEPS_REPORT(String) from DepSurgeon to Commander;
+    REQUEST_CLASS_SURGERY(String) from Commander to ClassSurgeon;
+    CLASS_REPORT(String) from ClassSurgeon to Commander;
+    REQUEST_BATCHING_FIX(String) from Commander to BatchingFixer;
+    BATCHING_REPORT(String) from BatchingFixer to Commander;
+
+    rec TestCycle {
+        REQUEST_TEST_CYCLE(String) from Commander to TestGuardian;
+        TEST_REPORT(String) from TestGuardian to Commander;
+        choice at Commander {
+            REQUEST_FINAL_VALIDATION(String) from Commander to TestGuardian;
+            choice at TestGuardian {
+                FINAL_REPORT(String) from TestGuardian to Commander;
+            } or {
+                FINAL_REPORT(String) from TestGuardian to Commander;
+                REQUEST_TEST_CYCLE(String) from Commander to TestGuardian;
+                TEST_REPORT(String) from TestGuardian to Commander;
+                continue TestCycle;
+            } or {
+                FINAL_REPORT(String) from TestGuardian to Commander;
+                REQUEST_CLASS_REWORK(String) from Commander to ClassSurgeon;
+                CLASS_REWORK_REPORT(String) from ClassSurgeon to Commander;
+            }
+        } or {
+            REQUEST_TEST_CYCLE(String) from Commander to TestGuardian;
+            TEST_REPORT(String) from TestGuardian to Commander;
+            continue TestCycle;
+        } or {
+            REQUEST_CLASS_REWORK(String) from Commander to ClassSurgeon;
+            CLASS_REWORK_REPORT(String) from ClassSurgeon to Commander;
+        } or {
+            REQUEST_BATCHING_REWORK(String) from Commander to BatchingFixer;
+            BATCHING_REWORK_REPORT(String) from BatchingFixer to Commander;
+            REQUEST_TEST_CYCLE(String) from Commander to TestGuardian;
+            TEST_REPORT(String) from TestGuardian to Commander;
+            continue TestCycle;
+        } or {
+            REQUEST_DEPS(String) from Commander to DepSurgeon;
+            DEPS_REPORT(String) from DepSurgeon to Commander;
+        }
+    }
+}

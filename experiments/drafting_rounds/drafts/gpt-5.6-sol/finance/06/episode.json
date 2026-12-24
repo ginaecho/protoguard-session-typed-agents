@@ -1,0 +1,25 @@
+{
+ "case": "finance",
+ "model": "gpt-5.6-sol",
+ "episode": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       TaxSpecialist is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 2,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 2,
+ "tokens": 2043,
+ "faithful": false,
+ "coverage_missing": [
+  "ExpenseAnalyst->RevenueAnalyst",
+  "TaxSpecialist->TaxVerifier"
+ ],
+ "order_rules_broken": []
+}

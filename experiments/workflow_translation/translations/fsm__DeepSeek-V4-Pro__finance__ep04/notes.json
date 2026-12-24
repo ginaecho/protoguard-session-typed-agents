@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "A path message to Writer or TaxSpecialist leaves the controller in a nonfinished state where TaxVerifier is eligible but every approval is rejected because no path was sent to TaxVerifier.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Revenue and expense payload parsing and numeric constraints, including the revenue threshold that selects high versus standard.",
+    "Payload text requirements: the path keyword, explicit approval wording, and minimum lengths for the analyses, audit, and final report.",
+    "Sent flags and counters that reject duplicate messages.",
+    "The controller accepts an optional standard-path tax_audit acknowledgement even though TaxSpecialist is not listed as eligible in that state."
+  ]
+}

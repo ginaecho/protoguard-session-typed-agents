@@ -1,0 +1,10 @@
+{"workflow_name":"ClaimWithReceipt","steps":[
+ {"loop":{"name":"Review","max":2,"steps":[
+  {"message":{"from":"Clerk","to":"Manager","label":"Claim","content":"the claim"}},
+  {"decision":{"by":"Manager","branches":[
+    {"when":"approved","steps":[{"message":{"from":"Manager","to":"Clerk","label":"Approve","content":"ok"}}]},
+    {"when":"receipt missing","steps":[
+      {"loop":{"name":"Fetch","max":2,"steps":[
+        {"message":{"from":"Vendor","to":"Clerk","label":"Receipt","content":"the receipt","can_fail":true,
+          "not_yet":[{"message":{"from":"Clerk","to":"Vendor","label":"Remind","content":"reminder"}},{"repeat":"Fetch"}]}}]}},
+      {"repeat":"Review"}]}]}}]}}]}

@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller's required message order can be represented with fixed orders for unordered reviewer messages and choices for decisions and revision triggers.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload checks: reviewer verdicts must start with OK or NO and include a factual reason; the first merger decision payload must match the verdict counts; DevOps payloads must confirm deployment or withholding.",
+    "The verdict counts and decision-to-payload relationship, as well as the round counter, are not expressed.",
+    "The controller accepts repeated merger notifications to a party already informed; this protocol shows one notification to each required party."
+  ]
+}

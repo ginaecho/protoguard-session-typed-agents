@@ -1,0 +1,29 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.4",
+ "episode": 9,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role DevOps, but got Author at 19:59 to 19:65\n       in: /work/_stjp_tmp/round-1.normalized.nuscr"
+  },
+  {
+   "round": 2,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 2,
+ "tokens": 1670,
+ "faithful": false,
+ "coverage_missing": [
+  "DevOps->Merger",
+  "Merger->ArchReviewer",
+  "Merger->Author",
+  "Merger->QualityReviewer",
+  "Merger->ResponsibleAIReviewer",
+  "Merger->SecurityReviewer"
+ ],
+ "order_rules_broken": []
+}

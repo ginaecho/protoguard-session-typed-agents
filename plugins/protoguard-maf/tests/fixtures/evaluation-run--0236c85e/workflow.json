@@ -1,0 +1,83 @@
+{
+  "workflow_name": "Evaluation run",
+  "roles": {
+    "Pipeline": {
+      "kind": "process",
+      "via": "local_process",
+      "command": "demo_pipeline",
+      "outcomes": [
+        "Completed",
+        "Failed"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "message": {
+        "from": "Experiment",
+        "to": "Pipeline",
+        "label": "RunExperiment",
+        "content": "the config"
+      }
+    },
+    {
+      "message": {
+        "from": "Pipeline",
+        "to": "Experiment",
+        "label": "JobAccepted",
+        "content": "the job id"
+      }
+    },
+    {
+      "decision": {
+        "by": "Pipeline",
+        "branches": [
+          {
+            "when": "the job completed",
+            "steps": [
+              {
+                "message": {
+                  "from": "Pipeline",
+                  "to": "Experiment",
+                  "label": "Completed",
+                  "content": "the metrics"
+                }
+              },
+              {
+                "message": {
+                  "from": "Experiment",
+                  "to": "Reviewer",
+                  "label": "Verdict",
+                  "content": "better or not"
+                }
+              }
+            ]
+          },
+          {
+            "when": "the job failed",
+            "steps": [
+              {
+                "message": {
+                  "from": "Pipeline",
+                  "to": "Experiment",
+                  "label": "Failed",
+                  "content": "the error"
+                }
+              },
+              {
+                "message": {
+                  "from": "Experiment",
+                  "to": "Reviewer",
+                  "label": "Abort",
+                  "content": "why"
+                }
+              }
+            ]
+          }
+        ],
+        "not_decided": []
+      }
+    }
+  ],
+  "rules": []
+}

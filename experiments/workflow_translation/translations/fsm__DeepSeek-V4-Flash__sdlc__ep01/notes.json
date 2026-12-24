@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller enforces an Author-to-reviewers-to-Merger sequence with Merger-selected outcomes and a possible repeated review round.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Reviewer verdict payloads must start with 'OK ' or 'NO '.",
+    "Merger decisions depend on the number of NO verdicts: approve requires zero, revise requires exactly one, and reject requires at least two.",
+    "The controller only requires the receiver to be a known role other than the sender; it does not enforce the protocol's conventional destinations.",
+    "The controller tracks review rounds and accepts each reviewer's verdict only once per round."
+  ]
+}

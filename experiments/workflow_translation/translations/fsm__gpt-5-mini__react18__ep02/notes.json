@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts each otherwise-valid message with any receiver value, which a protocol over its six named roles cannot represent exactly.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The receiver field is required but never validated, so messages to arbitrary non-role recipients are accepted.",
+    "Payload JSON parsing and role-specific payload requirements and values.",
+    "The max_attempts and attempts checks and the conditions that lead to blocked, done, or incomplete states.",
+    "The controller does not validate that receiver values match the recipients described in action_request."
+  ]
+}

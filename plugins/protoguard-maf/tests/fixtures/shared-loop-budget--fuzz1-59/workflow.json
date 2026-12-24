@@ -1,0 +1,337 @@
+{
+ "workflow_name": "Fuzz59",
+ "steps": [
+  {
+   "message": {
+    "from": "R3",
+    "to": "R5",
+    "label": "Msg1",
+    "content": "the Msg1 content",
+    "can_fail": true
+   }
+  },
+  {
+   "loop": {
+    "name": "Round1",
+    "max": 3,
+    "steps": [
+     {
+      "decision": {
+       "by": "R1",
+       "branches": [
+        {
+         "when": "case 1.1",
+         "steps": [
+          {
+           "decision": {
+            "by": "R5",
+            "branches": [
+             {
+              "when": "case 1.1",
+              "steps": [
+               {
+                "message": {
+                 "from": "R5",
+                 "to": "R2",
+                 "label": "Msg5",
+                 "content": "the Msg5 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Int",
+                   "source": "received"
+                  },
+                  "f2": {
+                   "type": "Bool",
+                   "source": "decided"
+                  }
+                 },
+                 "can_fail": true
+                }
+               },
+               {
+                "message": {
+                 "from": "R2",
+                 "to": "R4",
+                 "label": "Msg2",
+                 "content": "the Msg2 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Bool",
+                   "source": "decided"
+                  },
+                  "f2": {
+                   "type": [
+                    "approved",
+                    "rejected"
+                   ],
+                   "source": "decided",
+                   "may_be_missing": true
+                  }
+                 },
+                 "can_fail": false
+                }
+               },
+               {
+                "message": {
+                 "from": "R2",
+                 "to": "R5",
+                 "label": "Msg3",
+                 "content": "the Msg3 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Bool",
+                   "source": "decided"
+                  },
+                  "f2": {
+                   "type": "Date",
+                   "source": "material"
+                  }
+                 },
+                 "can_fail": false
+                }
+               },
+               {
+                "message": {
+                 "from": "R1",
+                 "to": "R3",
+                 "label": "Msg4",
+                 "content": "the Msg4 content"
+                }
+               }
+              ]
+             },
+             {
+              "when": "case 5.2",
+              "steps": [
+               {
+                "message": {
+                 "from": "R5",
+                 "to": "R2",
+                 "label": "Msg8",
+                 "content": "the Msg8 content",
+                 "can_fail": true
+                }
+               },
+               {
+                "message": {
+                 "from": "R2",
+                 "to": "R4",
+                 "label": "Msg2",
+                 "content": "the Msg2 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Bool",
+                   "source": "decided"
+                  },
+                  "f2": {
+                   "type": [
+                    "approved",
+                    "rejected"
+                   ],
+                   "source": "decided",
+                   "may_be_missing": true
+                  }
+                 },
+                 "can_fail": false
+                }
+               },
+               {
+                "message": {
+                 "from": "R1",
+                 "to": "R3",
+                 "label": "Msg6",
+                 "content": "the Msg6 content",
+                 "fields": {
+                  "f1": {
+                   "type": [
+                    "approved",
+                    "rejected"
+                   ],
+                   "source": "decided"
+                  },
+                  "f2": {
+                   "type": "Bool",
+                   "source": "decided"
+                  }
+                 },
+                 "can_fail": true
+                }
+               },
+               {
+                "message": {
+                 "from": "R3",
+                 "to": "R2",
+                 "label": "Msg7",
+                 "content": "the Msg7 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Int",
+                   "source": "material"
+                  },
+                  "f2": {
+                   "type": "Text",
+                   "source": "decided"
+                  }
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "when": "case 8.3",
+              "steps": [
+               {
+                "message": {
+                 "from": "R5",
+                 "to": "R2",
+                 "label": "Msg11",
+                 "content": "the Msg11 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Text",
+                   "source": "received"
+                  },
+                  "f2": {
+                   "type": "Money",
+                   "source": "decided"
+                  }
+                 }
+                }
+               },
+               {
+                "message": {
+                 "from": "R1",
+                 "to": "R2",
+                 "label": "Msg9",
+                 "content": "the Msg9 content"
+                }
+               },
+               {
+                "message": {
+                 "from": "R2",
+                 "to": "R5",
+                 "label": "Msg10",
+                 "content": "the Msg10 content",
+                 "fields": {
+                  "f1": {
+                   "type": "Money",
+                   "source": "decided"
+                  },
+                  "f2": {
+                   "type": "Text",
+                   "source": "decided"
+                  }
+                 },
+                 "can_fail": false
+                }
+               }
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "message": {
+            "from": "R5",
+            "to": "R2",
+            "label": "Msg12",
+            "content": "the Msg12 content"
+           }
+          },
+          {
+           "repeat": "Round1"
+          }
+         ],
+         "if": "Msg12.times_sent >= 1"
+        },
+        {
+         "when": "case 12.2",
+         "steps": [
+          {
+           "message": {
+            "from": "R1",
+            "to": "R4",
+            "label": "Msg16",
+            "content": "the Msg16 content",
+            "can_fail": true
+           }
+          },
+          {
+           "message": {
+            "from": "R2",
+            "to": "R5",
+            "label": "Msg13",
+            "content": "the Msg13 content",
+            "can_fail": true
+           }
+          },
+          {
+           "message": {
+            "from": "R1",
+            "to": "R2",
+            "label": "Msg14",
+            "content": "the Msg14 content",
+            "fields": {
+             "f1": {
+              "type": [
+               "approved",
+               "rejected"
+              ],
+              "source": "decided"
+             },
+             "f2": {
+              "type": "Number",
+              "source": "received"
+             }
+            },
+            "can_fail": true
+           }
+          },
+          {
+           "message": {
+            "from": "R1",
+            "to": "R5",
+            "label": "Msg15",
+            "content": "the Msg15 content",
+            "fields": {
+             "f1": {
+              "type": "Date",
+              "source": "decided"
+             }
+            },
+            "can_fail": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "message": {
+    "from": "R5",
+    "to": "R1",
+    "label": "Msg17",
+    "content": "the Msg17 content",
+    "fields": {
+     "f1": {
+      "type": "Bool",
+      "source": "decided"
+     },
+     "f2": {
+      "type": "Number",
+      "source": "received"
+     },
+     "f3": {
+      "type": "Int",
+      "source": "material"
+     }
+    }
+   }
+  }
+ ],
+ "rules": []
+}

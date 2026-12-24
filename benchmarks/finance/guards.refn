@@ -1,0 +1,62 @@
+# Refinement contracts for the validated QuarterlyFinanceReport.
+
+[choice at RevenueAnalyst]
+when: float(RawRevenueData) > 50000
+require: HighRevenueNotification
+over: StandardRevenueNotification
+
+[Fetcher -> RevenueAnalyst : RawRevenueData]
+type: float
+require: float(x) > 0
+
+[Fetcher -> ExpenseAnalyst : RawExpenseData]
+type: float
+require: float(x) >= 0
+
+[ExpenseAnalyst -> RevenueAnalyst : ExpenseData]
+type: float
+require: float(x) >= 0
+
+[RevenueAnalyst -> TaxVerifier : HighRevenueNotification]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> Writer : HighBranchNotification]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> TaxSpecialist : NotifyTaxSpecialist]
+type: str
+require: len(x) > 10
+
+[TaxSpecialist -> TaxVerifier : AuditReport]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> TaxVerifier : StandardRevenueNotification]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> Writer : StandardBranchNotification]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> TaxSpecialist : NotifyStandardRole]
+type: str
+require: len(x) > 10
+
+[TaxVerifier -> RevenueAnalyst : Approval]
+type: str
+require: ("approv" in x.lower() or "verified" in x.lower() or x.lower() == "true") and not matches("(?i).*(reject|denied|not approved|false).*", x)
+
+[ExpenseAnalyst -> Writer : ExpenseAnalysis]
+type: str
+require: len(x) > 10
+
+[RevenueAnalyst -> Writer : FinalRevenueAnalysis]
+type: str
+require: len(x) > 10
+
+[Writer -> Fetcher : GenerateReport]
+type: str
+require: len(x) > 10

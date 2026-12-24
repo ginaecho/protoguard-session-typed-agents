@@ -1,0 +1,46 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(
+    role Author,
+    role QualityReviewer,
+    role SecurityReviewer,
+    role ArchReviewer,
+    role ResponsibleAIReviewer,
+    role Merger,
+    role DevOps
+) {
+    choice at Author {
+        StartReview(String) from Author to QualityReviewer;
+        StartReview(String) from Author to SecurityReviewer;
+        StartReview(String) from Author to ArchReviewer;
+        StartReview(String) from Author to ResponsibleAIReviewer;
+        StartReview(String) from Author to Merger;
+
+        rec Round {
+            QualityVerdict(String) from QualityReviewer to Merger;
+            SecurityVerdict(String) from SecurityReviewer to Merger;
+            ArchVerdict(String) from ArchReviewer to Merger;
+            RAIVerdict(String) from ResponsibleAIReviewer to Merger;
+
+            choice at Merger {
+                Approve(String) from Merger to Author;
+                Deploy(String) from Author to DevOps;
+            } or {
+                Revise(String) from Merger to Author;
+                continue Round;
+            } or {
+                Reject(String) from Merger to Author;
+                NoDeploy(String) from Author to DevOps;
+            }
+        }
+    } or {
+        Abort(String) from Author to QualityReviewer;
+        Abort(String) from Author to SecurityReviewer;
+        Abort(String) from Author to ArchReviewer;
+        Abort(String) from Author to ResponsibleAIReviewer;
+        Abort(String) from Author to Merger;
+        NoDeploy(String) from Author to DevOps;
+    }
+}

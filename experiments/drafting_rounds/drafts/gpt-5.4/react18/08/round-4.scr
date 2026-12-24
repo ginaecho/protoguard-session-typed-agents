@@ -1,0 +1,48 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyFixRequest(String) from Commander to DepSurgeon;
+    DependencyFixReport(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixReport(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixReport(String) from BatchingFixer to Commander;
+    rec TestLoop {
+        TestRunRequest(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            SignOffAudit(String) from Commander to Auditor;
+            SignOffDep(String) from Commander to DepSurgeon;
+            SignOffClass(String) from Commander to ClassSurgeon;
+            SignOffBatch(String) from Commander to BatchingFixer;
+        } or {
+            DepRegression(String) from TestGuardian to Commander;
+            ReinvokeDependencyFix(String) from Commander to DepSurgeon;
+            DependencyFixReport(String) from DepSurgeon to Commander;
+            AuditAck(String) from Commander to Auditor;
+            ClassAck(String) from Commander to ClassSurgeon;
+            BatchAck(String) from Commander to BatchingFixer;
+            continue TestLoop;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            ReinvokeClassFix(String) from Commander to ClassSurgeon;
+            ClassFixReport(String) from ClassSurgeon to Commander;
+            AuditAck(String) from Commander to Auditor;
+            DepAck(String) from Commander to DepSurgeon;
+            BatchAck(String) from Commander to BatchingFixer;
+            continue TestLoop;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            ReinvokeBatchingFix(String) from Commander to BatchingFixer;
+            BatchingFixReport(String) from BatchingFixer to Commander;
+            AuditAck(String) from Commander to Auditor;
+            DepAck(String) from Commander to DepSurgeon;
+            ClassAck(String) from Commander to ClassSurgeon;
+            continue TestLoop;
+        }
+    }
+}

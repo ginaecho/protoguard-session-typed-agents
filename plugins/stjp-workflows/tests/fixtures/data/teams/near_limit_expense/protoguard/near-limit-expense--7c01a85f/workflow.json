@@ -1,0 +1,193 @@
+{
+  "workflow_name": "ExpenseApproval",
+  "steps": [
+    {
+      "message": {
+        "from": "Employee",
+        "to": "Manager",
+        "label": "Expense",
+        "content": "the expense with its amount and purpose",
+        "fields": {
+          "amount": {
+            "type": "Money",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Manager",
+        "branches": [
+          {
+            "when": "the amount is 1000 USD or less",
+            "if": "Expense.amount <= 1000",
+            "steps": [
+              {
+                "decision": {
+                  "by": "Manager",
+                  "branches": [
+                    {
+                      "when": "the Manager approves",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Manager",
+                            "to": "Finance",
+                            "label": "ManagerApproval",
+                            "content": "the Manager's approval with the amount",
+                            "fields": {
+                              "approved_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "ManagerApproval.approved_amount == Expense.amount"
+                            ]
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Finance",
+                            "to": "Employee",
+                            "label": "ManagerPayment",
+                            "content": "the payment notice with the amount paid",
+                            "fields": {
+                              "paid_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "ManagerPayment.paid_amount == ManagerApproval.approved_amount"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the Manager declines, with the reason",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Manager",
+                            "to": "Employee",
+                            "label": "ManagerDecline",
+                            "content": "the expense is declined, with the reason"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the amount is above 1000 USD",
+            "if": "Expense.amount > 1000",
+            "steps": [
+              {
+                "message": {
+                  "from": "Manager",
+                  "to": "Director",
+                  "label": "ApprovalRequest",
+                  "content": "the request for the Director's approval with the amount",
+                  "fields": {
+                    "amount": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  },
+                  "checks": [
+                    "ApprovalRequest.amount == Expense.amount"
+                  ]
+                }
+              },
+              {
+                "decision": {
+                  "by": "Director",
+                  "branches": [
+                    {
+                      "when": "the Director approves",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Director",
+                            "to": "Finance",
+                            "label": "DirectorApproval",
+                            "content": "the Director's approval with the amount",
+                            "fields": {
+                              "approved_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "DirectorApproval.approved_amount == ApprovalRequest.amount"
+                            ]
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Finance",
+                            "to": "Employee",
+                            "label": "DirectorPayment",
+                            "content": "the payment notice with the amount paid",
+                            "fields": {
+                              "paid_amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "DirectorPayment.paid_amount == DirectorApproval.approved_amount"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the Director declines",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Director",
+                            "to": "Employee",
+                            "label": "Decline",
+                            "content": "the expense is declined, with the reason"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "from": "Finance",
+    "to": "Employee"
+  },
+  "rules": [
+    {
+      "rule": "The Manager may approve amounts up to 1000 USD; amounts above 1000 USD need the Director's approval, so the Manager sends them to the Director.",
+      "enforced_by": [
+        "DirectorApproval",
+        "Decline"
+      ],
+      "after": "ApprovalRequest"
+    }
+  ],
+  "not_outcomes": [
+    {
+      "label": "ApprovalRequest",
+      "reason": "the Manager sends an amount above 1000 USD to the Director for a decision; the results are the Director's approval or decline and the payment"
+    }
+  ]
+}

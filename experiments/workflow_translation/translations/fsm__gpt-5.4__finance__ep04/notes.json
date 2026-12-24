@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller ignores the label field, so it accepts any label for an otherwise valid message and a fixed Scribble label cannot represent that behavior.",
+  "reachable_end": false,
+  "stuck_state": "When roles is missing or empty, no role is declared, eligible_roles is empty, and is_terminal still reports in_progress.",
+  "left_out": [
+    "Message labels are not checked, so any label is accepted for an otherwise valid sender, receiver, and state.",
+    "Payload rules, including numeric values, positive or nonnegative amounts, amount consistency, branch-specific phrases, approval prefixes, required amounts, and nonempty reports.",
+    "The revenue threshold determines the path from the revenue payload.",
+    "The configured role list can omit roles that the workflow needs."
+  ]
+}

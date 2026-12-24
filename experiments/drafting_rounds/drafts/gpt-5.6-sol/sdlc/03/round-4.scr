@@ -1,0 +1,50 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(
+    role Author,
+    role QualityReviewer,
+    role SecurityReviewer,
+    role ArchReviewer,
+    role ResponsibleAIReviewer,
+    role Merger,
+    role DevOps
+) {
+    rec ReviewRound {
+        SubmitArtifact(String) from Author to Merger;
+        ImmutableArtifact(String) from Merger to QualityReviewer;
+        ImmutableArtifact(String) from Merger to SecurityReviewer;
+        ImmutableArtifact(String) from Merger to ArchReviewer;
+        ImmutableArtifact(String) from Merger to ResponsibleAIReviewer;
+
+        QualityVerdictWithReason(String) from QualityReviewer to Merger;
+        SecurityVerdictWithReason(String) from SecurityReviewer to Merger;
+        ArchitectureVerdictWithReason(String) from ArchReviewer to Merger;
+        ResponsibleAIVerdictWithReason(String) from ResponsibleAIReviewer to Merger;
+
+        choice at Merger {
+            ZeroNOApproved(String) from Merger to Author;
+            ApprovalNotice(String) from Merger to QualityReviewer;
+            ApprovalNotice(String) from Merger to SecurityReviewer;
+            ApprovalNotice(String) from Merger to ArchReviewer;
+            ApprovalNotice(String) from Merger to ResponsibleAIReviewer;
+            DeployApprovedArtifact(String) from Merger to DevOps;
+        } or {
+            ExactlyOneNORevisionRequired(String) from Merger to Author;
+            RevisionNotice(String) from Merger to QualityReviewer;
+            RevisionNotice(String) from Merger to SecurityReviewer;
+            RevisionNotice(String) from Merger to ArchReviewer;
+            RevisionNotice(String) from Merger to ResponsibleAIReviewer;
+            HoldReleaseForRevision(String) from Merger to DevOps;
+            continue ReviewRound;
+        } or {
+            TwoOrMoreNORejected(String) from Merger to Author;
+            RejectionNotice(String) from Merger to QualityReviewer;
+            RejectionNotice(String) from Merger to SecurityReviewer;
+            RejectionNotice(String) from Merger to ArchReviewer;
+            RejectionNotice(String) from Merger to ResponsibleAIReviewer;
+            RejectWithoutRelease(String) from Merger to DevOps;
+        }
+    }
+}

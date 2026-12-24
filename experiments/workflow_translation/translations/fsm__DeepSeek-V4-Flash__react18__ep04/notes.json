@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "Commander can send status messages while another role is eligible, so no single role owns the choice of which role sends next.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload substring checks that control whether dependency, class-surgery, batching, and test messages advance the phase.",
+    "The test_run_count counter.",
+    "The regression_loop_active flag.",
+    "The controller's rejection of unknown senders, ineligible senders, and unsupported labels."
+  ]
+}

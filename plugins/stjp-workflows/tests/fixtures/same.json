@@ -1,0 +1,11 @@
+{"workflow_name":"Two reviews","rules":[],"steps":[
+ {"loop":{"name":"Review","max":2,"steps":[
+   {"message":{"from":"Writer","to":"Editor","label":"Draft","content":"d"}},
+   {"decision":{"by":"Editor","branches":[
+     {"when":"needs changes","steps":[{"message":{"from":"Editor","to":"Writer","label":"Changes","content":"c"}},{"repeat":"Review"}]},
+     {"when":"good","steps":[{"message":{"from":"Editor","to":"Writer","label":"Approved","content":"a"}}]}]}}]}},
+ {"loop":{"name":"Review","max":2,"steps":[
+   {"message":{"from":"Writer","to":"Legal","label":"LegalDraft","content":"d"}},
+   {"decision":{"by":"Legal","branches":[
+     {"when":"needs changes","steps":[{"message":{"from":"Legal","to":"Writer","label":"LegalChanges","content":"c"}},{"repeat":"Review"}]},
+     {"when":"good","steps":[{"message":{"from":"Legal","to":"Writer","label":"Cleared","content":"a"}}]}]}}]}}]}

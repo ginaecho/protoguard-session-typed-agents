@@ -1,0 +1,13 @@
+{
+  "translatable": true,
+  "reason": "The controller constrains senders, receivers, labels, prerequisites, and the high-revenue audit path, which can be represented as a global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload parsing and numeric constraints, including positive revenue, nonnegative expenses, and the revenue threshold.",
+    "Payload consistency checks for path announcements and inclusion of the revenue or expense amounts.",
+    "Substantiveness and length checks for audit reports, analyses, and the final report, and the required Approval prefix.",
+    "The controller's exactly-once state checks and its acceptance of repeated ExpenseAnalysisReport messages before ExpenseAnalysisNumeric; the protocol shows the repeat loop but cannot express that state-dependent guard.",
+    "The optional standard-path PathAnnouncement to TaxSpecialist and NoAuditNeeded acknowledgement are accepted by the controller but omitted because they are not required to reach completion."
+  ]
+}

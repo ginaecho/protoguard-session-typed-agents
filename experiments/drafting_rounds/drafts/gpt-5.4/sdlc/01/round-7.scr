@@ -1,0 +1,37 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol ReviewWorkflow(
+	role Author,
+	role QualityReviewer,
+	role SecurityReviewer,
+	role ArchReviewer,
+	role ResponsibleAIReviewer,
+	role Merger,
+	role DevOps
+) {
+	Ready(String) from Author to DevOps;
+	rec ReviewRound {
+		SubmitArtifact(String) from Author to QualityReviewer;
+		SubmitArtifact(String) from Author to SecurityReviewer;
+		SubmitArtifact(String) from Author to ArchReviewer;
+		SubmitArtifact(String) from Author to ResponsibleAIReviewer;
+		SubmitArtifact(String) from Author to Merger;
+		QualityVerdict(String) from QualityReviewer to Merger;
+		SecurityVerdict(String) from SecurityReviewer to Merger;
+		ArchVerdict(String) from ArchReviewer to Merger;
+		ResponsibleAIVerdict(String) from ResponsibleAIReviewer to Merger;
+		choice at Merger {
+			Approve(String) from Merger to Author;
+			Deploy(String) from Merger to DevOps;
+		} or {
+			ReviseRound(String) from Merger to Author;
+			Wait(String) from Merger to DevOps;
+			continue ReviewRound;
+		} or {
+			Reject(String) from Merger to Author;
+			DoNotDeploy(String) from Merger to DevOps;
+		}
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller enforces a finite message order per review round, with choices and a repeatable correction cycle.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Verdict payloads must be at least three characters and start with 'OK ' or 'NO '.",
+    "The decision label depends on the number of NO verdicts: zero approves, one requests correction, and two or more rejects.",
+    "The review_round counter is checked on verdicts but is never incremented when a correction starts a new round.",
+    "Approved/rejected and deploy/withhold messages accept any one known role as receiver; the protocol does not express the action_request text asking to notify all participants."
+  ]
+}

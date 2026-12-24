@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "From the initial state, each accepted message requires the preceding message's flag, so the accepted messages form one fixed sequence.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The String payload is not validated; action_request only asks for an appropriate business payload.",
+    "msg_count bookkeeping and max_messages configuration are not represented; max_messages is never enforced.",
+    "The configured roles, case_id, scenario, and branch_hint are not used to control message acceptance."
+  ]
+}

@@ -1,0 +1,5 @@
+{"workflow_name":"Approve","rules":[],"steps":[
+ {"message":{"from":"Clerk","to":"Manager","label":"Request","content":"c"}},
+ {"decision":{"by":"Manager","not_decided":false,"branches":[
+   {"when":"approve now","steps":[{"message":{"from":"Manager","to":"Clerk","label":"Approved","content":"c"}},{"message":{"from":"Manager","to":"Auditor","label":"Notify","content":"c"}}]},
+   {"when":"audit first","steps":[{"message":{"from":"Manager","to":"Auditor","label":"AuditRequest","content":"c"}},{"message":{"from":"Manager","to":"Clerk","label":"OnHold","content":"c"}}]}]}}]}

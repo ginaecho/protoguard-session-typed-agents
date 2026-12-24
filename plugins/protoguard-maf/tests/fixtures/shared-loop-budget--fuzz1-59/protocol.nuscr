@@ -1,0 +1,177 @@
+global protocol Fuzz59(role R3, role R5, role R1, role R2, role R4) {
+  choice at R3 {
+    Msg1Sent(note: String) from R3 to R1;
+    Msg1Sent(note: String) from R3 to R2;
+    Msg1Sent(note: String) from R3 to R4;
+    Msg1(content: String) from R3 to R5;
+    rec Round1 {
+      choice at R1 {
+        Case112(note: String) from R1 to R3;
+        Case112(note: String) from R1 to R5;
+        Case112(note: String) from R1 to R2;
+        Case112(note: String) from R1 to R4;
+        choice at R5 {
+          Case11(note: String) from R5 to R3;
+          Case11(note: String) from R5 to R1;
+          Case11(note: String) from R5 to R2;
+          Case11(note: String) from R5 to R4;
+          choice at R5 {
+            // @max Msg5Sent,Msg7Sent,Case83 3
+            Msg5Sent(note: String) from R5 to R3;
+            Msg5SentInfo(note: String) from R5 to R1;
+            Msg5SentInfo(note: String) from R5 to R2;
+            Msg5SentInfo(note: String) from R5 to R4;
+            Msg5(f1: Int, f2: Bool, note: String) from R5 to R2;
+            Msg2(f1: Bool, f2: String, note: String) from R2 to R4;
+            Msg3(f1: Bool, f2: String, note: String) from R2 to R5;
+            Msg4(content: String) from R1 to R3;
+            Msg12(content: String) from R5 to R2;
+            continue Round1;
+          } or {
+            Msg5NotYet(note: String) from R5 to R3;
+            Msg5NotYet(note: String) from R5 to R1;
+            Msg5NotYet(note: String) from R5 to R2;
+            Msg5NotYet(note: String) from R5 to R4;
+            InterimResult(content: String) from R5 to R3;
+          }
+        } or {
+          Case52(note: String) from R5 to R3;
+          Case52(note: String) from R5 to R1;
+          Case52(note: String) from R5 to R2;
+          Case52(note: String) from R5 to R4;
+          choice at R5 {
+            Msg8Sent(note: String) from R5 to R3;
+            Msg8Sent(note: String) from R5 to R1;
+            Msg8Sent(note: String) from R5 to R2;
+            Msg8Sent(note: String) from R5 to R4;
+            Msg8(content: String) from R5 to R2;
+            Msg2(f1: Bool, f2: String, note: String) from R2 to R4;
+            choice at R1 {
+              Msg6Sent(note: String) from R1 to R3;
+              Msg6Sent(note: String) from R1 to R5;
+              Msg6Sent(note: String) from R1 to R2;
+              Msg6Sent(note: String) from R1 to R4;
+              Msg6(f1: String, f2: Bool, note: String) from R1 to R3;
+              choice at R3 {
+                // @max Msg5Sent,Msg7Sent,Case83 3
+                Msg7Sent(note: String) from R3 to R5;
+                Msg7SentInfo(note: String) from R3 to R1;
+                Msg7SentInfo(note: String) from R3 to R2;
+                Msg7SentInfo(note: String) from R3 to R4;
+                Msg7(f1: Int, f2: String, note: String) from R3 to R2;
+                Msg12(content: String) from R5 to R2;
+                continue Round1;
+              } or {
+                Msg7NotYet(note: String) from R3 to R5;
+                Msg7NotYet(note: String) from R3 to R1;
+                Msg7NotYet(note: String) from R3 to R2;
+                Msg7NotYet(note: String) from R3 to R4;
+                Unresolved(content: String) from R3 to R5;
+                InterimResult(content: String) from R5 to R3;
+              }
+            } or {
+              Msg6NotYet(note: String) from R1 to R3;
+              Msg6NotYet(note: String) from R1 to R5;
+              Msg6NotYet(note: String) from R1 to R2;
+              Msg6NotYet(note: String) from R1 to R4;
+              Unresolved(content: String) from R1 to R5;
+              InterimResult(content: String) from R5 to R3;
+            }
+          } or {
+            Msg8NotYet(note: String) from R5 to R3;
+            Msg8NotYet(note: String) from R5 to R1;
+            Msg8NotYet(note: String) from R5 to R2;
+            Msg8NotYet(note: String) from R5 to R4;
+            InterimResult(content: String) from R5 to R3;
+          }
+        } or {
+          // @max Msg5Sent,Msg7Sent,Case83 3
+          Case83(note: String) from R5 to R3;
+          Case83Info(note: String) from R5 to R1;
+          Case83Info(note: String) from R5 to R2;
+          Case83Info(note: String) from R5 to R4;
+          Msg11(f1: String, f2: Double, note: String) from R5 to R2;
+          Msg9(content: String) from R1 to R2;
+          Msg10(f1: Double, f2: String, note: String) from R2 to R5;
+          Msg12(content: String) from R5 to R2;
+          continue Round1;
+        } or {
+          NotDecided(note: String) from R5 to R3;
+          NotDecided(note: String) from R5 to R1;
+          NotDecided(note: String) from R5 to R2;
+          NotDecided(note: String) from R5 to R4;
+          InterimResult(content: String) from R5 to R3;
+        }
+      } or {
+        Case122(note: String) from R1 to R3;
+        Case122(note: String) from R1 to R5;
+        Case122(note: String) from R1 to R2;
+        Case122(note: String) from R1 to R4;
+        choice at R1 {
+          Msg16Sent(note: String) from R1 to R3;
+          Msg16Sent(note: String) from R1 to R5;
+          Msg16Sent(note: String) from R1 to R2;
+          Msg16Sent(note: String) from R1 to R4;
+          Msg16(content: String) from R1 to R4;
+          choice at R2 {
+            Msg13Sent(note: String) from R2 to R3;
+            Msg13Sent(note: String) from R2 to R1;
+            Msg13(content: String) from R2 to R5;
+            choice at R1 {
+              Msg14Sent(note: String) from R1 to R3;
+              Msg14Sent(note: String) from R1 to R2;
+              Msg14(f1: String, f2: Double, note: String) from R1 to R2;
+              choice at R1 {
+                Msg15Sent(note: String) from R1 to R3;
+                Msg15(f1: String, note: String) from R1 to R5;
+                choice at R5 {
+                  Msg17Sent(note: String) from R5 to R3;
+                  Msg17Sent(note: String) from R5 to R1;
+                  Msg17(f1: Bool, f2: Double, f3: Int, note: String) from R5 to R1;
+                } or {
+                  Msg17NotYet(note: String) from R5 to R3;
+                  Msg17NotYet(note: String) from R5 to R1;
+                  InterimResult(content: String) from R5 to R3;
+                }
+              } or {
+                Msg15NotYet(note: String) from R1 to R3;
+                Unresolved(content: String) from R1 to R5;
+                InterimResult(content: String) from R5 to R3;
+              }
+            } or {
+              Msg14NotYet(note: String) from R1 to R3;
+              Msg14NotYet(note: String) from R1 to R2;
+              Unresolved(content: String) from R1 to R5;
+              InterimResult(content: String) from R5 to R3;
+            }
+          } or {
+            Msg13NotYet(note: String) from R2 to R3;
+            Msg13NotYet(note: String) from R2 to R1;
+            Unresolved(content: String) from R2 to R5;
+            InterimResult(content: String) from R5 to R3;
+          }
+        } or {
+          Msg16NotYet(note: String) from R1 to R3;
+          Msg16NotYet(note: String) from R1 to R5;
+          Msg16NotYet(note: String) from R1 to R2;
+          Msg16NotYet(note: String) from R1 to R4;
+          Unresolved(content: String) from R1 to R5;
+          InterimResult(content: String) from R5 to R3;
+        }
+      } or {
+        NotDecided2(note: String) from R1 to R3;
+        NotDecided2(note: String) from R1 to R5;
+        NotDecided2(note: String) from R1 to R2;
+        NotDecided2(note: String) from R1 to R4;
+        Unresolved(content: String) from R1 to R5;
+        InterimResult(content: String) from R5 to R3;
+      }
+    }
+  } or {
+    Msg1NotYet(note: String) from R3 to R1;
+    Msg1NotYet(note: String) from R3 to R2;
+    Msg1NotYet(note: String) from R3 to R4;
+    Unresolved(content: String) from R3 to R5;
+    InterimResult(content: String) from R5 to R3;
+  }
+}

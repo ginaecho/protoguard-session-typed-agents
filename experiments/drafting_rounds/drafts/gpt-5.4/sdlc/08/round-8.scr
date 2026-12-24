@@ -1,0 +1,125 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    InitAuthor(String) from Merger to Author;
+    InitQualityReviewer(String) from Merger to QualityReviewer;
+    InitSecurityReviewer(String) from Merger to SecurityReviewer;
+    InitArchReviewer(String) from Merger to ArchReviewer;
+    InitResponsibleAIReviewer(String) from Merger to ResponsibleAIReviewer;
+    InitDevOps(String) from Merger to DevOps;
+    rec ReviewCycle {
+        SubmitArtifact(String) from Author to Merger;
+        ReviewArtifactByQuality(String) from Merger to QualityReviewer;
+        choice at QualityReviewer {
+            QualityOK(String) from QualityReviewer to Merger;
+            ReviewArtifactBySecurity(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOK(String) from SecurityReviewer to Merger;
+                ReviewArtifactByArch(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOK(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Approve(String) from Merger to Author;
+                    } or {
+                        RAINO(String) from ResponsibleAIReviewer to Merger;
+                        RequestRevision(String) from Merger to Author;
+                        continue ReviewCycle;
+                    }
+                } or {
+                    ArchNO(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_A(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_A(String) from ResponsibleAIReviewer to Merger;
+                        RequestRevision_A(String) from Merger to Author;
+                        continue ReviewCycle;
+                    } or {
+                        RAINO_A(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    }
+                }
+            } or {
+                SecurityNO(String) from SecurityReviewer to Merger;
+                ReviewArtifactByArch_S(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOK_S(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_S(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_S(String) from ResponsibleAIReviewer to Merger;
+                        RequestRevision_S(String) from Merger to Author;
+                        continue ReviewCycle;
+                    } or {
+                        RAINO_S(String) from ResponsibleAIReviewer to Merger;
+                        Reject_S(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_S(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_SA(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_SA(String) from ResponsibleAIReviewer to Merger;
+                        Reject_SA(String) from Merger to Author;
+                    } or {
+                        RAINO_SA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO(String) from Merger to Author;
+                    }
+                }
+            }
+        } or {
+            QualityNO(String) from QualityReviewer to Merger;
+            ReviewArtifactBySecurity_Q(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOK_Q(String) from SecurityReviewer to Merger;
+                ReviewArtifactByArch_Q(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOK_Q(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_Q(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_Q(String) from ResponsibleAIReviewer to Merger;
+                        RequestRevision_Q(String) from Merger to Author;
+                        continue ReviewCycle;
+                    } or {
+                        RAINO_Q(String) from ResponsibleAIReviewer to Merger;
+                        Reject_Q(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_Q(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_QA(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QA(String) from ResponsibleAIReviewer to Merger;
+                        Reject_QA(String) from Merger to Author;
+                    } or {
+                        RAINO_QA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO_QA(String) from Merger to Author;
+                    }
+                }
+            } or {
+                SecurityNO_Q(String) from SecurityReviewer to Merger;
+                ReviewArtifactByArch_QS(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchOK_QS(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_QS(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QS(String) from ResponsibleAIReviewer to Merger;
+                        Reject_QS(String) from Merger to Author;
+                    } or {
+                        RAINO_QS(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO_QS(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_QS(String) from ArchReviewer to Merger;
+                    ReviewArtifactByRAI_QSA(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QSA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO_QSA(String) from Merger to Author;
+                    } or {
+                        RAINO_QSA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNOPlus(String) from Merger to Author;
+                    }
+                }
+            }
+        }
+    }
+}

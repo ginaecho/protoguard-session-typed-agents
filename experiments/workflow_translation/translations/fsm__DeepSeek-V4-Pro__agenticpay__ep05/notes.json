@@ -1,0 +1,10 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts each recognized label from its designated sender to any other configured role, so no fixed Scribble receiver can represent all accepted messages.",
+  "reachable_end": true,
+  "left_out": [
+    "Payload checks: FundEscrow must contain a parseable dollar amount, and the deposited amount is not checked against the earlier agreed amount.",
+    "The msg_count counter increments for accepted messages but does not affect acceptance or completion.",
+    "The received-label lists are recorded but do not affect acceptance or completion."
+  ]
+}

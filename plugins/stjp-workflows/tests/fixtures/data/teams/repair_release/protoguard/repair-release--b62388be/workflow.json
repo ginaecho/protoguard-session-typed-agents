@@ -1,0 +1,823 @@
+{
+  "workflow_name": "ConditionalRepairApprovalBoundedRework",
+  "steps": [
+    {
+      "message": {
+        "from": "Requester",
+        "to": "Intake",
+        "label": "ServiceRequest",
+        "content": "service request with device symptoms"
+      }
+    },
+    {
+      "message": {
+        "from": "Intake",
+        "to": "Technician",
+        "label": "DiagnosisRequest",
+        "content": "the service request for diagnosis"
+      }
+    },
+    {
+      "message": {
+        "from": "Technician",
+        "to": "Intake",
+        "label": "Diagnosis",
+        "content": "diagnosis, whether repair is safe, complete quoted cost from the service record",
+        "fields": {
+          "safety": {
+            "type": [
+              "safe",
+              "unsafe"
+            ],
+            "source": "material",
+            "conflict_check": "whether repair is safe"
+          },
+          "cost": {
+            "type": "Money",
+            "source": "material",
+            "conflict_check": "the complete quoted cost"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Intake",
+        "branches": [
+          {
+            "when": "repair unsafe",
+            "if": "Diagnosis.safety == 'unsafe'",
+            "steps": [
+              {
+                "message": {
+                  "from": "Intake",
+                  "to": "Supervisor",
+                  "label": "ReplacementAuthRequest",
+                  "content": "request for supervisor authorization of replacement, with diagnosis and cost",
+                  "fields": {
+                    "cost": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "Supervisor",
+                  "branches": [
+                    {
+                      "when": "the cost is 400 USD or less",
+                      "if": "ReplacementAuthRequest.cost <= 400",
+                      "steps": [
+                        {
+                          "decision": {
+                            "by": "Supervisor",
+                            "branches": [
+                              {
+                                "when": "the Supervisor approves",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Supervisor",
+                                      "to": "Intake",
+                                      "label": "SupervisorApproval",
+                                      "content": "supervisor approves the proposal and cost",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Technician",
+                                      "label": "Authorization",
+                                      "content": "the authorized action (Replacement) and authorized cost"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Technician",
+                                      "to": "Inspector",
+                                      "label": "AttemptRecord1",
+                                      "content": "record of attempt 1 (what work was done)",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Inspector",
+                                      "to": "Intake",
+                                      "label": "Inspection1",
+                                      "content": "actual result of inspection 1 (PASS/FAIL) and failed checks",
+                                      "fields": {
+                                        "result": {
+                                          "type": [
+                                            "PASS",
+                                            "FAIL"
+                                          ],
+                                          "source": "material"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "decision": {
+                                      "by": "Intake",
+                                      "branches": [
+                                        {
+                                          "when": "inspection 1 passed",
+                                          "if": "Inspection1.result == 'PASS'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Fulfillment",
+                                                "label": "DeliveryInstruction",
+                                                "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Requester",
+                                                "label": "FinalReport",
+                                                "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                                "fields": {
+                                                  "charge": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "when": "inspection 1 failed",
+                                          "if": "Inspection1.result == 'FAIL'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Technician",
+                                                "label": "ReworkRequest",
+                                                "content": "failure findings from inspection 1; one rework attempt under the original authorization, no extra fee"
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Technician",
+                                                "to": "Inspector",
+                                                "label": "AttemptRecord2",
+                                                "content": "record of rework attempt 2 (what work was done)",
+                                                "can_fail": true
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Inspector",
+                                                "to": "Intake",
+                                                "label": "Inspection2",
+                                                "content": "actual result of inspection 2 (PASS/FAIL) and failed checks",
+                                                "fields": {
+                                                  "result": {
+                                                    "type": [
+                                                      "PASS",
+                                                      "FAIL"
+                                                    ],
+                                                    "source": "material"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "decision": {
+                                                "by": "Intake",
+                                                "branches": [
+                                                  {
+                                                    "when": "inspection 2 passed",
+                                                    "if": "Inspection2.result == 'PASS'",
+                                                    "steps": [
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Fulfillment",
+                                                          "label": "DeliveryInstruction",
+                                                          "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                                        }
+                                                      },
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Requester",
+                                                          "label": "FinalReport",
+                                                          "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                                          "fields": {
+                                                            "charge": {
+                                                              "type": "Money",
+                                                              "source": "received"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "when": "inspection 2 failed",
+                                                    "if": "Inspection2.result == 'FAIL'",
+                                                    "steps": [
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Requester",
+                                                          "label": "UnresolvedNotice",
+                                                          "content": "service unresolved after two attempts; names the failed checks; no delivery and no charge"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "the Supervisor rejects, with the reason",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Supervisor",
+                                      "to": "Intake",
+                                      "label": "SupervisorRejection",
+                                      "content": "supervisor rejects the proposal with reason"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Requester",
+                                      "label": "RejectionNotice",
+                                      "content": "proposal rejected; nothing shipped or charged"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the cost is above 400 USD",
+                      "if": "ReplacementAuthRequest.cost > 400",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Supervisor",
+                            "to": "Intake",
+                            "label": "SupervisorRejection",
+                            "content": "supervisor rejects the proposal with reason"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Requester",
+                            "label": "RejectionNotice",
+                            "content": "proposal rejected; nothing shipped or charged"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "repair safe and cost at or below 250 USD",
+            "if": "Diagnosis.safety == 'safe' and Diagnosis.cost <= 250",
+            "steps": [
+              {
+                "decision": {
+                  "by": "Intake",
+                  "branches": [
+                    {
+                      "when": "Intake authorizes the repair",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Technician",
+                            "label": "Authorization",
+                            "content": "the authorized action (Repair) and authorized cost"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Technician",
+                            "to": "Inspector",
+                            "label": "AttemptRecord1",
+                            "content": "record of attempt 1 (what work was done)",
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Inspector",
+                            "to": "Intake",
+                            "label": "Inspection1",
+                            "content": "actual result of inspection 1 (PASS/FAIL) and failed checks",
+                            "fields": {
+                              "result": {
+                                "type": [
+                                  "PASS",
+                                  "FAIL"
+                                ],
+                                "source": "material"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "Intake",
+                            "branches": [
+                              {
+                                "when": "inspection 1 passed",
+                                "if": "Inspection1.result == 'PASS'",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Fulfillment",
+                                      "label": "DeliveryInstruction",
+                                      "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Requester",
+                                      "label": "FinalReport",
+                                      "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                      "fields": {
+                                        "charge": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "inspection 1 failed",
+                                "if": "Inspection1.result == 'FAIL'",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Technician",
+                                      "label": "ReworkRequest",
+                                      "content": "failure findings from inspection 1; one rework attempt under the original authorization, no extra fee"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Technician",
+                                      "to": "Inspector",
+                                      "label": "AttemptRecord2",
+                                      "content": "record of rework attempt 2 (what work was done)",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Inspector",
+                                      "to": "Intake",
+                                      "label": "Inspection2",
+                                      "content": "actual result of inspection 2 (PASS/FAIL) and failed checks",
+                                      "fields": {
+                                        "result": {
+                                          "type": [
+                                            "PASS",
+                                            "FAIL"
+                                          ],
+                                          "source": "material"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "decision": {
+                                      "by": "Intake",
+                                      "branches": [
+                                        {
+                                          "when": "inspection 2 passed",
+                                          "if": "Inspection2.result == 'PASS'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Fulfillment",
+                                                "label": "DeliveryInstruction",
+                                                "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Requester",
+                                                "label": "FinalReport",
+                                                "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                                "fields": {
+                                                  "charge": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "when": "inspection 2 failed",
+                                          "if": "Inspection2.result == 'FAIL'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Requester",
+                                                "label": "UnresolvedNotice",
+                                                "content": "service unresolved after two attempts; names the failed checks; no delivery and no charge"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "Intake declines to authorize the repair, with the reason",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Requester",
+                            "label": "RepairDeclined",
+                            "content": "the repair is not authorized, with the reason; nothing is shipped or charged"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "repair safe and cost above 250 USD",
+            "if": "Diagnosis.safety == 'safe' and Diagnosis.cost > 250",
+            "steps": [
+              {
+                "message": {
+                  "from": "Intake",
+                  "to": "Supervisor",
+                  "label": "RepairApprovalRequest",
+                  "content": "request for supervisor approval of the repair before work starts, with diagnosis and quoted cost",
+                  "fields": {
+                    "cost": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "Supervisor",
+                  "branches": [
+                    {
+                      "when": "the cost is 400 USD or less",
+                      "if": "RepairApprovalRequest.cost <= 400",
+                      "steps": [
+                        {
+                          "decision": {
+                            "by": "Supervisor",
+                            "branches": [
+                              {
+                                "when": "the Supervisor approves",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Supervisor",
+                                      "to": "Intake",
+                                      "label": "SupervisorApproval",
+                                      "content": "supervisor approves the proposal and cost",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Technician",
+                                      "label": "Authorization",
+                                      "content": "the authorized action (Repair) and authorized cost"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Technician",
+                                      "to": "Inspector",
+                                      "label": "AttemptRecord1",
+                                      "content": "record of attempt 1 (what work was done)",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Inspector",
+                                      "to": "Intake",
+                                      "label": "Inspection1",
+                                      "content": "actual result of inspection 1 (PASS/FAIL) and failed checks",
+                                      "fields": {
+                                        "result": {
+                                          "type": [
+                                            "PASS",
+                                            "FAIL"
+                                          ],
+                                          "source": "material"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "decision": {
+                                      "by": "Intake",
+                                      "branches": [
+                                        {
+                                          "when": "inspection 1 passed",
+                                          "if": "Inspection1.result == 'PASS'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Fulfillment",
+                                                "label": "DeliveryInstruction",
+                                                "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Requester",
+                                                "label": "FinalReport",
+                                                "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                                "fields": {
+                                                  "charge": {
+                                                    "type": "Money",
+                                                    "source": "received"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "when": "inspection 1 failed",
+                                          "if": "Inspection1.result == 'FAIL'",
+                                          "steps": [
+                                            {
+                                              "message": {
+                                                "from": "Intake",
+                                                "to": "Technician",
+                                                "label": "ReworkRequest",
+                                                "content": "failure findings from inspection 1; one rework attempt under the original authorization, no extra fee"
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Technician",
+                                                "to": "Inspector",
+                                                "label": "AttemptRecord2",
+                                                "content": "record of rework attempt 2 (what work was done)",
+                                                "can_fail": true
+                                              }
+                                            },
+                                            {
+                                              "message": {
+                                                "from": "Inspector",
+                                                "to": "Intake",
+                                                "label": "Inspection2",
+                                                "content": "actual result of inspection 2 (PASS/FAIL) and failed checks",
+                                                "fields": {
+                                                  "result": {
+                                                    "type": [
+                                                      "PASS",
+                                                      "FAIL"
+                                                    ],
+                                                    "source": "material"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "decision": {
+                                                "by": "Intake",
+                                                "branches": [
+                                                  {
+                                                    "when": "inspection 2 passed",
+                                                    "if": "Inspection2.result == 'PASS'",
+                                                    "steps": [
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Fulfillment",
+                                                          "label": "DeliveryInstruction",
+                                                          "content": "instruction to deliver the serviced device or authorized replacement after a passed inspection"
+                                                        }
+                                                      },
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Requester",
+                                                          "label": "FinalReport",
+                                                          "content": "final action taken and the charge (the authorized quote, no extra fee for rework)",
+                                                          "fields": {
+                                                            "charge": {
+                                                              "type": "Money",
+                                                              "source": "received"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "when": "inspection 2 failed",
+                                                    "if": "Inspection2.result == 'FAIL'",
+                                                    "steps": [
+                                                      {
+                                                        "message": {
+                                                          "from": "Intake",
+                                                          "to": "Requester",
+                                                          "label": "UnresolvedNotice",
+                                                          "content": "service unresolved after two attempts; names the failed checks; no delivery and no charge"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "the Supervisor rejects, with the reason",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Supervisor",
+                                      "to": "Intake",
+                                      "label": "SupervisorRejection",
+                                      "content": "supervisor rejects the proposal with reason"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Intake",
+                                      "to": "Requester",
+                                      "label": "RejectionNotice",
+                                      "content": "proposal rejected; nothing shipped or charged"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the cost is above 400 USD",
+                      "if": "RepairApprovalRequest.cost > 400",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Supervisor",
+                            "to": "Intake",
+                            "label": "SupervisorRejection",
+                            "content": "supervisor rejects the proposal with reason"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Requester",
+                            "label": "RejectionNotice",
+                            "content": "proposal rejected; nothing shipped or charged"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "a rejected proposal must be reported to Requester and nothing may be shipped or charged.",
+      "enforced_by": [
+        "RejectionNotice"
+      ],
+      "after": "SupervisorRejection",
+      "ends": [
+        "RejectionNotice"
+      ]
+    },
+    {
+      "rule": "After authorization Intake sends the authorized action to Technician.",
+      "enforced_by": [
+        "Authorization"
+      ],
+      "before": "AttemptRecord1"
+    },
+    {
+      "rule": "A failed first inspection requires Intake to send the failure findings back to Technician for one rework attempt and another inspection.",
+      "enforced_by": [
+        "ReworkRequest"
+      ],
+      "before": "AttemptRecord2"
+    },
+    {
+      "rule": "If the second inspection fails, Intake must tell Requester the service is unresolved and name the failed checks; no delivery or charge may follow.",
+      "enforced_by": [
+        "UnresolvedNotice",
+        "DeliveryInstruction"
+      ],
+      "after": "Inspection2",
+      "ends": [
+        "UnresolvedNotice"
+      ]
+    },
+    {
+      "rule": "No delivery or charge may occur before a passed inspection.",
+      "enforced_by": [
+        "Inspection1",
+        "Inspection2"
+      ],
+      "before": "DeliveryInstruction"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "If repair is unsafe, Intake must request Supervisor's authorization for replacement.",
+      "reason": "conditional on a branch: the decision's 'if' expression routes this case to the branch that sends it, so it is not required on every path"
+    },
+    {
+      "text": "If repair is safe and its cost is above 250 USD, Intake must obtain Supervisor's approval before work starts.",
+      "reason": "conditional on a branch: the decision's 'if' expression routes this case to the branch that sends it, so it is not required on every path; in that branch SupervisorApproval precedes Authorization and AttemptRecord1"
+    },
+    {
+      "text": "Supervisor may approve only a cost at or below 400 USD",
+      "reason": "value condition enforced by the Supervisor decision's 'if' expression on the requested cost"
+    },
+    {
+      "text": "There may be at most two attempts and two inspections in total.",
+      "reason": "bound enforced by structure: the workflow contains only AttemptRecord1/2 and Inspection1/2, no loop"
+    }
+  ],
+  "result": {
+    "from": "Intake",
+    "to": "Requester"
+  },
+  "not_outcomes": [
+    {
+      "label": "RepairApprovalRequest",
+      "reason": "Intake asks the Supervisor to approve a repair above 250 USD before work starts; the results are the approval or the rejection"
+    }
+  ]
+}

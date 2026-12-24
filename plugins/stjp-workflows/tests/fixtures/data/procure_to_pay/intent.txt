@@ -1,0 +1,12 @@
+A Requester raises a purchase requisition. Requisitions above the budget threshold need the
+BudgetApprover's approval before Procurement acts; below it, Procurement may proceed directly. If
+the BudgetApprover rejects, the Requester must be told and the process ends without a purchase.
+Procurement requests quotes from both SupplierA and SupplierB, who answer independently and in any
+order; Procurement must have both quotes before it awards. Procurement awards the purchase order
+to one supplier and tells the other supplier it was not selected. The winning supplier delivers
+the goods to Receiving, which records a goods receipt, and sends its invoice to AccountsPayable.
+AccountsPayable performs the three-way match of purchase order, goods receipt and invoice: on a
+match it pays the supplier; on a mismatch it disputes the invoice with the supplier, who sends a
+corrected invoice, and the match is repeated until it passes. Payment must never be released
+before the goods receipt exists and the match has passed, and the Requester must be told when the
+goods have been received.

@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to a finite workflow order with a high-revenue audit branch and a standard branch.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload rules, including nonempty amount strings, branch-path extraction and consistency, and the approval prefix.",
+    "The controller's eligibility and acceptance checks disagree: evaluate() accepts expense_analysis before analyzed_expense, even though eligible_roles() requires analyzed_expense first.",
+    "The delivered-message map overwrites earlier branch recipients under the same sender and label; eligible_roles() therefore requires Writer's branch copy to be last, although final-report acceptance checks only that all three branch copies were sent.",
+    "One-time message flags and state counters are not represented independently of the protocol's fixed message occurrences."
+  ]
+}

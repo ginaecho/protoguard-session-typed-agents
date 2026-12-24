@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts sends to a finite sequence of review requests, verdicts, decision notifications, and decision-dependent confirmations, with revision restarting the review loop.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload rules: Verdict must begin with OK or NO; the MergerDecision must begin with the outcome determined by the number of NO verdicts; and DeploymentConfirmation must begin with DEPLOYED for approval or WITHHELD for rejection.",
+    "The controller checks that ReviewRequest, Verdict, MergerDecision, and DeploymentConfirmation labels and sender/receiver roles are valid, and that payloads meet their required forms.",
+    "Per-round state and counters: each reviewer must be notified once before submitting one verdict; the Merger must notify each non-Merger participant once; and DevOps may confirm only once after its notification.",
+    "The controller's outcome depends on counting NO verdicts (zero means APPROVE, one means REQUEST_REVISION, and two or more means REJECT)."
+  ]
+}

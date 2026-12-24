@@ -1,0 +1,27 @@
+{
+ "case": "react18_migration",
+ "model": "gpt-5.6-sol",
+ "episode": 1,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role Commander, but got DepSurgeon at 31:63 to\n       31:73 in: /work/_stjp_tmp/round-1.nuscr"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 3,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 3,
+ "tokens": 5211,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

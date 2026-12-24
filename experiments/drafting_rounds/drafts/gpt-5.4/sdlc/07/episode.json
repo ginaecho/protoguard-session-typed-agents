@@ -1,0 +1,50 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.4",
+ "episode": 7,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 10"
+  },
+  {
+   "round": 3,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 6"
+  },
+  {
+   "round": 4,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 5"
+  },
+  {
+   "round": 5,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 6,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 6"
+  },
+  {
+   "round": 7,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 8,
+   "accepted": false,
+   "nuscr_message": "Projection on role Author failed: nuscr project failed for Author@CodeChangeReview: project: User error: Coinductive projection failed: cannot merge end with a\n         non-terminal continuation when projecting on role DevOps"
+  }
+ ],
+ "valid_at_round": null,
+ "tokens": 27012,
+ "faithful": null
+}

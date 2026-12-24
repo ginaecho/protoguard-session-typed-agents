@@ -1,0 +1,13 @@
+{
+  "translatable": true,
+  "reason": "The prerequisites force the eight accepted labels into one sequence that a global protocol can express.",
+  "reachable_end": false,
+  "stuck_state": "The initial state with roles omitted or empty is unfinished, and evaluate rejects every message because no sender or receiver belongs to the configured roles.",
+  "left_out": [
+    "Payloads must be non-empty strings.",
+    "The configured roles list must contain each sender and receiver.",
+    "The envelope must be a dictionary containing sender, receiver, label, and payload.",
+    "A label is accepted only once.",
+    "The max_messages, scenario, branch_hint, and consecutive_rejections fields do not affect acceptance or completion."
+  ]
+}

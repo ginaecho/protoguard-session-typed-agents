@@ -1,0 +1,13 @@
+{
+  "translatable": true,
+  "reason": "From the initial state, the controller accepts one Author notification to a single reviewer and that reviewer's verdict, after which no further messages can be accepted.",
+  "reachable_end": false,
+  "stuck_state": "After the notified reviewer sends a verdict, the controller remains in AWAITING_REVIEWS: the other three reviewers were never notified, the first reviewer already voted, and Merger requires all four verdicts.",
+  "left_out": [
+    "Required non-empty sender, receiver, label, and payload fields.",
+    "A verdict payload must start with OK or NO after trimming and uppercasing.",
+    "A reviewer can vote only after notification and only once per round.",
+    "The controller's phase, round, verdict-count, and decision state checks.",
+    "DevOps may act only once, and only the terminal phase with devops_acted is complete."
+  ]
+}

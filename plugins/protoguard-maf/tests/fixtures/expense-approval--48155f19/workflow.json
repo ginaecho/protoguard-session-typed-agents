@@ -1,0 +1,86 @@
+{
+  "workflow_name": "Expense approval",
+  "steps": [
+    {
+      "message": {
+        "from": "Employee",
+        "to": "Manager",
+        "label": "Claim",
+        "content": "the expense claim with amount and reason"
+      }
+    },
+    {
+      "loop": {
+        "name": "Review",
+        "max": 2,
+        "steps": [
+          {
+            "decision": {
+              "by": "Manager",
+              "branches": [
+                {
+                  "when": "the claim is approved",
+                  "steps": [
+                    {
+                      "message": {
+                        "from": "Manager",
+                        "to": "Finance",
+                        "label": "Approved",
+                        "content": "the approved claim"
+                      }
+                    },
+                    {
+                      "message": {
+                        "from": "Finance",
+                        "to": "Employee",
+                        "label": "Paid",
+                        "content": "payment confirmation"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "when": "the claim needs a correction",
+                  "steps": [
+                    {
+                      "message": {
+                        "from": "Manager",
+                        "to": "Employee",
+                        "label": "Correction",
+                        "content": "what to correct"
+                      }
+                    },
+                    {
+                      "message": {
+                        "from": "Employee",
+                        "to": "Manager",
+                        "label": "Corrected",
+                        "content": "the corrected claim"
+                      }
+                    },
+                    {
+                      "repeat": "Review"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "A claim is paid only after the manager approves it",
+      "enforced_by": [
+        "Approved"
+      ],
+      "before": "Paid"
+    }
+  ],
+  "result": {
+    "from": "Finance",
+    "to": "Employee"
+  }
+}

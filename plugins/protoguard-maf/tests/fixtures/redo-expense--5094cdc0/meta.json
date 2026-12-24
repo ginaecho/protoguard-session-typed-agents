@@ -1,0 +1,16 @@
+{
+  "id": "redo-expense--5094cdc0",
+  "task": "redo_expense",
+  "roles": [
+    "Employee",
+    "Manager",
+    "Finance"
+  ],
+  "protocol": "RedoExpense",
+  "sha256": "e8a9116df46aa069d4edb87f02be269465f114f23ab4f1816b315270f6d7d8ac",
+  "validated_by": "nuScr",
+  "origin": "workflow",
+  "created": "2026-10-17T20:30:09.011Z",
+  "last_used": "2026-10-17T20:30:09.011Z",
+  "uses": 0
+}

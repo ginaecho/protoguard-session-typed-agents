@@ -1,0 +1,12 @@
+# Reconstructed 2026-11-12 from the stored paper-era prompts
+# (runs/20260810T161128-gpt-54-p26180-n30-dual/prompts/localvalid_gate/{Commander,TestGuardian}.system.md).
+[choice at Commander]
+when: contains(TestResult.lower(), "tests_failed=0") and contains(TestResult.lower(), "build=pass") and contains(TestResult.lower(), "warnings=0")
+require: StopRework
+over: Rework
+
+[TestGuardian -> Commander : TestResult]
+require: contains(x.lower(), "tests_failed=") and contains(x.lower(), "build=") and contains(x.lower(), "warnings=")
+
+[TestGuardian -> Commander : Migrated]
+require: contains(x.lower(), "tests_failed=0") and contains(x.lower(), "build=pass") and contains(x.lower(), "warnings=0")

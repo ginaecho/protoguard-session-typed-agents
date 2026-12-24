@@ -1,0 +1,27 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.4",
+ "episode": 3,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 3,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 3,
+ "tokens": 3281,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

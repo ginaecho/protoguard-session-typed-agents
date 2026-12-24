@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted messages to a staged workflow with a fixed ordering and a high-or-standard path determined by RevenueAnalyst.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload parsing and validation, including amount signs, matching amounts, revenue threshold and path consistency, required text, and approval prefixes.",
+    "The controller's state flags and exact send counts; in particular, it can accept repeated Fetcher amounts, expense analyses, or path announcements while other required sends remain outstanding."
+  ]
+}

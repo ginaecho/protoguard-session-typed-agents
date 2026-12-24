@@ -1,0 +1,14 @@
+{
+  "translatable": false,
+  "reason": "A single fixed-order global protocol cannot capture that Author can advance rounds or DevOps can finish rejection while Merger still has decision notices outstanding.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload validation and meaning, including verdict prefixes and reasons, non-empty decision text, and explicit deployment instruction.",
+    "The decision's dependence on receiving exactly one verdict per reviewer and the number of NO verdicts.",
+    "Uniqueness and revision counters, and the requirement that each reviewer is started before replying.",
+    "Role-list-dependent recipients and notification order.",
+    "Permitted interleavings: reviewers can reply as soon as individually started, Author can advance after a return decision before all notices are sent, and DevOps can finish rejection before later notices are sent.",
+    "Because of these interleavings, a fixed sequence of messages cannot preserve which outstanding decision notices the controller may skip."
+  ]
+}

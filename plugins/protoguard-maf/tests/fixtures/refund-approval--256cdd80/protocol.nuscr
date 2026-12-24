@@ -1,0 +1,47 @@
+global protocol RefundApproval(role Customer, role SupportAgent, role FinanceApprover) {
+  choice at Customer {
+    RefundRequestSent(note: String) from Customer to FinanceApprover;
+    RefundRequest(order_id: String, amount: Double, delivery_date: String, note: String) from Customer to SupportAgent;
+    choice at SupportAgent {
+      EligibleAmountAbove150EUR(note: String) from SupportAgent to Customer;
+      EligibleAmountAbove150EUR(note: String) from SupportAgent to FinanceApprover;
+      ApprovalRequest(amount: Double, note: String) from SupportAgent to FinanceApprover;
+      choice at FinanceApprover {
+        Approve(note: String) from FinanceApprover to Customer;
+        choice at FinanceApprover {
+          ApprovalSent(note: String) from FinanceApprover to Customer;
+          Approval(amount: Double, note: String) from FinanceApprover to SupportAgent;
+          RefundGranted(amount: Double, note: String) from SupportAgent to Customer;
+        } or {
+          ApprovalNotYet(note: String) from FinanceApprover to Customer;
+          Unresolved(content: String) from FinanceApprover to SupportAgent;
+          InterimResult(content: String) from SupportAgent to Customer;
+        }
+      } or {
+        Reject(note: String) from FinanceApprover to Customer;
+        ApprovalRejected(content: String) from FinanceApprover to SupportAgent;
+        FinanceRefusal(content: String) from SupportAgent to Customer;
+      } or {
+        NotDecided(note: String) from FinanceApprover to Customer;
+        Unresolved(content: String) from FinanceApprover to SupportAgent;
+        InterimResult(content: String) from SupportAgent to Customer;
+      }
+    } or {
+      EligibleAmount150EURLess(note: String) from SupportAgent to Customer;
+      EligibleAmount150EURLess(note: String) from SupportAgent to FinanceApprover;
+      SmallRefundGranted(amount: Double, note: String) from SupportAgent to Customer;
+    } or {
+      NotEligibleUnderReturnPolicy(note: String) from SupportAgent to Customer;
+      NotEligibleUnderReturnPolicy(note: String) from SupportAgent to FinanceApprover;
+      Refusal(content: String) from SupportAgent to Customer;
+    } or {
+      NotDecided2(note: String) from SupportAgent to Customer;
+      NotDecided2(note: String) from SupportAgent to FinanceApprover;
+      InterimResult(content: String) from SupportAgent to Customer;
+    }
+  } or {
+    RefundRequestNotYet(note: String) from Customer to FinanceApprover;
+    Unresolved(content: String) from Customer to SupportAgent;
+    InterimResult(content: String) from SupportAgent to Customer;
+  }
+}

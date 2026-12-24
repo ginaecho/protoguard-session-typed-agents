@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>STJP plugin — live demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Deep research with and without the <code>stjp-workflows</code> plugin</h1>
+    <p class="muted">Two real Claude Code sessions run the same task at the same time. The only difference:
+      the left one has the plugin (nuScr-validated workflow, scheduler and gate on every subagent).</p>
+    <form id="start">
+      <input id="topic" value="create a natural language compiler for detect achievability" size="70">
+      <button type="submit" id="go">Run both</button>
+      <span id="status" class="muted"></span>
+    </form>
+  </header>
+  <main>
+    <section class="arm" id="arm-with"><h2>With the plugin (STJP)</h2></section>
+    <section class="arm" id="arm-without"><h2>Without the plugin</h2></section>
+  </main>
+  <section id="compare"></section>
+  <details id="prompt-box"><summary>The task both sessions received (identical)</summary><pre id="prompt"></pre></details>
+  <script src="/app.js"></script>
+</body>
+</html>

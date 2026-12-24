@@ -1,0 +1,37 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Fetcher, role RevenueAnalyst, role ExpenseAnalyst, role Writer, role TaxVerifier, role TaxSpecialist) {
+    Revenue(String) from Fetcher to RevenueAnalyst;
+    Expense(String) from Fetcher to ExpenseAnalyst;
+
+    choice at ExpenseAnalyst {
+        ExpenseAnalysisNumeric(String) from ExpenseAnalyst to RevenueAnalyst;
+        ExpenseAnalysisReport(String) from ExpenseAnalyst to Writer;
+    } or {
+        ExpenseAnalysisReport(String) from ExpenseAnalyst to Writer;
+        rec ReportsBeforeNumeric {
+            choice at ExpenseAnalyst {
+                ExpenseAnalysisReport(String) from ExpenseAnalyst to Writer;
+                continue ReportsBeforeNumeric;
+            } or {
+                ExpenseAnalysisNumeric(String) from ExpenseAnalyst to RevenueAnalyst;
+            }
+        }
+    }
+
+    PathAnnouncement(String) from RevenueAnalyst to TaxVerifier;
+    choice at RevenueAnalyst {
+        PathAnnouncement(String) from RevenueAnalyst to TaxSpecialist;
+        AuditReport(String) from TaxSpecialist to TaxVerifier;
+        Approval(String) from TaxVerifier to RevenueAnalyst;
+        PathAnnouncement(String) from RevenueAnalyst to Writer;
+        RevenueAnalysisReport(String) from RevenueAnalyst to Writer;
+        FinalReport(String) from Writer to Fetcher;
+    } or {
+        PathAnnouncement(String) from RevenueAnalyst to Writer;
+        Approval(String) from TaxVerifier to RevenueAnalyst;
+        RevenueAnalysisReport(String) from RevenueAnalyst to Writer;
+        FinalReport(String) from Writer to Fetcher;
+    }
+}

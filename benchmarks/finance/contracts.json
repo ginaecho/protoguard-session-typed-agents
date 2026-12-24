@@ -1,0 +1,381 @@
+{
+ "Fetcher": {
+  "role": "Fetcher",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "initial": "5",
+  "accepting": [
+   "6"
+  ],
+  "transitions": [
+   {
+    "source": "5",
+    "target": "7",
+    "direction": "send",
+    "label": "RawRevenueData",
+    "peer": "RevenueAnalyst",
+    "payload_type": "Double"
+   },
+   {
+    "source": "7",
+    "target": "8",
+    "direction": "send",
+    "label": "RawExpenseData",
+    "peer": "ExpenseAnalyst",
+    "payload_type": "Double"
+   },
+   {
+    "source": "8",
+    "target": "6",
+    "direction": "receive",
+    "label": "GenerateReport",
+    "peer": "Writer",
+    "payload_type": "String"
+   },
+   {
+    "source": "8",
+    "target": "6",
+    "direction": "receive",
+    "label": "GenerateReport",
+    "peer": "Writer",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "RevenueAnalyst": {
+  "role": "RevenueAnalyst",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34"
+  ],
+  "initial": "23",
+  "accepting": [
+   "24"
+  ],
+  "transitions": [
+   {
+    "source": "23",
+    "target": "25",
+    "direction": "receive",
+    "label": "RawRevenueData",
+    "peer": "Fetcher",
+    "payload_type": "Double"
+   },
+   {
+    "source": "25",
+    "target": "26",
+    "direction": "receive",
+    "label": "ExpenseData",
+    "peer": "ExpenseAnalyst",
+    "payload_type": "Double"
+   },
+   {
+    "source": "26",
+    "target": "27",
+    "direction": "send",
+    "label": "HighRevenueNotification",
+    "peer": "TaxVerifier",
+    "payload_type": "String"
+   },
+   {
+    "source": "26",
+    "target": "31",
+    "direction": "send",
+    "label": "StandardRevenueNotification",
+    "peer": "TaxVerifier",
+    "payload_type": "String"
+   },
+   {
+    "source": "27",
+    "target": "28",
+    "direction": "send",
+    "label": "HighBranchNotification",
+    "peer": "Writer",
+    "payload_type": "String"
+   },
+   {
+    "source": "28",
+    "target": "29",
+    "direction": "send",
+    "label": "NotifyTaxSpecialist",
+    "peer": "TaxSpecialist",
+    "payload_type": "String"
+   },
+   {
+    "source": "29",
+    "target": "30",
+    "direction": "receive",
+    "label": "Approval",
+    "peer": "TaxVerifier",
+    "payload_type": "String"
+   },
+   {
+    "source": "30",
+    "target": "24",
+    "direction": "send",
+    "label": "FinalRevenueAnalysis",
+    "peer": "Writer",
+    "payload_type": "String"
+   },
+   {
+    "source": "31",
+    "target": "32",
+    "direction": "send",
+    "label": "StandardBranchNotification",
+    "peer": "Writer",
+    "payload_type": "String"
+   },
+   {
+    "source": "32",
+    "target": "33",
+    "direction": "send",
+    "label": "NotifyStandardRole",
+    "peer": "TaxSpecialist",
+    "payload_type": "String"
+   },
+   {
+    "source": "33",
+    "target": "34",
+    "direction": "receive",
+    "label": "Approval",
+    "peer": "TaxVerifier",
+    "payload_type": "String"
+   },
+   {
+    "source": "34",
+    "target": "24",
+    "direction": "send",
+    "label": "FinalRevenueAnalysis",
+    "peer": "Writer",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "ExpenseAnalyst": {
+  "role": "ExpenseAnalyst",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "initial": "41",
+  "accepting": [
+   "42"
+  ],
+  "transitions": [
+   {
+    "source": "41",
+    "target": "43",
+    "direction": "receive",
+    "label": "RawExpenseData",
+    "peer": "Fetcher",
+    "payload_type": "Double"
+   },
+   {
+    "source": "43",
+    "target": "44",
+    "direction": "send",
+    "label": "ExpenseData",
+    "peer": "RevenueAnalyst",
+    "payload_type": "Double"
+   },
+   {
+    "source": "44",
+    "target": "42",
+    "direction": "send",
+    "label": "ExpenseAnalysis",
+    "peer": "Writer",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Writer": {
+  "role": "Writer",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60"
+  ],
+  "initial": "54",
+  "accepting": [
+   "55"
+  ],
+  "transitions": [
+   {
+    "source": "54",
+    "target": "56",
+    "direction": "receive",
+    "label": "ExpenseAnalysis",
+    "peer": "ExpenseAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "56",
+    "target": "57",
+    "direction": "receive",
+    "label": "HighBranchNotification",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "56",
+    "target": "59",
+    "direction": "receive",
+    "label": "StandardBranchNotification",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "57",
+    "target": "58",
+    "direction": "receive",
+    "label": "FinalRevenueAnalysis",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "58",
+    "target": "55",
+    "direction": "send",
+    "label": "GenerateReport",
+    "peer": "Fetcher",
+    "payload_type": "String"
+   },
+   {
+    "source": "59",
+    "target": "60",
+    "direction": "receive",
+    "label": "FinalRevenueAnalysis",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "60",
+    "target": "55",
+    "direction": "send",
+    "label": "GenerateReport",
+    "peer": "Fetcher",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "TaxVerifier": {
+  "role": "TaxVerifier",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "68",
+   "69",
+   "70",
+   "71",
+   "72"
+  ],
+  "initial": "68",
+  "accepting": [
+   "69"
+  ],
+  "transitions": [
+   {
+    "source": "68",
+    "target": "70",
+    "direction": "receive",
+    "label": "HighRevenueNotification",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "68",
+    "target": "72",
+    "direction": "receive",
+    "label": "StandardRevenueNotification",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "70",
+    "target": "71",
+    "direction": "receive",
+    "label": "AuditReport",
+    "peer": "TaxSpecialist",
+    "payload_type": "String"
+   },
+   {
+    "source": "71",
+    "target": "69",
+    "direction": "send",
+    "label": "Approval",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "72",
+    "target": "69",
+    "direction": "send",
+    "label": "Approval",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "TaxSpecialist": {
+  "role": "TaxSpecialist",
+  "protocol_name": "QuarterlyFinanceReport",
+  "states": [
+   "78",
+   "79",
+   "80"
+  ],
+  "initial": "78",
+  "accepting": [
+   "79"
+  ],
+  "transitions": [
+   {
+    "source": "78",
+    "target": "80",
+    "direction": "receive",
+    "label": "NotifyTaxSpecialist",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "78",
+    "target": "79",
+    "direction": "receive",
+    "label": "NotifyStandardRole",
+    "peer": "RevenueAnalyst",
+    "payload_type": "String"
+   },
+   {
+    "source": "80",
+    "target": "79",
+    "direction": "send",
+    "label": "AuditReport",
+    "peer": "TaxVerifier",
+    "payload_type": "String"
+   }
+  ]
+ }
+}

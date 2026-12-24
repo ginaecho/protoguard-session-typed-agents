@@ -1,0 +1,16 @@
+{
+  "id": "evaluation-run--0236c85e",
+  "task": "evaluation run",
+  "roles": [
+    "Experiment",
+    "Pipeline",
+    "Reviewer"
+  ],
+  "protocol": "EvaluationRun",
+  "sha256": "36c2d33b2a1584c82ac3186e0ec02f6154d8a8a71a783e8b485fbebb40ace777",
+  "validated_by": "nuScr",
+  "origin": "workflow",
+  "created": "2026-10-15T16:45:28.866Z",
+  "last_used": "2026-10-15T16:45:28.866Z",
+  "uses": 0
+}

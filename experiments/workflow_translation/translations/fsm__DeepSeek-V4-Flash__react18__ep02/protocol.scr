@@ -1,0 +1,129 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Auditor, role Commander, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+  audit_done(String) from Auditor to Commander;
+  go(String) from DepSurgeon to Commander;
+  surgery_done(String) from ClassSurgeon to Commander;
+  batching_done(String) from BatchingFixer to Commander;
+
+  rec TestCycle {
+    choice at TestGuardian {
+      tests_passed(String) from TestGuardian to Commander;
+      choice at Commander {
+        sign_off(String) from Commander to Auditor;
+      } or {
+        choice at Commander {
+          sign_off(String) from Commander to DepSurgeon;
+        } or {
+          choice at Commander {
+            sign_off(String) from Commander to ClassSurgeon;
+          } or {
+            choice at Commander {
+              sign_off(String) from Commander to BatchingFixer;
+            } or {
+              choice at Commander {
+                sign_off(String) from Commander to TestGuardian;
+              } or {
+                choice at Commander {
+                  reinvoke_surgeon(String) from Commander to Auditor;
+                  surgery_done(String) from ClassSurgeon to Commander;
+                  batching_done(String) from BatchingFixer to Commander;
+                  continue TestCycle;
+                } or {
+                  choice at Commander {
+                    reinvoke_surgeon(String) from Commander to Auditor;
+                    batching_done(String) from BatchingFixer to Commander;
+                    continue TestCycle;
+                  } or {
+                    choice at Commander {
+                      reinvoke_surgeon(String) from Commander to Auditor;
+                      continue TestCycle;
+                    } or {
+                      choice at Commander {
+                        reinvoke_surgeon(String) from Commander to DepSurgeon;
+                        surgery_done(String) from ClassSurgeon to Commander;
+                        batching_done(String) from BatchingFixer to Commander;
+                        continue TestCycle;
+                      } or {
+                        choice at Commander {
+                          reinvoke_surgeon(String) from Commander to DepSurgeon;
+                          batching_done(String) from BatchingFixer to Commander;
+                          continue TestCycle;
+                        } or {
+                          choice at Commander {
+                            reinvoke_surgeon(String) from Commander to DepSurgeon;
+                            continue TestCycle;
+                          } or {
+                            choice at Commander {
+                              reinvoke_surgeon(String) from Commander to ClassSurgeon;
+                              surgery_done(String) from ClassSurgeon to Commander;
+                              batching_done(String) from BatchingFixer to Commander;
+                              continue TestCycle;
+                            } or {
+                              choice at Commander {
+                                reinvoke_surgeon(String) from Commander to ClassSurgeon;
+                                batching_done(String) from BatchingFixer to Commander;
+                                continue TestCycle;
+                              } or {
+                                choice at Commander {
+                                  reinvoke_surgeon(String) from Commander to ClassSurgeon;
+                                  continue TestCycle;
+                                } or {
+                                  choice at Commander {
+                                    reinvoke_surgeon(String) from Commander to BatchingFixer;
+                                    surgery_done(String) from ClassSurgeon to Commander;
+                                    batching_done(String) from BatchingFixer to Commander;
+                                    continue TestCycle;
+                                  } or {
+                                    choice at Commander {
+                                      reinvoke_surgeon(String) from Commander to BatchingFixer;
+                                      batching_done(String) from BatchingFixer to Commander;
+                                      continue TestCycle;
+                                    } or {
+                                      choice at Commander {
+                                        reinvoke_surgeon(String) from Commander to BatchingFixer;
+                                        continue TestCycle;
+                                      } or {
+                                        choice at Commander {
+                                          reinvoke_surgeon(String) from Commander to TestGuardian;
+                                          surgery_done(String) from ClassSurgeon to Commander;
+                                          batching_done(String) from BatchingFixer to Commander;
+                                          continue TestCycle;
+                                        } or {
+                                          choice at Commander {
+                                            reinvoke_surgeon(String) from Commander to TestGuardian;
+                                            batching_done(String) from BatchingFixer to Commander;
+                                            continue TestCycle;
+                                          } or {
+                                            reinvoke_surgeon(String) from Commander to TestGuardian;
+                                            continue TestCycle;
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    } or {
+      choice at TestGuardian {
+        tests_failed(String) from TestGuardian to Commander;
+        continue TestCycle;
+      } or {
+        tests_failed(String) from TestGuardian to Commander;
+      }
+    }
+  }
+}

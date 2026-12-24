@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller's accepted messages form a causal message order that can be represented by this global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Revenue and expense payloads must parse as numbers with the required sign.",
+    "The high or standard path is determined by whether revenue exceeds 50000.",
+    "Approval payloads must start with Approved or Verified.",
+    "The substantive content requirements for the analysis, audit, and report messages."
+  ]
+}

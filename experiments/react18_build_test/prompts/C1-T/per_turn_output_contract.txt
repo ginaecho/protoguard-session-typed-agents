@@ -1,0 +1,8 @@
+Output contract (HARD):
+- Return EXACTLY one minified JSON object. No prose, markdown, or code fences.
+- To send a message: {"send_to":"<Role>","label":"<Label>","payload":"<plain text, at most 180 chars>"}
+- To change files you own, add "edits":[{"path":"<file you own>","content":"<complete new file text>"}] to a message you send. Edits are applied to the shared workspace only if that message is delivered. At most 4 files per message.
+- TestGuardian only: {"tool":"check"} runs the real build and the protected test suite on the current workspace. It may carry "edits" to files TestGuardian owns. The result is shown to you, and you then act again in the same turn.
+- Whenever Commander sends TestGuardian a message, the runner first runs that real check on the current workspace and shows TestGuardian the result.
+- Your only tools are these JSON actions. There is no other file system, shell, package manager or report file: give audits, findings and results in your messages, and edit only files you own.
+- If waiting for input, return exactly: {"send_to":null,"label":"WAIT","payload":""}

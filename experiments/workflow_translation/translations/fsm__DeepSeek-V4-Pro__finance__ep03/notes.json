@@ -1,0 +1,14 @@
+{
+  "translatable": false,
+  "reason": "The controller ignores the label field, so it accepts arbitrarily named messages that a Scribble protocol with the required concrete labels cannot represent.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Message labels are not checked and can be any string.",
+    "Payload rules: positive or non-negative amounts, non-empty analyses and reports, branch wording and approval prefixes.",
+    "One-shot message counters and the requirement to notify each of three recipients exactly once.",
+    "Consistency of the branch path across the three notifications.",
+    "The TaxSpecialist acknowledgment on the standard path accepts any receiver.",
+    "The controller treats a deadlock as complete even when the report was not delivered."
+  ]
+}

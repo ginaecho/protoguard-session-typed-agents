@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts these eight messages only in this dependency order when all required roles are configured.",
+  "reachable_end": false,
+  "stuck_state": "If roles is [\"Buyer\", \"Escrow\"], after Buyer sends FundEscrow, Escrow cannot send FundsSecured because Seller is not configured, leaving the state unfinished.",
+  "left_out": [
+    "The configured role list can omit required participants or receivers.",
+    "Payloads must be non-empty strings, and FundEscrow payloads must contain a digit."
+  ]
+}

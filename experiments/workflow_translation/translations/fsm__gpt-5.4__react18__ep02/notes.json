@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts phase-specific messages in a fixed sequence, with test-result-dependent rework that can be represented as protocol branches.",
+  "reachable_end": false,
+  "stuck_state": "If the configured roles omit Auditor, the initial audit phase has no eligible sender and cannot advance.",
+  "left_out": [
+    "Payload text checks for audit, dependency, surgery, test, and signoff messages.",
+    "Configured-role membership and phase eligibility.",
+    "Revision counters, attempted-revision tracking, and test-result hints that select rework.",
+    "The controller's test-result parsing and pass/fail classification."
+  ]
+}

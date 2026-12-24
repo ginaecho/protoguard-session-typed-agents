@@ -1,0 +1,38 @@
+module v4;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon,
+                                 role ClassSurgeon, role BatchingFixer,
+                                 role TestGuardian) {
+    Audit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    FixDeps(String) from Commander to DepSurgeon;
+    DepsFixed(String) from DepSurgeon to Commander;
+    FixClasses(String) from Commander to ClassSurgeon;
+    ClassesFixed(String) from ClassSurgeon to Commander;
+    FixBatching(String) from Commander to BatchingFixer;
+    BatchingFixed(String) from BatchingFixer to Commander;
+
+    rec TestLoop {
+        RunTests(String) from Commander to TestGuardian;
+        TestResult(String) from TestGuardian to Commander;
+        choice at Commander {
+            ReworkDeps(String) from Commander to DepSurgeon;
+            DepsReworked(String) from DepSurgeon to Commander;
+            ReworkClasses(String) from Commander to ClassSurgeon;
+            ClassesReworked(String) from ClassSurgeon to Commander;
+            ReworkBatching(String) from Commander to BatchingFixer;
+            BatchingReworked(String) from BatchingFixer to Commander;
+            ReworkTests(String) from Commander to TestGuardian;
+            TestsReworked(String) from TestGuardian to Commander;
+            continue TestLoop;
+        } or {
+            StopDepsRework(String) from Commander to DepSurgeon;
+            StopClassRework(String) from Commander to ClassSurgeon;
+            StopBatchingRework(String) from Commander to BatchingFixer;
+            SignOff(String) from Commander to TestGuardian;
+            Migrated(String) from TestGuardian to Commander;
+        }
+    }
+}

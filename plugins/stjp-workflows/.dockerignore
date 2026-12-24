@@ -1,0 +1,7 @@
+node_modules
+.stjp
+tests
+demo/public
+demo/lib
+demo/*.js
+**/__pycache__

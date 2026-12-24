@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller constrains accepted messages to notifications followed by reviewer verdicts, although it deadlocks before the process can finish.",
+  "reachable_end": false,
+  "stuck_state": "After all four reviewers submit verdicts, round_phase is merger_waiting; Merger is eligible but its required collect_verdict message to itself is rejected by the self-send check.",
+  "left_out": [
+    "Payload validation: verdicts must start with OK or NO; final DevOps confirmation must mention release/deployment or withholding.",
+    "State and counter checks: revision number, duplicate notifications or verdicts, and verdict-count-dependent merger decisions."
+  ]
+}

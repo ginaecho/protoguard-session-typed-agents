@@ -1,0 +1,50 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Author, role ArchReviewer, role QualityReviewer, role ResponsibleAIReviewer, role SecurityReviewer, role Merger, role DevOps) {
+    NotifyReview(String) from Author to ArchReviewer;
+    NotifyReview(String) from Author to QualityReviewer;
+    NotifyReview(String) from Author to ResponsibleAIReviewer;
+    NotifyReview(String) from Author to SecurityReviewer;
+
+    rec ReviewRound {
+        ReviewVerdict(String) from ArchReviewer to Merger;
+        ReviewVerdict(String) from QualityReviewer to Merger;
+        ReviewVerdict(String) from ResponsibleAIReviewer to Merger;
+        ReviewVerdict(String) from SecurityReviewer to Merger;
+
+        choice at Merger {
+            MergerDecision(String) from Merger to Author;
+            MergerDecision(String) from Merger to DevOps;
+            DeployConfirm(String) from DevOps to Merger;
+        } or {
+            MergerDecision(String) from Merger to Author;
+            MergerDecision(String) from Merger to DevOps;
+            choice at Author {
+                NotifyReview(String) from Author to ArchReviewer;
+                NotifyReview(String) from Author to QualityReviewer;
+                NotifyReview(String) from Author to ResponsibleAIReviewer;
+                NotifyReview(String) from Author to SecurityReviewer;
+                continue ReviewRound;
+            } or {
+                NotifyReview(String) from Author to QualityReviewer;
+                NotifyReview(String) from Author to ArchReviewer;
+                NotifyReview(String) from Author to ResponsibleAIReviewer;
+                NotifyReview(String) from Author to SecurityReviewer;
+                continue ReviewRound;
+            } or {
+                NotifyReview(String) from Author to ResponsibleAIReviewer;
+                NotifyReview(String) from Author to ArchReviewer;
+                NotifyReview(String) from Author to QualityReviewer;
+                NotifyReview(String) from Author to SecurityReviewer;
+                continue ReviewRound;
+            } or {
+                NotifyReview(String) from Author to SecurityReviewer;
+                NotifyReview(String) from Author to ArchReviewer;
+                NotifyReview(String) from Author to QualityReviewer;
+                NotifyReview(String) from Author to ResponsibleAIReviewer;
+                continue ReviewRound;
+            }
+        }
+    }
+}

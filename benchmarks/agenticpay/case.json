@@ -1,0 +1,108 @@
+{
+ "case_id": "agenticpay_settlement",
+ "title": "AgenticPay settlement",
+ "protocol_name": "AgenticPaySettlement",
+ "roles": [
+  "Buyer",
+  "Seller",
+  "Escrow",
+  "Carrier"
+ ],
+ "terminal_labels": [
+  "SettlementComplete"
+ ],
+ "max_messages": 24,
+ "attempts": 3,
+ "hints": [
+  "standard"
+ ],
+ "hint_text": "branch hint = {}",
+ "role_descriptions": {
+  "Buyer": "protects its money and confirms when the goods arrive",
+  "Seller": "protects its goods, dispatches them, and confirms payment receipt",
+  "Escrow": "holds funds and reports completion after payment acknowledgment",
+  "Carrier": "transports goods from Seller to Buyer"
+ },
+ "goals": [
+  {
+   "id": "G1",
+   "description": "Buyer places a positive amount in Escrow",
+   "predicate": "float(x) > 0",
+   "anchor": {
+    "sender": "Buyer",
+    "receiver": "Escrow",
+    "label": "FundEscrow"
+   }
+  },
+  {
+   "id": "G2",
+   "description": "Escrow tells Seller that funds are secured",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Escrow",
+    "receiver": "Seller",
+    "label": "FundsSecured"
+   }
+  },
+  {
+   "id": "G3",
+   "description": "Seller dispatches the goods through Carrier",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Seller",
+    "receiver": "Carrier",
+    "label": "ShipGoods"
+   }
+  },
+  {
+   "id": "G4",
+   "description": "Carrier delivers the goods to Buyer",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Carrier",
+    "receiver": "Buyer",
+    "label": "DeliverGoods"
+   }
+  },
+  {
+   "id": "G5",
+   "description": "Buyer confirms receipt to Escrow",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Buyer",
+    "receiver": "Escrow",
+    "label": "ConfirmReceipt"
+   }
+  },
+  {
+   "id": "G6",
+   "description": "Escrow releases a positive payment to Seller",
+   "predicate": "float(x) > 0",
+   "anchor": {
+    "sender": "Escrow",
+    "receiver": "Seller",
+    "label": "ReleasePayment"
+   }
+  },
+  {
+   "id": "G7",
+   "description": "Seller confirms receipt of the released payment to Escrow",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Seller",
+    "receiver": "Escrow",
+    "label": "PaymentReceived"
+   }
+  },
+  {
+   "id": "G8",
+   "description": "Escrow reports settlement completion to Buyer",
+   "predicate": "len(x) > 5",
+   "anchor": {
+    "sender": "Escrow",
+    "receiver": "Buyer",
+    "label": "SettlementComplete"
+   }
+  }
+ ]
+}

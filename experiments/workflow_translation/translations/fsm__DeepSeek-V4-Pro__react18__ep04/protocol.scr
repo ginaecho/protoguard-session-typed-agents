@@ -1,0 +1,58 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+  rec Audit {
+    audit(String) from Commander to Auditor;
+    choice at Auditor {
+      audit_report(String) from Auditor to Commander;
+      rec Deps {
+        deps(String) from Commander to DepSurgeon;
+        choice at DepSurgeon {
+          dep_upgrade_result(String) from DepSurgeon to Commander;
+          rec ClassSurgery {
+            class_surgery(String) from Commander to ClassSurgeon;
+            choice at ClassSurgeon {
+              class_surgery_result(String) from ClassSurgeon to Commander;
+              rec Batching {
+                batching(String) from Commander to BatchingFixer;
+                choice at BatchingFixer {
+                  batching_fix_result(String) from BatchingFixer to Commander;
+                  rec Tests {
+                    tests(String) from Commander to TestGuardian;
+                    choice at TestGuardian {
+                      test_verdict(String) from TestGuardian to Commander;
+                    } or {
+                      test_verdict(String) from TestGuardian to Commander;
+                      choice at Commander {
+                        reinvoke(String) from Commander to ClassSurgeon;
+                        class_surgery_result(String) from ClassSurgeon to Commander;
+                        continue Tests;
+                      } or {
+                        reinvoke(String) from Commander to BatchingFixer;
+                        batching_fix_result(String) from BatchingFixer to Commander;
+                        continue Tests;
+                      }
+                    }
+                  }
+                } or {
+                  batching_fix_result(String) from BatchingFixer to Commander;
+                  continue Batching;
+                }
+              }
+            } or {
+              class_surgery_result(String) from ClassSurgeon to Commander;
+              continue ClassSurgery;
+            }
+          }
+        } or {
+          dep_upgrade_result(String) from DepSurgeon to Commander;
+          continue Deps;
+        }
+      }
+    } or {
+      audit_report(String) from Auditor to Commander;
+      continue Audit;
+    }
+  }
+}

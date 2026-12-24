@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "refinement",
+  "sender": "Buyer",
+  "receiver": "Escrow",
+  "label": "FundEscrow",
+  "declared_type": "float",
+  "predicates": [
+   "x > 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Escrow",
+  "receiver": "Seller",
+  "label": "ReleasePayment",
+  "declared_type": "float",
+  "predicates": [
+   "x > 0"
+  ]
+ },
+ {
+  "kind": "refinement",
+  "sender": "Seller",
+  "receiver": "Escrow",
+  "label": "PaymentReceived",
+  "declared_type": "string",
+  "predicates": [
+   "len(x) > 5"
+  ]
+ }
+]

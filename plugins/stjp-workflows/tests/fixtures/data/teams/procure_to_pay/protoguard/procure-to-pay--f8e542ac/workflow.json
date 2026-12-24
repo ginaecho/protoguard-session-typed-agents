@@ -1,0 +1,832 @@
+{
+  "workflow_name": "ProcureToPayCompetitiveQuotesThreeWayMatch",
+  "steps": [
+    {
+      "message": {
+        "from": "Requester",
+        "to": "Procurement",
+        "label": "Requisition",
+        "content": "Purchase requisition PR-0042: item, quantity, specification, delivery location and date, estimated total, funding center",
+        "fields": {
+          "total": {
+            "type": "Money",
+            "source": "material",
+            "conflict_check": "the estimated total cost of the requisition"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Procurement",
+        "branches": [
+          {
+            "when": "estimated total is above the 10000 USD budget threshold",
+            "if": "Requisition.total > 10000",
+            "steps": [
+              {
+                "message": {
+                  "from": "Procurement",
+                  "to": "BudgetApprover",
+                  "label": "ApprovalRequest",
+                  "content": "Request for budget approval of PR-0042 with estimated total and funding center",
+                  "fields": {
+                    "total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "BudgetApprover",
+                  "branches": [
+                    {
+                      "when": "approved",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "BudgetApprover",
+                            "to": "Procurement",
+                            "label": "Approval",
+                            "content": "Budget approval of PR-0042"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierA",
+                            "label": "QuoteRequestA",
+                            "content": "Request for quote: item, quantity, specification, delivery location and date"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierB",
+                            "label": "QuoteRequestB",
+                            "content": "Request for quote: item, quantity, specification, delivery location and date"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "SupplierA",
+                            "to": "Procurement",
+                            "label": "QuoteA",
+                            "content": "SupplierA's quote: total price, delivery date",
+                            "fields": {
+                              "price": {
+                                "type": "Money",
+                                "source": "decided"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "SupplierB",
+                            "to": "Procurement",
+                            "label": "QuoteB",
+                            "content": "SupplierB's quote: total price, delivery date",
+                            "fields": {
+                              "price": {
+                                "type": "Money",
+                                "source": "decided"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "decision": {
+                            "by": "Procurement",
+                            "branches": [
+                              {
+                                "when": "Procurement awards the order to SupplierA",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "SupplierA",
+                                      "label": "PurchaseOrder",
+                                      "content": "Purchase order PO for PR-0042 awarded to SupplierA: item, quantity, agreed total, delivery location and date",
+                                      "fields": {
+                                        "total": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "SupplierB",
+                                      "label": "NotSelected",
+                                      "content": "Notice that SupplierB's quote was not selected for PR-0042"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "AccountsPayable",
+                                      "label": "PurchaseOrderCopy",
+                                      "content": "Copy of the purchase order for the three-way match: supplier, item, quantity, total",
+                                      "fields": {
+                                        "total": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "SupplierA",
+                                      "to": "Receiving",
+                                      "label": "Delivery",
+                                      "content": "Delivery of the goods with delivery note (items, quantity, PO reference)",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Receiving",
+                                      "to": "AccountsPayable",
+                                      "label": "GoodsReceipt",
+                                      "content": "Goods receipt recorded: PO reference, items and quantity received",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Receiving",
+                                      "to": "Requester",
+                                      "label": "GoodsReceivedNotice",
+                                      "content": "Notice to the Requester that the goods have been received"
+                                    }
+                                  },
+                                  {
+                                    "loop": {
+                                      "name": "Match",
+                                      "max": 3,
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "SupplierA",
+                                            "to": "AccountsPayable",
+                                            "label": "Invoice",
+                                            "content": "Supplier invoice (or corrected invoice) for the PO: items, quantity, total",
+                                            "fields": {
+                                              "total": {
+                                                "type": "Money",
+                                                "source": "received"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "work": {
+                                            "by": "AccountsPayable",
+                                            "what": "Three-way match of purchase order, goods receipt and invoice"
+                                          }
+                                        },
+                                        {
+                                          "decision": {
+                                            "by": "AccountsPayable",
+                                            "branches": [
+                                              {
+                                                "when": "the purchase order, the goods receipt and the invoice match",
+                                                "steps": [
+                                                  {
+                                                    "message": {
+                                                      "from": "AccountsPayable",
+                                                      "to": "SupplierA",
+                                                      "label": "Payment",
+                                                      "content": "Payment of the matched invoice",
+                                                      "fields": {
+                                                        "amount": {
+                                                          "type": "Money",
+                                                          "source": "received"
+                                                        }
+                                                      },
+                                                      "checks": [
+                                                        "Payment.amount == Invoice.total",
+                                                        "Payment.amount == PurchaseOrderCopy.total"
+                                                      ]
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "when": "the purchase order, the goods receipt and the invoice do not match",
+                                                "steps": [
+                                                  {
+                                                    "message": {
+                                                      "from": "AccountsPayable",
+                                                      "to": "SupplierA",
+                                                      "label": "Dispute",
+                                                      "content": "Invoice disputed: what does not match and what must be corrected"
+                                                    }
+                                                  },
+                                                  {
+                                                    "repeat": "Match"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "when": "Procurement awards the order to SupplierB",
+                                "steps": [
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "SupplierB",
+                                      "label": "PurchaseOrder",
+                                      "content": "Purchase order PO for PR-0042 awarded to SupplierB: item, quantity, agreed total, delivery location and date",
+                                      "fields": {
+                                        "total": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "SupplierA",
+                                      "label": "NotSelected",
+                                      "content": "Notice that SupplierA's quote was not selected for PR-0042"
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Procurement",
+                                      "to": "AccountsPayable",
+                                      "label": "PurchaseOrderCopy",
+                                      "content": "Copy of the purchase order for the three-way match: supplier, item, quantity, total",
+                                      "fields": {
+                                        "total": {
+                                          "type": "Money",
+                                          "source": "received"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "SupplierB",
+                                      "to": "Receiving",
+                                      "label": "Delivery",
+                                      "content": "Delivery of the goods with delivery note (items, quantity, PO reference)",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Receiving",
+                                      "to": "AccountsPayable",
+                                      "label": "GoodsReceipt",
+                                      "content": "Goods receipt recorded: PO reference, items and quantity received",
+                                      "can_fail": true
+                                    }
+                                  },
+                                  {
+                                    "message": {
+                                      "from": "Receiving",
+                                      "to": "Requester",
+                                      "label": "GoodsReceivedNotice",
+                                      "content": "Notice to the Requester that the goods have been received"
+                                    }
+                                  },
+                                  {
+                                    "loop": {
+                                      "name": "Match",
+                                      "max": 3,
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "SupplierB",
+                                            "to": "AccountsPayable",
+                                            "label": "Invoice",
+                                            "content": "Supplier invoice (or corrected invoice) for the PO: items, quantity, total",
+                                            "fields": {
+                                              "total": {
+                                                "type": "Money",
+                                                "source": "received"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "work": {
+                                            "by": "AccountsPayable",
+                                            "what": "Three-way match of purchase order, goods receipt and invoice"
+                                          }
+                                        },
+                                        {
+                                          "decision": {
+                                            "by": "AccountsPayable",
+                                            "branches": [
+                                              {
+                                                "when": "the purchase order, the goods receipt and the invoice match",
+                                                "steps": [
+                                                  {
+                                                    "message": {
+                                                      "from": "AccountsPayable",
+                                                      "to": "SupplierB",
+                                                      "label": "Payment",
+                                                      "content": "Payment of the matched invoice",
+                                                      "fields": {
+                                                        "amount": {
+                                                          "type": "Money",
+                                                          "source": "received"
+                                                        }
+                                                      },
+                                                      "checks": [
+                                                        "Payment.amount == Invoice.total",
+                                                        "Payment.amount == PurchaseOrderCopy.total"
+                                                      ]
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "when": "the purchase order, the goods receipt and the invoice do not match",
+                                                "steps": [
+                                                  {
+                                                    "message": {
+                                                      "from": "AccountsPayable",
+                                                      "to": "SupplierB",
+                                                      "label": "Dispute",
+                                                      "content": "Invoice disputed: what does not match and what must be corrected"
+                                                    }
+                                                  },
+                                                  {
+                                                    "repeat": "Match"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "rejected",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "BudgetApprover",
+                            "to": "Procurement",
+                            "label": "Rejection",
+                            "content": "Budget rejection of PR-0042 with reason"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "Requester",
+                            "label": "RejectionNotice",
+                            "content": "Requester told PR-0042 was rejected; process ends without a purchase"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "estimated total is at or below the 10000 USD budget threshold",
+            "if": "Requisition.total <= 10000",
+            "steps": [
+              {
+                "message": {
+                  "from": "Procurement",
+                  "to": "SupplierA",
+                  "label": "QuoteRequestA",
+                  "content": "Request for quote: item, quantity, specification, delivery location and date"
+                }
+              },
+              {
+                "message": {
+                  "from": "Procurement",
+                  "to": "SupplierB",
+                  "label": "QuoteRequestB",
+                  "content": "Request for quote: item, quantity, specification, delivery location and date"
+                }
+              },
+              {
+                "message": {
+                  "from": "SupplierA",
+                  "to": "Procurement",
+                  "label": "QuoteA",
+                  "content": "SupplierA's quote: total price, delivery date",
+                  "fields": {
+                    "price": {
+                      "type": "Money",
+                      "source": "decided"
+                    }
+                  }
+                }
+              },
+              {
+                "message": {
+                  "from": "SupplierB",
+                  "to": "Procurement",
+                  "label": "QuoteB",
+                  "content": "SupplierB's quote: total price, delivery date",
+                  "fields": {
+                    "price": {
+                      "type": "Money",
+                      "source": "decided"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "Procurement",
+                  "branches": [
+                    {
+                      "when": "Procurement awards the order to SupplierA",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierA",
+                            "label": "PurchaseOrder",
+                            "content": "Purchase order PO for PR-0042 awarded to SupplierA: item, quantity, agreed total, delivery location and date",
+                            "fields": {
+                              "total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierB",
+                            "label": "NotSelected",
+                            "content": "Notice that SupplierB's quote was not selected for PR-0042"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "AccountsPayable",
+                            "label": "PurchaseOrderCopy",
+                            "content": "Copy of the purchase order for the three-way match: supplier, item, quantity, total",
+                            "fields": {
+                              "total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "SupplierA",
+                            "to": "Receiving",
+                            "label": "Delivery",
+                            "content": "Delivery of the goods with delivery note (items, quantity, PO reference)",
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Receiving",
+                            "to": "AccountsPayable",
+                            "label": "GoodsReceipt",
+                            "content": "Goods receipt recorded: PO reference, items and quantity received",
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Receiving",
+                            "to": "Requester",
+                            "label": "GoodsReceivedNotice",
+                            "content": "Notice to the Requester that the goods have been received"
+                          }
+                        },
+                        {
+                          "loop": {
+                            "name": "Match",
+                            "max": 3,
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "SupplierA",
+                                  "to": "AccountsPayable",
+                                  "label": "Invoice",
+                                  "content": "Supplier invoice (or corrected invoice) for the PO: items, quantity, total",
+                                  "fields": {
+                                    "total": {
+                                      "type": "Money",
+                                      "source": "received"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "work": {
+                                  "by": "AccountsPayable",
+                                  "what": "Three-way match of purchase order, goods receipt and invoice"
+                                }
+                              },
+                              {
+                                "decision": {
+                                  "by": "AccountsPayable",
+                                  "branches": [
+                                    {
+                                      "when": "the purchase order, the goods receipt and the invoice match",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "AccountsPayable",
+                                            "to": "SupplierA",
+                                            "label": "Payment",
+                                            "content": "Payment of the matched invoice",
+                                            "fields": {
+                                              "amount": {
+                                                "type": "Money",
+                                                "source": "received"
+                                              }
+                                            },
+                                            "checks": [
+                                              "Payment.amount == Invoice.total",
+                                              "Payment.amount == PurchaseOrderCopy.total"
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "when": "the purchase order, the goods receipt and the invoice do not match",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "AccountsPayable",
+                                            "to": "SupplierA",
+                                            "label": "Dispute",
+                                            "content": "Invoice disputed: what does not match and what must be corrected"
+                                          }
+                                        },
+                                        {
+                                          "repeat": "Match"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "Procurement awards the order to SupplierB",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierB",
+                            "label": "PurchaseOrder",
+                            "content": "Purchase order PO for PR-0042 awarded to SupplierB: item, quantity, agreed total, delivery location and date",
+                            "fields": {
+                              "total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "SupplierA",
+                            "label": "NotSelected",
+                            "content": "Notice that SupplierA's quote was not selected for PR-0042"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Procurement",
+                            "to": "AccountsPayable",
+                            "label": "PurchaseOrderCopy",
+                            "content": "Copy of the purchase order for the three-way match: supplier, item, quantity, total",
+                            "fields": {
+                              "total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "SupplierB",
+                            "to": "Receiving",
+                            "label": "Delivery",
+                            "content": "Delivery of the goods with delivery note (items, quantity, PO reference)",
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Receiving",
+                            "to": "AccountsPayable",
+                            "label": "GoodsReceipt",
+                            "content": "Goods receipt recorded: PO reference, items and quantity received",
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Receiving",
+                            "to": "Requester",
+                            "label": "GoodsReceivedNotice",
+                            "content": "Notice to the Requester that the goods have been received"
+                          }
+                        },
+                        {
+                          "loop": {
+                            "name": "Match",
+                            "max": 3,
+                            "steps": [
+                              {
+                                "message": {
+                                  "from": "SupplierB",
+                                  "to": "AccountsPayable",
+                                  "label": "Invoice",
+                                  "content": "Supplier invoice (or corrected invoice) for the PO: items, quantity, total",
+                                  "fields": {
+                                    "total": {
+                                      "type": "Money",
+                                      "source": "received"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "work": {
+                                  "by": "AccountsPayable",
+                                  "what": "Three-way match of purchase order, goods receipt and invoice"
+                                }
+                              },
+                              {
+                                "decision": {
+                                  "by": "AccountsPayable",
+                                  "branches": [
+                                    {
+                                      "when": "the purchase order, the goods receipt and the invoice match",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "AccountsPayable",
+                                            "to": "SupplierB",
+                                            "label": "Payment",
+                                            "content": "Payment of the matched invoice",
+                                            "fields": {
+                                              "amount": {
+                                                "type": "Money",
+                                                "source": "received"
+                                              }
+                                            },
+                                            "checks": [
+                                              "Payment.amount == Invoice.total",
+                                              "Payment.amount == PurchaseOrderCopy.total"
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "when": "the purchase order, the goods receipt and the invoice do not match",
+                                      "steps": [
+                                        {
+                                          "message": {
+                                            "from": "AccountsPayable",
+                                            "to": "SupplierB",
+                                            "label": "Dispute",
+                                            "content": "Invoice disputed: what does not match and what must be corrected"
+                                          }
+                                        },
+                                        {
+                                          "repeat": "Match"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "Requisitions above the budget threshold need the BudgetApprover's approval before Procurement acts; below it, Procurement may proceed directly.",
+      "enforced_by": [
+        "Approval",
+        "Rejection"
+      ],
+      "after": "ApprovalRequest"
+    },
+    {
+      "rule": "If the BudgetApprover rejects, the Requester must be told and the process ends without a purchase.",
+      "enforced_by": [
+        "RejectionNotice"
+      ],
+      "after": "Rejection",
+      "ends": [
+        "RejectionNotice"
+      ]
+    },
+    {
+      "rule": "Procurement requests quotes from both SupplierA and SupplierB, who answer independently and in any order; Procurement must have both quotes before it awards.",
+      "enforced_by": [
+        "QuoteA",
+        "QuoteB"
+      ],
+      "before": "PurchaseOrder"
+    },
+    {
+      "rule": "Payment must never be released before the goods receipt exists and the match has passed, and the Requester must be told when the goods have been received.",
+      "enforced_by": [
+        "GoodsReceipt"
+      ],
+      "before": "Payment"
+    },
+    {
+      "rule": "Payment must never be released before the goods receipt exists and the match has passed, and the Requester must be told when the goods have been received.",
+      "enforced_by": [
+        "GoodsReceivedNotice"
+      ],
+      "after": "GoodsReceipt"
+    },
+    {
+      "rule": "AccountsPayable performs the three-way match of purchase order, goods receipt and invoice: on a match it pays the supplier; on a mismatch it disputes the invoice with the supplier, who sends a corrected invoice, and the match is repeated until it passes.",
+      "enforced_by": [
+        "Payment",
+        "Dispute"
+      ],
+      "after": "Invoice"
+    }
+  ],
+  "result": {
+    "from": "Procurement",
+    "to": "Requester"
+  },
+  "not_outcomes": [
+    {
+      "label": "ApprovalRequest",
+      "reason": "Procurement asks the BudgetApprover for approval of a requisition above the threshold; the results are the approval or the rejection"
+    },
+    {
+      "label": "QuoteA",
+      "reason": "SupplierA's offer that Procurement compares before it awards; the result is the purchase order award"
+    },
+    {
+      "label": "QuoteB",
+      "reason": "SupplierB's offer that Procurement compares before it awards; the result is the purchase order award"
+    },
+    {
+      "label": "PurchaseOrderCopy",
+      "reason": "a copy of the award for the three-way match; the award itself is the PurchaseOrder"
+    }
+  ]
+}

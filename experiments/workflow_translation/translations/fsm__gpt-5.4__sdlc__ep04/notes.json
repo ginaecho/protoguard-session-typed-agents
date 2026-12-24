@@ -1,0 +1,13 @@
+{
+  "translatable": false,
+  "reason": "The controller requires Merger to receive its own decision notification, but rejects every self-addressed message, so the required message order cannot be completed.",
+  "reachable_end": false,
+  "stuck_state": "In decision_announce, after Merger has notified every required recipient except itself, Merger is still eligible but cannot send: self-addressing is rejected and all other required recipients were already notified.",
+  "left_out": [
+    "The configured role list determines which reviewers and recipients are required.",
+    "Payload rules, including verdict prefixes and the requested factual reasons, are not fully expressible in Scribble.",
+    "The decision depends on counting NO verdicts (zero, exactly one, or two or more) and matching announcement labels to that outcome.",
+    "The controller tracks review starts, one verdict per reviewer per round, and one notification per recipient.",
+    "The stored max_messages value is not enforced by the controller."
+  ]
+}

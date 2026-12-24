@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "In merger_decision the controller accepts any label and any known receiver from Merger, so no Scribble message can describe all accepted messages.",
+  "reachable_end": false,
+  "stuck_state": "After DevOps confirms a correction request, the phase is correction, but eligible_roles returns no senders there, so nobody can send the Author message that evaluate otherwise accepts.",
+  "left_out": [
+    "Verdict payloads must begin with OK or NO after trimming and ignoring case; NO verdicts determine the decision.",
+    "Only notified reviewers may submit one verdict each, all four verdicts are required, and reviewers may be notified only once per round.",
+    "The merger's decision depends on the number of NO verdicts: zero approves, one requests correction, and two or more reject.",
+    "DevOps confirmation labels depend on the decision and set deployment and terminal-state values."
+  ]
+}

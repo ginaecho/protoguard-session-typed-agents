@@ -1,0 +1,36 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyFixRequest(String) from Commander to DepSurgeon;
+    DependencyFixReport(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixReport(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixReport(String) from BatchingFixer to Commander;
+    rec TestLoop {
+        TestRunRequest(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            Signoff(String) from Commander to Auditor;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            DependencyFixRequest(String) from Commander to DepSurgeon;
+            DependencyFixReport(String) from DepSurgeon to Commander;
+            continue TestLoop;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            ClassFixRequest(String) from Commander to ClassSurgeon;
+            ClassFixReport(String) from ClassSurgeon to Commander;
+            continue TestLoop;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            BatchingFixRequest(String) from Commander to BatchingFixer;
+            BatchingFixReport(String) from BatchingFixer to Commander;
+            continue TestLoop;
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts these eight messages only in this fixed order when all four roles are declared.",
+  "reachable_end": false,
+  "stuck_state": "If only Buyer and Escrow are declared, after Buyer sends FundEscrow no role is eligible because FundsSecured requires both Escrow and Seller to be declared.",
+  "left_out": [
+    "Payloads must be text; FundEscrow and FundsSecured must contain an amount, and the secured amount must match the funded amount.",
+    "The controller parses and normalizes amounts, but the protocol only types payloads as String.",
+    "Only known roles in the configuration are declared, and role presence gates eligibility; configurations missing a required role can deadlock.",
+    "The controller's facts, phase, history, and outcome state, including its completion checks, are not represented."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts messages to a structured sequence of review rounds, a Merger decision, and the corresponding DevOps confirmation.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Payload checks, including verdict prefixes and concrete facts, and the round number and instructions carried in messages.",
+    "The decision's dependency on how many verdict payloads start with NO."
+  ]
+}

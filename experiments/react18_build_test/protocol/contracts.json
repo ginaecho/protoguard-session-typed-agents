@@ -1,0 +1,489 @@
+{
+ "Commander": {
+  "role": "Commander",
+  "protocol_name": "React18Migration",
+  "states": [
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "initial": "25",
+  "accepting": [
+   "26"
+  ],
+  "transitions": [
+   {
+    "source": "25",
+    "target": "27",
+    "direction": "send",
+    "label": "Audit",
+    "peer": "Auditor",
+    "payload_type": "String"
+   },
+   {
+    "source": "35",
+    "target": "36",
+    "direction": "receive",
+    "label": "TestResult",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   },
+   {
+    "source": "36",
+    "target": "37",
+    "direction": "send",
+    "label": "ReworkDeps",
+    "peer": "DepSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "36",
+    "target": "44",
+    "direction": "send",
+    "label": "StopDepsRework",
+    "peer": "DepSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "37",
+    "target": "38",
+    "direction": "receive",
+    "label": "DepsReworked",
+    "peer": "DepSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "38",
+    "target": "39",
+    "direction": "send",
+    "label": "ReworkClasses",
+    "peer": "ClassSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "39",
+    "target": "40",
+    "direction": "receive",
+    "label": "ClassesReworked",
+    "peer": "ClassSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "40",
+    "target": "41",
+    "direction": "send",
+    "label": "ReworkBatching",
+    "peer": "BatchingFixer",
+    "payload_type": "String"
+   },
+   {
+    "source": "41",
+    "target": "42",
+    "direction": "receive",
+    "label": "BatchingReworked",
+    "peer": "BatchingFixer",
+    "payload_type": "String"
+   },
+   {
+    "source": "42",
+    "target": "43",
+    "direction": "send",
+    "label": "ReworkTests",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   },
+   {
+    "source": "43",
+    "target": "34",
+    "direction": "receive",
+    "label": "TestsReworked",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   },
+   {
+    "source": "44",
+    "target": "45",
+    "direction": "send",
+    "label": "StopClassRework",
+    "peer": "ClassSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "45",
+    "target": "46",
+    "direction": "send",
+    "label": "StopBatchingRework",
+    "peer": "BatchingFixer",
+    "payload_type": "String"
+   },
+   {
+    "source": "46",
+    "target": "47",
+    "direction": "send",
+    "label": "SignOff",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   },
+   {
+    "source": "47",
+    "target": "26",
+    "direction": "receive",
+    "label": "Migrated",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   },
+   {
+    "source": "27",
+    "target": "28",
+    "direction": "receive",
+    "label": "AuditReport",
+    "peer": "Auditor",
+    "payload_type": "String"
+   },
+   {
+    "source": "28",
+    "target": "29",
+    "direction": "send",
+    "label": "FixDeps",
+    "peer": "DepSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "29",
+    "target": "30",
+    "direction": "receive",
+    "label": "DepsFixed",
+    "peer": "DepSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "30",
+    "target": "31",
+    "direction": "send",
+    "label": "FixClasses",
+    "peer": "ClassSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "31",
+    "target": "32",
+    "direction": "receive",
+    "label": "ClassesFixed",
+    "peer": "ClassSurgeon",
+    "payload_type": "String"
+   },
+   {
+    "source": "32",
+    "target": "33",
+    "direction": "send",
+    "label": "FixBatching",
+    "peer": "BatchingFixer",
+    "payload_type": "String"
+   },
+   {
+    "source": "33",
+    "target": "34",
+    "direction": "receive",
+    "label": "BatchingFixed",
+    "peer": "BatchingFixer",
+    "payload_type": "String"
+   },
+   {
+    "source": "34",
+    "target": "35",
+    "direction": "send",
+    "label": "RunTests",
+    "peer": "TestGuardian",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Auditor": {
+  "role": "Auditor",
+  "protocol_name": "React18Migration",
+  "states": [
+   "53",
+   "54",
+   "55"
+  ],
+  "initial": "53",
+  "accepting": [
+   "54"
+  ],
+  "transitions": [
+   {
+    "source": "53",
+    "target": "55",
+    "direction": "receive",
+    "label": "Audit",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "55",
+    "target": "54",
+    "direction": "send",
+    "label": "AuditReport",
+    "peer": "Commander",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "DepSurgeon": {
+  "role": "DepSurgeon",
+  "protocol_name": "React18Migration",
+  "states": [
+   "64",
+   "65",
+   "66",
+   "67",
+   "68"
+  ],
+  "initial": "64",
+  "accepting": [
+   "65"
+  ],
+  "transitions": [
+   {
+    "source": "64",
+    "target": "66",
+    "direction": "receive",
+    "label": "FixDeps",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "67",
+    "target": "68",
+    "direction": "receive",
+    "label": "ReworkDeps",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "67",
+    "target": "65",
+    "direction": "receive",
+    "label": "StopDepsRework",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "68",
+    "target": "67",
+    "direction": "send",
+    "label": "DepsReworked",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "66",
+    "target": "67",
+    "direction": "send",
+    "label": "DepsFixed",
+    "peer": "Commander",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "ClassSurgeon": {
+  "role": "ClassSurgeon",
+  "protocol_name": "React18Migration",
+  "states": [
+   "77",
+   "78",
+   "79",
+   "80",
+   "81"
+  ],
+  "initial": "77",
+  "accepting": [
+   "78"
+  ],
+  "transitions": [
+   {
+    "source": "77",
+    "target": "79",
+    "direction": "receive",
+    "label": "FixClasses",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "79",
+    "target": "80",
+    "direction": "send",
+    "label": "ClassesFixed",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "80",
+    "target": "81",
+    "direction": "receive",
+    "label": "ReworkClasses",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "80",
+    "target": "78",
+    "direction": "receive",
+    "label": "StopClassRework",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "81",
+    "target": "80",
+    "direction": "send",
+    "label": "ClassesReworked",
+    "peer": "Commander",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "BatchingFixer": {
+  "role": "BatchingFixer",
+  "protocol_name": "React18Migration",
+  "states": [
+   "90",
+   "91",
+   "92",
+   "93",
+   "94"
+  ],
+  "initial": "90",
+  "accepting": [
+   "91"
+  ],
+  "transitions": [
+   {
+    "source": "90",
+    "target": "92",
+    "direction": "receive",
+    "label": "FixBatching",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "92",
+    "target": "93",
+    "direction": "send",
+    "label": "BatchingFixed",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "93",
+    "target": "94",
+    "direction": "receive",
+    "label": "ReworkBatching",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "93",
+    "target": "91",
+    "direction": "receive",
+    "label": "StopBatchingRework",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "94",
+    "target": "93",
+    "direction": "send",
+    "label": "BatchingReworked",
+    "peer": "Commander",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "TestGuardian": {
+  "role": "TestGuardian",
+  "protocol_name": "React18Migration",
+  "states": [
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109"
+  ],
+  "initial": "104",
+  "accepting": [
+   "105"
+  ],
+  "transitions": [
+   {
+    "source": "104",
+    "target": "106",
+    "direction": "receive",
+    "label": "RunTests",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "106",
+    "target": "107",
+    "direction": "send",
+    "label": "TestResult",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "107",
+    "target": "108",
+    "direction": "receive",
+    "label": "ReworkTests",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "107",
+    "target": "109",
+    "direction": "receive",
+    "label": "SignOff",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "108",
+    "target": "104",
+    "direction": "send",
+    "label": "TestsReworked",
+    "peer": "Commander",
+    "payload_type": "String"
+   },
+   {
+    "source": "109",
+    "target": "105",
+    "direction": "send",
+    "label": "Migrated",
+    "peer": "Commander",
+    "payload_type": "String"
+   }
+  ]
+ }
+}

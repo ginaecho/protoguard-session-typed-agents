@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts a DevOps confirmation before all decision notifications are sent, then blocks every further message without considering the case finished.",
+  "reachable_end": false,
+  "stuck_state": "After Merger notifies DevOps but still has other recipients pending, DevOps can confirm and set terminal=true; is_terminal remains incomplete because notifications are pending, and evaluate rejects all further messages because the case is terminal.",
+  "left_out": [
+    "Payload rules, including verdict prefixes, decision keywords, and deploy confirmation prefixes.",
+    "The NO-verdict count used to choose APPROVE, REVISE, or REJECT.",
+    "Per-round uniqueness and completion counters for starts, verdicts, and notifications.",
+    "Runtime role membership and ordering from config."
+  ]
+}

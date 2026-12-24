@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller permits only the fixed eight-message sequence from fund deposit through settlement completion.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload validation: messages need a non-empty string, and FundEscrow must contain a digit; amount text is recorded.",
+    "Runtime role-membership checks and configuration-dependent availability of declared roles.",
+    "Internal state bookkeeping such as phase, history, and message counters (max_messages is stored but unused).",
+    "Deadlock diagnostics and the controller's treatment of a deadlock as complete."
+  ]
+}

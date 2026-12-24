@@ -1,0 +1,14 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts each phase to specific senders and receivers and advances after required messages, so its message order can be represented as a global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Revenue and expense payloads must contain a parseable number, revenue must be positive, and expense must be nonnegative.",
+    "The branch path is inferred from payload keywords or the revenue threshold, and all three branch notifications must declare the same path.",
+    "Expense analysis, audit, revenue analysis, and final report payloads must be substantive.",
+    "Verification payloads must start with 'Approved' or 'Verified'.",
+    "Revenue analysis must include the integer forms of the extracted revenue and expense amounts.",
+    "The controller accepts any label, while the protocol names representative labels (including distinct branch labels to express the choice)."
+  ]
+}

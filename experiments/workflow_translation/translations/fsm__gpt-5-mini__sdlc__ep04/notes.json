@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "The controller allows the Author's remaining notifications and already-notified reviewers' verdicts to interleave, so no Scribble choice can faithfully represent which of those different roles may send next.",
+  "reachable_end": false,
+  "stuck_state": "If the declared roles omit DevOps, after the Merger informs every declared participant the phase becomes awaiting_deploy, but DevOps is ineligible and no role can send.",
+  "left_out": [
+    "Payload checks, including the artifact_version token and value, verdict prefixes, and deployment-result prefixes.",
+    "Counting NO verdicts and requiring the decision payload to match that count.",
+    "Incrementing the artifact-version counter and clearing round data when a revision starts."
+  ]
+}

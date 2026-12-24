@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts senders, recipients, and prerequisites, so its required workflow has a representable message order.",
+  "reachable_end": true,
+  "left_out": [
+    "The controller does not validate labels, so it accepts any label for each accepted sender and recipient; the protocol uses the descriptive labels in action_request.",
+    "Payload checks are not represented: revenue must be positive, expense non-negative, analyzed expense numeric, path announcements must match the revenue threshold, high-path audit or standard-path acknowledgment text is checked, approval must start with Approved or Verified, revenue analysis must mention Approved or Verified and be non-empty, and the final report must be non-empty and contain report.",
+    "The high-revenue branch is selected when revenue is greater than 50,000; otherwise the standard branch is selected.",
+    "The configured max_messages is not enforced; sent_counts are recorded but do not affect acceptance.",
+    "The standard-path TaxSpecialist acknowledgment is accepted but is not required for approval or final-report completion, and may still be accepted after the controller treats the report as finished; it is omitted because it is not required."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.6-sol",
+ "episode": 2,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 9"
+  },
+  {
+   "round": 2,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 2,
+ "tokens": 5888,
+ "faithful": false,
+ "coverage_missing": [
+  "Author->ArchReviewer",
+  "Author->QualityReviewer",
+  "Author->ResponsibleAIReviewer",
+  "Author->SecurityReviewer",
+  "DevOps->Merger"
+ ],
+ "order_rules_broken": []
+}

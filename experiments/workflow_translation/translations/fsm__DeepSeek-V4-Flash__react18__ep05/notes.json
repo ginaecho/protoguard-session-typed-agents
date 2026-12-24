@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "After test failures, multiple roles can be eligible to send next, so no single role controls the choice of sender required by Scribble.",
+  "reachable_end": false,
+  "stuck_state": "After TestGuardian sends test_done, phase is tests and testsComplete is true, which makes both TestGuardian and Commander ineligible even though phase is not done.",
+  "left_out": [
+    "Payload keyword checks, including how phase_advance and reinvoke payloads select state changes.",
+    "Counters such as testFailCount, testLoopCount, and batchingRetries and their effects on eligibility.",
+    "State flags and completion gates such as enzymedBlocked, testsPassed, and the surgery and batching completion fields."
+  ]
+}

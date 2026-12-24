@@ -1,0 +1,103 @@
+{
+  "workflow_name": "InvoiceRelease",
+  "steps": [
+    {
+      "message": {
+        "from": "Clerk",
+        "to": "Controller",
+        "label": "Invoice",
+        "content": "the supplier invoice with its total and the purchase order total",
+        "fields": {
+          "invoice_total": {
+            "type": "Money",
+            "source": "material"
+          },
+          "po_total": {
+            "type": "Money",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Controller",
+        "branches": [
+          {
+            "when": "the invoice total matches the purchase order total",
+            "if": "Invoice.invoice_total == Invoice.po_total",
+            "steps": [
+              {
+                "message": {
+                  "from": "Controller",
+                  "to": "Payments",
+                  "label": "Release",
+                  "content": "the released invoice with the total to pay",
+                  "fields": {
+                    "release_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  },
+                  "checks": [
+                    "Release.release_total == Invoice.invoice_total"
+                  ]
+                }
+              },
+              {
+                "message": {
+                  "from": "Payments",
+                  "to": "Clerk",
+                  "label": "Paid",
+                  "content": "the payment confirmation with the amount paid",
+                  "fields": {
+                    "paid_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  },
+                  "checks": [
+                    "Paid.paid_total == Release.release_total"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the totals do not match",
+            "if": "Invoice.invoice_total != Invoice.po_total",
+            "steps": [
+              {
+                "message": {
+                  "from": "Controller",
+                  "to": "Clerk",
+                  "label": "Return",
+                  "content": "the invoice is returned: its total does not match the purchase order"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "from": "Payments",
+    "to": "Clerk"
+  },
+  "rules": [
+    {
+      "rule": "Payments pays the released total and confirms the amount paid to the Clerk.",
+      "enforced_by": [
+        "Paid"
+      ],
+      "after": "Release"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "Only the amounts on the invoice and the purchase order may be used.",
+      "reason": "a content rule: the amounts are typed fields checked against the material and against each other"
+    }
+  ]
+}

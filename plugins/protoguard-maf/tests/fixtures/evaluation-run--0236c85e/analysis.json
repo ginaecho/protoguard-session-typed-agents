@@ -1,0 +1,320 @@
+{
+  "protocol": "EvaluationRun",
+  "roles": [
+    "Experiment",
+    "Pipeline",
+    "Reviewer"
+  ],
+  "projections": {
+    "Experiment": "Projected on to Experiment@EvaluationRun :\nRunExperiment(content: String) to Pipeline;\nJobAccepted(content: String) from Pipeline;\nchoice at Pipeline {\n  JobCompleted(note: String) from Pipeline;\n  Completed(content: String) from Pipeline;\n  Verdict(content: String) to Reviewer;\n  end\n} or {\n  JobFailed(note: String) from Pipeline;\n  Failed(content: String) from Pipeline;\n  Abort(content: String) to Reviewer;\n  end\n} or {\n  NotDecided(note: String) from Pipeline;\n  Unresolved(content: String) from Pipeline;\n  InterimResult(content: String) to Reviewer;\n  end\n}",
+    "Pipeline": "Projected on to Pipeline@EvaluationRun :\nRunExperiment(content: String) from Experiment;\nJobAccepted(content: String) to Experiment;\nchoice at Pipeline {\n  JobCompleted(note: String) to Experiment;\n  Completed(content: String) to Experiment;\n  end\n} or {\n  JobFailed(note: String) to Experiment;\n  Failed(content: String) to Experiment;\n  end\n} or {\n  NotDecided(note: String) to Experiment;\n  Unresolved(content: String) to Experiment;\n  end\n}",
+    "Reviewer": "Projected on to Reviewer@EvaluationRun :\nchoice at Experiment {\n  Verdict(content: String) from Experiment;\n  end\n} or {\n  Abort(content: String) from Experiment;\n  end\n} or {\n  InterimResult(content: String) from Experiment;\n  end\n}"
+  },
+  "efsms": {
+    "Experiment": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9",
+        "10",
+        "12",
+        "13",
+        "14"
+      ],
+      "accepting": [
+        "6",
+        "10",
+        "14"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "send",
+          "peer": "Pipeline",
+          "label": "RunExperiment",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "JobAccepted",
+          "payload": "content: String"
+        },
+        {
+          "src": "2",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "JobCompleted",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "8",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "JobFailed",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "12",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "Completed",
+          "payload": "content: String"
+        },
+        {
+          "src": "5",
+          "dst": "6",
+          "dir": "send",
+          "peer": "Reviewer",
+          "label": "Verdict",
+          "payload": "content: String"
+        },
+        {
+          "src": "8",
+          "dst": "9",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "Failed",
+          "payload": "content: String"
+        },
+        {
+          "src": "9",
+          "dst": "10",
+          "dir": "send",
+          "peer": "Reviewer",
+          "label": "Abort",
+          "payload": "content: String"
+        },
+        {
+          "src": "12",
+          "dst": "13",
+          "dir": "receive",
+          "peer": "Pipeline",
+          "label": "Unresolved",
+          "payload": "content: String"
+        },
+        {
+          "src": "13",
+          "dst": "14",
+          "dir": "send",
+          "peer": "Reviewer",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Pipeline": {
+      "initial": "0",
+      "states": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "10",
+        "11"
+      ],
+      "accepting": [
+        "5",
+        "8",
+        "11"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "1",
+          "dir": "receive",
+          "peer": "Experiment",
+          "label": "RunExperiment",
+          "payload": "content: String"
+        },
+        {
+          "src": "1",
+          "dst": "2",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "JobAccepted",
+          "payload": "content: String"
+        },
+        {
+          "src": "2",
+          "dst": "4",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "JobCompleted",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "7",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "JobFailed",
+          "payload": "note: String"
+        },
+        {
+          "src": "2",
+          "dst": "10",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "NotDecided",
+          "payload": "note: String"
+        },
+        {
+          "src": "4",
+          "dst": "5",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "Completed",
+          "payload": "content: String"
+        },
+        {
+          "src": "7",
+          "dst": "8",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "Failed",
+          "payload": "content: String"
+        },
+        {
+          "src": "10",
+          "dst": "11",
+          "dir": "send",
+          "peer": "Experiment",
+          "label": "Unresolved",
+          "payload": "content: String"
+        }
+      ]
+    },
+    "Reviewer": {
+      "initial": "0",
+      "states": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "accepting": [
+        "2",
+        "4",
+        "6"
+      ],
+      "transitions": [
+        {
+          "src": "0",
+          "dst": "2",
+          "dir": "receive",
+          "peer": "Experiment",
+          "label": "Verdict",
+          "payload": "content: String"
+        },
+        {
+          "src": "0",
+          "dst": "4",
+          "dir": "receive",
+          "peer": "Experiment",
+          "label": "Abort",
+          "payload": "content: String"
+        },
+        {
+          "src": "0",
+          "dst": "6",
+          "dir": "receive",
+          "peer": "Experiment",
+          "label": "InterimResult",
+          "payload": "content: String"
+        }
+      ]
+    }
+  },
+  "bounds": {},
+  "notices": {
+    "JobCompleted": {
+      "by": "Pipeline",
+      "when": "the job completed",
+      "branch": "JobCompleted",
+      "first": "Completed"
+    },
+    "JobFailed": {
+      "by": "Pipeline",
+      "when": "the job failed",
+      "branch": "JobFailed",
+      "first": "Failed"
+    },
+    "NotDecided": {
+      "by": "Pipeline",
+      "when": "not decided",
+      "branch": "NotDecided",
+      "first": "Unresolved",
+      "kind": "not_decided",
+      "stop": true
+    }
+  },
+  "descriptions": {
+    "RunExperiment": "the config",
+    "JobAccepted": "the job id",
+    "Completed": "the metrics",
+    "Verdict": "better or not",
+    "Failed": "the error",
+    "Abort": "why",
+    "Unresolved": "why the process cannot go on, with the facts",
+    "InterimResult": "what is known so far, marked UNRESOLVED, with the reason and what is still needed",
+    "JobCompleted": "Pipeline chose the branch: the job completed",
+    "JobFailed": "Pipeline chose the branch: the job failed",
+    "NotDecided": "choose this only if no other option is honest; put the facts in the payload (the process stops)"
+  },
+  "origin": "workflow",
+  "honest": true,
+  "boundGroups": {},
+  "relays": {
+    "Unresolved": true
+  },
+  "stopMarks": {
+    "InterimResult": true
+  },
+  "facts": {},
+  "checks": {},
+  "conditions": {},
+  "roleKinds": {
+    "Pipeline": {
+      "name": "Pipeline",
+      "kind": "process",
+      "via": "local_process",
+      "needs": [],
+      "executor": "local_process",
+      "description": "",
+      "outcomes": [
+        "Completed",
+        "Failed"
+      ],
+      "command": "demo_pipeline"
+    }
+  },
+  "views": {
+    "Experiment": "send RunExperiment to Pipeline: the config\nreceive JobAccepted from Pipeline: the job id\nPipeline decides; a message tells you which branch:\n  - if the job completed:\n    receive Completed from Pipeline: the metrics\n    send Verdict to Reviewer: better or not\n  - if the job failed:\n    receive Failed from Pipeline: the error\n    send Abort to Reviewer: why\n  - if not decided:\n    receive Unresolved from Pipeline: why the process cannot go on, with the facts\n    send InterimResult to Reviewer: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)",
+    "Pipeline": "receive RunExperiment from Experiment: the config\nsend JobAccepted to Experiment: the job id\nYOU decide, choose one branch:\n  - if the job completed:\n    send Completed to Experiment: the metrics\n  - if the job failed:\n    send Failed to Experiment: the error\n  - if not decided:\n    send Unresolved to Experiment: why the process cannot go on, with the facts\n    (the process ends here, with the reason)",
+    "Reviewer": "Pipeline decides; a message tells you which branch:\n  - if the job completed:\n    receive Verdict from Experiment: better or not\n  - if the job failed:\n    receive Abort from Experiment: why\n  - if not decided:\n    receive InterimResult from Experiment: what is known so far, marked UNRESOLVED, with the reason and what is still needed\n    (the process ends here, with the reason)"
+  }
+}

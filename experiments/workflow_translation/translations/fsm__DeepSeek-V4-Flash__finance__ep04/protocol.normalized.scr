@@ -1,0 +1,112 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Fetcher, role RevenueAnalyst, role ExpenseAnalyst, role TaxSpecialist, role TaxVerifier, role Writer) {
+    choice at Fetcher {
+        revenue(String) from Fetcher to RevenueAnalyst;
+        rec RevenueFirst {
+            choice at Fetcher {
+                revenue(String) from Fetcher to RevenueAnalyst;
+                continue RevenueFirst;
+            } or {
+                expense(String) from Fetcher to ExpenseAnalyst;
+                expense_amount(String) from ExpenseAnalyst to RevenueAnalyst;
+                choice at RevenueAnalyst {
+                    high_path(String) from RevenueAnalyst to TaxSpecialist;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    high_path(String) from RevenueAnalyst to TaxVerifier;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    request_audit(String) from RevenueAnalyst to TaxSpecialist;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    high_path(String) from RevenueAnalyst to Writer;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    request_audit(String) from RevenueAnalyst to TaxSpecialist;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to TaxVerifier;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to Writer;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to TaxSpecialist;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                }
+            }
+        }
+    } or {
+        expense(String) from Fetcher to ExpenseAnalyst;
+        rec ExpenseFirst {
+            choice at Fetcher {
+                expense(String) from Fetcher to ExpenseAnalyst;
+                continue ExpenseFirst;
+            } or {
+                revenue(String) from Fetcher to RevenueAnalyst;
+                expense_amount(String) from ExpenseAnalyst to RevenueAnalyst;
+                choice at RevenueAnalyst {
+                    high_path(String) from RevenueAnalyst to TaxSpecialist;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    high_path(String) from RevenueAnalyst to TaxVerifier;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    request_audit(String) from RevenueAnalyst to TaxSpecialist;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    high_path(String) from RevenueAnalyst to Writer;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    request_audit(String) from RevenueAnalyst to TaxSpecialist;
+                    audit_report(String) from TaxSpecialist to TaxVerifier;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to TaxVerifier;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to Writer;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                } or {
+                    standard_path(String) from RevenueAnalyst to TaxSpecialist;
+                    expense_analysis(String) from ExpenseAnalyst to Writer;
+                    Approved(String) from TaxVerifier to RevenueAnalyst;
+                    revenue_analysis(String) from RevenueAnalyst to Writer;
+                    quarterly_report(String) from Writer to Fetcher;
+                }
+            }
+        }
+    }
+}

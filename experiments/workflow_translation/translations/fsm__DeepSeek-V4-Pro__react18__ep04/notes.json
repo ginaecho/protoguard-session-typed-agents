@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts messages only in a phase- and role-specific sequence, with payload-dependent branches that can be represented as protocol choices.",
+  "reachable_end": true,
+  "stuck_state": "",
+  "left_out": [
+    "Payload substring checks that decide whether reports pass.",
+    "The test-failure payload keyword checks and their batching-before-class target priority.",
+    "The reattempt counter and rejection of a seventh failed test verdict.",
+    "State flags and counters, including the dispatched-state guards."
+  ]
+}

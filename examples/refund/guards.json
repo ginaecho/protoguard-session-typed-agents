@@ -1,0 +1,21 @@
+[
+ {
+  "kind": "refinement",
+  "sender": "Customer",
+  "receiver": "Clerk",
+  "label": "Request",
+  "declared_type": "str",
+  "predicates": [
+   "len(x) > 10"
+  ]
+ },
+ {
+  "kind": "choice_guard",
+  "role": "Approver",
+  "when": "contains(AskApproval.lower(), \"within policy\")",
+  "require": "Approve",
+  "over": [
+   "Reject"
+  ]
+ }
+]

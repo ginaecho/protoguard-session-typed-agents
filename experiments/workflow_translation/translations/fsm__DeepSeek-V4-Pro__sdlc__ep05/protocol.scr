@@ -1,0 +1,84 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+  rec Round {
+    notify(String) from Author to QualityReviewer;
+    notify(String) from Author to SecurityReviewer;
+    notify(String) from Author to ArchReviewer;
+    notify(String) from Author to ResponsibleAIReviewer;
+
+    verdict(String) from QualityReviewer to Merger;
+    verdict(String) from SecurityReviewer to Merger;
+    verdict(String) from ArchReviewer to Merger;
+    verdict(String) from ResponsibleAIReviewer to Merger;
+
+    choice at Merger {
+      rec ApproveNotify {
+        choice at Merger {
+          decision(String) from Merger to QualityReviewer;
+          continue ApproveNotify;
+        } or {
+          decision(String) from Merger to SecurityReviewer;
+          continue ApproveNotify;
+        } or {
+          decision(String) from Merger to ArchReviewer;
+          continue ApproveNotify;
+        } or {
+          decision(String) from Merger to ResponsibleAIReviewer;
+          continue ApproveNotify;
+        } or {
+          decision(String) from Merger to Author;
+          continue ApproveNotify;
+        } or {
+          decision(String) from Merger to DevOps;
+          confirm_release(String) from DevOps to Merger;
+        }
+      }
+    } or {
+      rec RejectNotify {
+        choice at Merger {
+          decision(String) from Merger to QualityReviewer;
+          continue RejectNotify;
+        } or {
+          decision(String) from Merger to SecurityReviewer;
+          continue RejectNotify;
+        } or {
+          decision(String) from Merger to ArchReviewer;
+          continue RejectNotify;
+        } or {
+          decision(String) from Merger to ResponsibleAIReviewer;
+          continue RejectNotify;
+        } or {
+          decision(String) from Merger to Author;
+          continue RejectNotify;
+        } or {
+          decision(String) from Merger to DevOps;
+          confirm_withhold(String) from DevOps to Merger;
+        }
+      }
+    } or {
+      rec ReviseNotify {
+        choice at Merger {
+          decision(String) from Merger to QualityReviewer;
+          continue ReviseNotify;
+        } or {
+          decision(String) from Merger to SecurityReviewer;
+          continue ReviseNotify;
+        } or {
+          decision(String) from Merger to ArchReviewer;
+          continue ReviseNotify;
+        } or {
+          decision(String) from Merger to ResponsibleAIReviewer;
+          continue ReviseNotify;
+        } or {
+          decision(String) from Merger to DevOps;
+          continue ReviseNotify;
+        } or {
+          decision(String) from Merger to Author;
+          continue Round;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "With all six named roles configured, accepted messages are sent only by Commander in a phase order that can be represented with choices and loops.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload substring and regular-expression checks, including the evidence required to advance and the rules that distinguish completion, blockers, regressions, and warnings.",
+    "Role-list membership, receiver validation, self-send rejection, and rejection after terminal completion.",
+    "Workflow flags, revision counters, and message history; max_messages is stored but not enforced."
+  ]
+}

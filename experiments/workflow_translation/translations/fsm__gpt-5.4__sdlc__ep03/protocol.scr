@@ -1,0 +1,39 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+  rec Review {
+    START_REVIEW(String) from Author to QualityReviewer;
+    START_REVIEW(String) from Author to SecurityReviewer;
+    START_REVIEW(String) from Author to ArchReviewer;
+    START_REVIEW(String) from Author to ResponsibleAIReviewer;
+
+    VERDICT(String) from QualityReviewer to Merger;
+    VERDICT(String) from SecurityReviewer to Merger;
+    VERDICT(String) from ArchReviewer to Merger;
+    VERDICT(String) from ResponsibleAIReviewer to Merger;
+
+    choice at Merger {
+      APPROVE(String) from Merger to Author;
+      APPROVE(String) from Merger to QualityReviewer;
+      APPROVE(String) from Merger to SecurityReviewer;
+      APPROVE(String) from Merger to ArchReviewer;
+      APPROVE(String) from Merger to ResponsibleAIReviewer;
+      APPROVE(String) from Merger to Merger;
+      APPROVE(String) from Merger to DevOps;
+      DEPLOYED(String) from DevOps to Merger;
+    } or {
+      REVISE(String) from Merger to Author;
+      continue Review;
+    } or {
+      REJECT(String) from Merger to Author;
+      REJECT(String) from Merger to QualityReviewer;
+      REJECT(String) from Merger to SecurityReviewer;
+      REJECT(String) from Merger to ArchReviewer;
+      REJECT(String) from Merger to ResponsibleAIReviewer;
+      REJECT(String) from Merger to Merger;
+      REJECT(String) from Merger to DevOps;
+      WITHHELD(String) from DevOps to Merger;
+    }
+  }
+}

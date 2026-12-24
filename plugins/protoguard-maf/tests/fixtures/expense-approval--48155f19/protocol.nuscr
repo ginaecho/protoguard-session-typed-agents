@@ -1,0 +1,23 @@
+global protocol ExpenseApproval(role Employee, role Manager, role Finance) {
+  Claim(content: String) from Employee to Manager;
+  rec Review {
+    choice at Manager {
+      ClaimApproved(note: String) from Manager to Employee;
+      ClaimApproved(note: String) from Manager to Finance;
+      Approved(content: String) from Manager to Finance;
+      Paid(content: String) from Finance to Employee;
+    } or {
+      // @max ClaimNeedsCorrection 2
+      ClaimNeedsCorrection(note: String) from Manager to Employee;
+      ClaimNeedsCorrectionInfo(note: String) from Manager to Finance;
+      Correction(content: String) from Manager to Employee;
+      Corrected(content: String) from Employee to Manager;
+      continue Review;
+    } or {
+      NotDecided(note: String) from Manager to Employee;
+      NotDecided(note: String) from Manager to Finance;
+      Unresolved(content: String) from Manager to Finance;
+      InterimResult(content: String) from Finance to Employee;
+    }
+  }
+}

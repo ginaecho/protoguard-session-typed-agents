@@ -1,0 +1,16 @@
+{
+  "id": "expense-approval--48155f19",
+  "task": "expense approval",
+  "roles": [
+    "Employee",
+    "Manager",
+    "Finance"
+  ],
+  "protocol": "ExpenseApproval",
+  "sha256": "bdb53ea9d38cf8017b7d39e83da60d634458db0bc6f72379ebf01451cb29a587",
+  "validated_by": "nuScr",
+  "origin": "workflow",
+  "created": "2026-10-13T07:25:54.336Z",
+  "last_used": "2026-10-13T07:25:54.336Z",
+  "uses": 0
+}

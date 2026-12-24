@@ -1,0 +1,148 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(
+    role Author,
+    role QualityReviewer,
+    role SecurityReviewer,
+    role ArchReviewer,
+    role ResponsibleAIReviewer,
+    role Merger,
+    role DevOps
+) {
+    rec ReviewRounds {
+        SubmitImmutableArtifact(String) from Author to Merger;
+        ReviewArtifact(String) from Merger to QualityReviewer;
+        ReviewArtifact(String) from Merger to SecurityReviewer;
+        ReviewArtifact(String) from Merger to ArchReviewer;
+        ReviewArtifact(String) from Merger to ResponsibleAIReviewer;
+
+        choice at QualityReviewer {
+            QualityOK(String) from QualityReviewer to Merger;
+            RequestSecurityVerdictAfterQualityOK(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOK(String) from SecurityReviewer to Merger;
+                RequestArchitectureVerdictWithZeroNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchitectureOK(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithZeroNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Approved(String) from Merger to Author;
+                        ReleaseAuthorized(String) from Merger to DevOps;
+                        Deployed(String) from DevOps to Merger;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        ReleaseHeld(String) from Merger to DevOps;
+                        RevisionRequired(String) from Merger to Author;
+                        continue ReviewRounds;
+                    }
+                } or {
+                    ArchitectureNO(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithOneNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        ReleaseHeld(String) from Merger to DevOps;
+                        RevisionRequired(String) from Merger to Author;
+                        continue ReviewRounds;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                }
+            } or {
+                SecurityNO(String) from SecurityReviewer to Merger;
+                RequestArchitectureVerdictWithOneNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchitectureOK(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithOneNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        ReleaseHeld(String) from Merger to DevOps;
+                        RevisionRequired(String) from Merger to Author;
+                        continue ReviewRounds;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchitectureNO(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithTwoNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                }
+            }
+        } or {
+            QualityNO(String) from QualityReviewer to Merger;
+            RequestSecurityVerdictAfterQualityNO(String) from Merger to SecurityReviewer;
+            choice at SecurityReviewer {
+                SecurityOK(String) from SecurityReviewer to Merger;
+                RequestArchitectureVerdictWithOneNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchitectureOK(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithOneNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        ReleaseHeld(String) from Merger to DevOps;
+                        RevisionRequired(String) from Merger to Author;
+                        continue ReviewRounds;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchitectureNO(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithTwoNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                }
+            } or {
+                SecurityNO(String) from SecurityReviewer to Merger;
+                RequestArchitectureVerdictWithTwoNO(String) from Merger to ArchReviewer;
+                choice at ArchReviewer {
+                    ArchitectureOK(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithTwoNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                } or {
+                    ArchitectureNO(String) from ArchReviewer to Merger;
+                    RequestResponsibleAIVerdictWithThreeNO(String) from Merger to ResponsibleAIReviewer;
+                    choice at ResponsibleAIReviewer {
+                        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    } or {
+                        ResponsibleAINO(String) from ResponsibleAIReviewer to Merger;
+                        Rejected(String) from Merger to Author;
+                        ReleaseDenied(String) from Merger to DevOps;
+                    }
+                }
+            }
+        }
+    }
+}

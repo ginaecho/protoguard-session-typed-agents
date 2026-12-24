@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "In the correction phase, reviewers may submit verdicts before the Author starts the correction, and the Author may then start it and erase those verdicts, so the accepted interleavings cannot be represented by the required role-led Scribble choices.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload rules: reviewer verdict payloads must start with OK or NO, and the prefix determines the counted verdict.",
+    "Counters and state checks: four distinct reviewer notifications and verdicts are required before a merger decision, and the decision label must match the NO-verdict count.",
+    "Role, sender, receiver, phase, and duplicate-message validation."
+  ]
+}

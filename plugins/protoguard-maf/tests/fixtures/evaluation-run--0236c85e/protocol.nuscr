@@ -1,0 +1,17 @@
+global protocol EvaluationRun(role Experiment, role Pipeline, role Reviewer) {
+  RunExperiment(content: String) from Experiment to Pipeline;
+  JobAccepted(content: String) from Pipeline to Experiment;
+  choice at Pipeline {
+    JobCompleted(note: String) from Pipeline to Experiment;
+    Completed(content: String) from Pipeline to Experiment;
+    Verdict(content: String) from Experiment to Reviewer;
+  } or {
+    JobFailed(note: String) from Pipeline to Experiment;
+    Failed(content: String) from Pipeline to Experiment;
+    Abort(content: String) from Experiment to Reviewer;
+  } or {
+    NotDecided(note: String) from Pipeline to Experiment;
+    Unresolved(content: String) from Pipeline to Experiment;
+    InterimResult(content: String) from Experiment to Reviewer;
+  }
+}

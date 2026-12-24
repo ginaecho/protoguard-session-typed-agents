@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller accepts messages only in one fixed sequence with a specific sender, receiver, and label at each step.",
+  "reachable_end": false,
+  "stuck_state": "If the next required sender is absent from state.roles (for example Buyer is missing initially), eligible_roles returns no sender while the protocol is not complete.",
+  "left_out": [
+    "The input must be a JSON envelope containing sender, receiver, label, and payload, and its sender and receiver must be present in the configured roles.",
+    "Payload contents are not validated by evaluate; the more specific payload wording in action_request is guidance only.",
+    "Configuration values such as max_messages, scenario, and branch_hint do not affect message acceptance."
+  ]
+}

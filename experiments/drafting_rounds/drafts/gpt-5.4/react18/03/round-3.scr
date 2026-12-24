@@ -1,0 +1,49 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyFixRequest(String) from Commander to DepSurgeon;
+    DependencyFixReport(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixReport(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixReport(String) from BatchingFixer to Commander;
+    rec TestCycle {
+        TestRunRequest(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            FinalAuditClosure(String) from Commander to Auditor;
+            FinalDepsClosure(String) from Commander to DepSurgeon;
+            FinalClassClosure(String) from Commander to ClassSurgeon;
+            FinalBatchingClosure(String) from Commander to BatchingFixer;
+            FinalTestClosure(String) from Commander to TestGuardian;
+        } or {
+            TestsFailedDeps(String) from TestGuardian to Commander;
+            FailureNoticeAudit(String) from Commander to Auditor;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependencyFixReport(String) from DepSurgeon to Commander;
+            FailureNoticeClass(String) from Commander to ClassSurgeon;
+            FailureNoticeBatching(String) from Commander to BatchingFixer;
+            continue TestCycle;
+        } or {
+            TestsFailedClass(String) from TestGuardian to Commander;
+            FailureNoticeAudit(String) from Commander to Auditor;
+            FailureNoticeDeps(String) from Commander to DepSurgeon;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassFixReport(String) from ClassSurgeon to Commander;
+            FailureNoticeBatching(String) from Commander to BatchingFixer;
+            continue TestCycle;
+        } or {
+            TestsFailedBatching(String) from TestGuardian to Commander;
+            FailureNoticeAudit(String) from Commander to Auditor;
+            FailureNoticeDeps(String) from Commander to DepSurgeon;
+            FailureNoticeClass(String) from Commander to ClassSurgeon;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingFixReport(String) from BatchingFixer to Commander;
+            continue TestCycle;
+        }
+    }
+}

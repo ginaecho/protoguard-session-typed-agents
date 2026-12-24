@@ -1,0 +1,46 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AUDIT_REPORT(String) from Auditor to Commander;
+    GO_DEP_SURGERY(String) from Commander to DepSurgeon;
+    DEP_GO_NOGO(String) from DepSurgeon to Commander;
+    GO_CLASS_SURGERY(String) from Commander to ClassSurgeon;
+
+    rec ClassStage {
+        CLASS_SURGERY_REPORT(String) from ClassSurgeon to Commander;
+        choice at Commander {
+            GO_CLASS_REVISION(String) from Commander to ClassSurgeon;
+            continue ClassStage;
+        } or {
+            GO_BATCHING(String) from Commander to BatchingFixer;
+            rec BatchingStage {
+                BATCHING_REPORT(String) from BatchingFixer to Commander;
+                choice at Commander {
+                    GO_BATCHING_REVISION(String) from Commander to BatchingFixer;
+                    continue BatchingStage;
+                } or {
+                    GO_TESTS(String) from Commander to TestGuardian;
+                    TEST_REPORT(String) from TestGuardian to Commander;
+                    choice at Commander {
+                        SIGN_OFF(String) from Commander to Auditor;
+                    } or {
+                        SIGN_OFF(String) from Commander to DepSurgeon;
+                    } or {
+                        SIGN_OFF(String) from Commander to ClassSurgeon;
+                    } or {
+                        SIGN_OFF(String) from Commander to BatchingFixer;
+                    } or {
+                        SIGN_OFF(String) from Commander to TestGuardian;
+                    } or {
+                        GO_CLASS_REVISION(String) from Commander to ClassSurgeon;
+                        continue ClassStage;
+                    } or {
+                        GO_BATCHING_REVISION(String) from Commander to BatchingFixer;
+                        continue BatchingStage;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,58 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(
+    role Commander,
+    role Auditor,
+    role DepSurgeon,
+    role ClassSurgeon,
+    role BatchingFixer,
+    role TestGuardian
+) {
+    RequestAudit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DependencyMigrationOrder(String) from Commander to DepSurgeon;
+    DependenciesFixed(String) from DepSurgeon to Commander;
+    ClassMigrationOrder(String) from Commander to ClassSurgeon;
+    ClassComponentsMigrated(String) from ClassSurgeon to Commander;
+    BatchingMigrationOrder(String) from Commander to BatchingFixer;
+    BatchingFixed(String) from BatchingFixer to Commander;
+    RunTestSuite(String) from Commander to TestGuardian;
+    rec Verification {
+        choice at TestGuardian {
+            TestsPass(String) from TestGuardian to Commander;
+            MigrationSignOff(String) from Commander to TestGuardian;
+            AuditSignOffNotice(String) from Commander to Auditor;
+            DependencySignOffNotice(String) from Commander to DepSurgeon;
+            ClassSignOffNotice(String) from Commander to ClassSurgeon;
+            BatchingSignOffNotice(String) from Commander to BatchingFixer;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependencyRepairComplete(String) from DepSurgeon to Commander;
+            DependencyRepairAuditNotice(String) from Commander to Auditor;
+            NoClassRepairRequired(String) from Commander to ClassSurgeon;
+            NoBatchingRepairRequired(String) from Commander to BatchingFixer;
+            RetestAfterDependencyRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassRepairComplete(String) from ClassSurgeon to Commander;
+            ClassRepairAuditNotice(String) from Commander to Auditor;
+            NoDependencyRepairRequired(String) from Commander to DepSurgeon;
+            NoBatchingRepairNeeded(String) from Commander to BatchingFixer;
+            RetestAfterClassRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingRepairComplete(String) from BatchingFixer to Commander;
+            BatchingRepairAuditNotice(String) from Commander to Auditor;
+            NoDependencyRepairNeeded(String) from Commander to DepSurgeon;
+            NoClassRepairNeeded(String) from Commander to ClassSurgeon;
+            RetestAfterBatchingRepair(String) from Commander to TestGuardian;
+            continue Verification;
+        }
+    }
+}

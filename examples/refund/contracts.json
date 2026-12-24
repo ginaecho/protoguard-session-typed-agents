@@ -1,0 +1,152 @@
+{
+ "Customer": {
+  "role": "Customer",
+  "protocol_name": "Refund",
+  "states": [
+   "0",
+   "1",
+   "3",
+   "5"
+  ],
+  "initial": "0",
+  "accepting": [
+   "3",
+   "5"
+  ],
+  "transitions": [
+   {
+    "source": "0",
+    "target": "1",
+    "direction": "send",
+    "label": "Request",
+    "peer": "Clerk",
+    "payload_type": "String"
+   },
+   {
+    "source": "1",
+    "target": "3",
+    "direction": "receive",
+    "label": "Refused",
+    "peer": "Clerk",
+    "payload_type": "String"
+   },
+   {
+    "source": "1",
+    "target": "5",
+    "direction": "receive",
+    "label": "Refunded",
+    "peer": "Clerk",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Clerk": {
+  "role": "Clerk",
+  "protocol_name": "Refund",
+  "states": [
+   "0",
+   "1",
+   "2",
+   "4",
+   "5",
+   "7",
+   "8"
+  ],
+  "initial": "0",
+  "accepting": [
+   "5",
+   "8"
+  ],
+  "transitions": [
+   {
+    "source": "0",
+    "target": "1",
+    "direction": "receive",
+    "label": "Request",
+    "peer": "Customer",
+    "payload_type": "String"
+   },
+   {
+    "source": "1",
+    "target": "2",
+    "direction": "send",
+    "label": "AskApproval",
+    "peer": "Approver",
+    "payload_type": "String"
+   },
+   {
+    "source": "2",
+    "target": "4",
+    "direction": "receive",
+    "label": "Approve",
+    "peer": "Approver",
+    "payload_type": "String"
+   },
+   {
+    "source": "2",
+    "target": "7",
+    "direction": "receive",
+    "label": "Reject",
+    "peer": "Approver",
+    "payload_type": "String"
+   },
+   {
+    "source": "4",
+    "target": "5",
+    "direction": "send",
+    "label": "Refunded",
+    "peer": "Customer",
+    "payload_type": "String"
+   },
+   {
+    "source": "7",
+    "target": "8",
+    "direction": "send",
+    "label": "Refused",
+    "peer": "Customer",
+    "payload_type": "String"
+   }
+  ]
+ },
+ "Approver": {
+  "role": "Approver",
+  "protocol_name": "Refund",
+  "states": [
+   "0",
+   "1",
+   "3",
+   "5"
+  ],
+  "initial": "0",
+  "accepting": [
+   "3",
+   "5"
+  ],
+  "transitions": [
+   {
+    "source": "0",
+    "target": "1",
+    "direction": "receive",
+    "label": "AskApproval",
+    "peer": "Clerk",
+    "payload_type": "String"
+   },
+   {
+    "source": "1",
+    "target": "3",
+    "direction": "send",
+    "label": "Approve",
+    "peer": "Clerk",
+    "payload_type": "String"
+   },
+   {
+    "source": "1",
+    "target": "5",
+    "direction": "send",
+    "label": "Reject",
+    "peer": "Clerk",
+    "payload_type": "String"
+   }
+  ]
+ }
+}

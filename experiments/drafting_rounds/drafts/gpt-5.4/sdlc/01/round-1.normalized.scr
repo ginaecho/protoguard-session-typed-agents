@@ -1,0 +1,69 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol ReviewWorkflow(
+	role Author,
+	role QualityReviewer,
+	role SecurityReviewer,
+	role ArchReviewer,
+	role ResponsibleAIReviewer,
+	role Merger,
+	role DevOps
+) {
+    SubmitArtifact(String) from Author to QualityReviewer;
+    SubmitArtifact(String) from Author to SecurityReviewer;
+    SubmitArtifact(String) from Author to ArchReviewer;
+    SubmitArtifact(String) from Author to ResponsibleAIReviewer;
+    SubmitArtifact(String) from Author to Merger;
+    rec ReviewRound {
+        QualityOK(String) from QualityReviewer to Merger;
+        SecurityOK(String) from SecurityReviewer to Merger;
+        ArchOK(String) from ArchReviewer to Merger;
+        ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+        choice at Merger {
+            Approve(String) from Merger to Author;
+            Release(String) from Merger to DevOps;
+            or { QualityNO(String) from QualityReviewer to Merger;
+            SecurityOK(String) from SecurityReviewer to Merger;
+            ArchOK(String) from ArchReviewer to Merger;
+            ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                OneNORevise(String) from Merger to Author;
+                ReviseArtifact(String) from Author to QualityReviewer;
+                ReviseArtifact(String) from Author to SecurityReviewer;
+                ReviseArtifact(String) from Author to ArchReviewer;
+                ReviseArtifact(String) from Author to ResponsibleAIReviewer;
+                ReviseArtifact(String) from Author to Merger;
+                continue ReviewRound;
+            } or {
+                Reject(String) from Merger to Author;
+            }
+        } or {
+            OneNORevise(String) from Merger to Author;
+            ReviseArtifact(String) from Author to QualityReviewer;
+            ReviseArtifact(String) from Author to SecurityReviewer;
+            ReviseArtifact(String) from Author to ArchReviewer;
+            ReviseArtifact(String) from Author to ResponsibleAIReviewer;
+            ReviseArtifact(String) from Author to Merger;
+            continue ReviewRound;
+        } or {
+            Reject(String) from Merger to Author;
+            or { QualityNO(String) from QualityReviewer to Merger;
+            SecurityOK(String) from SecurityReviewer to Merger;
+            ArchOK(String) from ArchReviewer to Merger;
+            ResponsibleAIOK(String) from ResponsibleAIReviewer to Merger;
+            choice at Merger {
+                OneNORevise(String) from Merger to Author;
+                ReviseArtifact(String) from Author to QualityReviewer;
+                ReviseArtifact(String) from Author to SecurityReviewer;
+                ReviseArtifact(String) from Author to ArchReviewer;
+                ReviseArtifact(String) from Author to ResponsibleAIReviewer;
+                ReviseArtifact(String) from Author to Merger;
+                continue ReviewRound;
+            } or {
+                Reject(String) from Merger to Author;
+            }
+        }
+    }
+}

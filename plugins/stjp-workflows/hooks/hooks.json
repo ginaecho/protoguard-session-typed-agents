@@ -1,0 +1,17 @@
+{
+  "description": "STJP scheduler and gate for subagents launched with an [stjp:<Role>] marker",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/stjp-hook.js\" pre" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/stjp-hook.js\" post" }]
+      }
+    ]
+  }
+}

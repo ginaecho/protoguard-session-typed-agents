@@ -1,0 +1,11 @@
+{"workflow_name":"Invoice check","rules":[{"rule":"AP must pay or reject","enforced_by":["Payment","Rejection"]}],"steps":[
+ {"loop":{"name":"Check","max":2,"steps":[
+  {"message":{"from":"Supplier","to":"AP","label":"Invoice","content":"invoice"}},
+  {"decision":{"by":"AP","branches":[
+    {"when":"invoice matches","steps":[{"message":{"from":"AP","to":"Supplier","label":"Payment","content":"p"}}]},
+    {"when":"invoice wrong","steps":[{"message":{"from":"AP","to":"Supplier","label":"Rejection","content":"r"}}]}],
+   "not_decided":[
+    {"message":{"from":"AP","to":"Auditor","label":"AuditRequest","content":"ask"}},
+    {"decision":{"by":"Auditor","not_decided":false,"branches":[
+      {"when":"supplier must resend","steps":[{"message":{"from":"Auditor","to":"Supplier","label":"Resend","content":"r"}},{"repeat":"Check"}]},
+      {"when":"cannot be settled","steps":[{"message":{"from":"Auditor","to":"AP","label":"Escalated","content":"e"}}]}]}}]}}]}}]}

@@ -1,0 +1,7 @@
+{"workflow_name":"Quote","rules":[{"rule":"after any question, the buyer must send a confirmation","enforced_by":["Confirmation"],"after":"Question"}],"steps":[
+ {"loop":{"name":"Clarify","max":2,"steps":[
+  {"message":{"from":"Supplier","to":"Buyer","label":"Quote","content":"q"}},
+  {"decision":{"by":"Buyer","branches":[
+    {"when":"quote acceptable","steps":[{"message":{"from":"Buyer","to":"Supplier","label":"Confirmation","content":"c"}}]},
+    {"when":"quote too high","steps":[{"message":{"from":"Buyer","to":"Supplier","label":"Decline","content":"d"}}]}],
+   "not_decided":[{"message":{"from":"Buyer","to":"Supplier","label":"Question","content":"?"}},{"repeat":"Clarify"}]}}]}}]}

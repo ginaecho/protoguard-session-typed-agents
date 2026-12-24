@@ -1,0 +1,128 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol CodeChangeReview(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    SubmitArtifact(String) from Author to Merger;
+    SendArtifactToQuality(String) from Merger to QualityReviewer;
+    SendArtifactToSecurity(String) from Merger to SecurityReviewer;
+    SendArtifactToArch(String) from Merger to ArchReviewer;
+    SendArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+    rec ReviewRound {
+        choice at QualityReviewer {
+            QualityOK(String) from QualityReviewer to Merger;
+            choice at SecurityReviewer {
+                SecurityOK(String) from SecurityReviewer to Merger;
+                choice at ArchReviewer {
+                    ArchOK(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK(String) from ResponsibleAIReviewer to Merger;
+                        Approve(String) from Merger to DevOps;
+                    } or {
+                        RAINO(String) from ResponsibleAIReviewer to Merger;
+                        RevisedRound(String) from Merger to Author;
+                        SubmitArtifact(String) from Author to Merger;
+                        SendArtifactToQuality(String) from Merger to QualityReviewer;
+                        SendArtifactToSecurity(String) from Merger to SecurityReviewer;
+                        SendArtifactToArch(String) from Merger to ArchReviewer;
+                        SendArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+                        continue ReviewRound;
+                    }
+                } or {
+                    ArchNO(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_A(String) from ResponsibleAIReviewer to Merger;
+                        RevisedRound(String) from Merger to Author;
+                        SubmitArtifact(String) from Author to Merger;
+                        SendArtifactToQuality(String) from Merger to QualityReviewer;
+                        SendArtifactToSecurity(String) from Merger to SecurityReviewer;
+                        SendArtifactToArch(String) from Merger to ArchReviewer;
+                        SendArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+                        continue ReviewRound;
+                    } or {
+                        RAINO_A(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    }
+                }
+            } or {
+                SecurityNO(String) from SecurityReviewer to Merger;
+                choice at ArchReviewer {
+                    ArchOK_S(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_S(String) from ResponsibleAIReviewer to Merger;
+                        RevisedRound(String) from Merger to Author;
+                        SubmitArtifact(String) from Author to Merger;
+                        SendArtifactToQuality(String) from Merger to QualityReviewer;
+                        SendArtifactToSecurity(String) from Merger to SecurityReviewer;
+                        SendArtifactToArch(String) from Merger to ArchReviewer;
+                        SendArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+                        continue ReviewRound;
+                    } or {
+                        RAINO_S(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_S(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_SA(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    } or {
+                        RAINO_SA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO(String) from Merger to Author;
+                    }
+                }
+            }
+        } or {
+            QualityNO(String) from QualityReviewer to Merger;
+            choice at SecurityReviewer {
+                SecurityOK_Q(String) from SecurityReviewer to Merger;
+                choice at ArchReviewer {
+                    ArchOK_Q(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_Q(String) from ResponsibleAIReviewer to Merger;
+                        RevisedRound(String) from Merger to Author;
+                        SubmitArtifact(String) from Author to Merger;
+                        SendArtifactToQuality(String) from Merger to QualityReviewer;
+                        SendArtifactToSecurity(String) from Merger to SecurityReviewer;
+                        SendArtifactToArch(String) from Merger to ArchReviewer;
+                        SendArtifactToRAI(String) from Merger to ResponsibleAIReviewer;
+                        continue ReviewRound;
+                    } or {
+                        RAINO_Q(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_Q(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QA(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    } or {
+                        RAINO_QA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO(String) from Merger to Author;
+                    }
+                }
+            } or {
+                SecurityNO_Q(String) from SecurityReviewer to Merger;
+                choice at ArchReviewer {
+                    ArchOK_QS(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QS(String) from ResponsibleAIReviewer to Merger;
+                        Reject(String) from Merger to Author;
+                    } or {
+                        RAINO_QS(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO(String) from Merger to Author;
+                    }
+                } or {
+                    ArchNO_QS(String) from ArchReviewer to Merger;
+                    choice at ResponsibleAIReviewer {
+                        RAIOK_QSA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNO(String) from Merger to Author;
+                    } or {
+                        RAINO_QSA(String) from ResponsibleAIReviewer to Merger;
+                        RejectManyNOPlus(String) from Merger to Author;
+                    }
+                }
+            }
+        }
+    }
+}

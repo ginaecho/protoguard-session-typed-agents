@@ -1,0 +1,16 @@
+{
+  "id": "sales-digest--ef1bef10",
+  "task": "sales digest",
+  "roles": [
+    "Analyst",
+    "SalesDB",
+    "Writer"
+  ],
+  "protocol": "SalesDigest",
+  "sha256": "8475886c112f7760639f0407bbc973aca8aa93f970bdd53c9245013697ca13f3",
+  "validated_by": "nuScr",
+  "origin": "workflow",
+  "created": "2026-10-15T16:45:26.332Z",
+  "last_used": "2026-10-15T16:45:26.332Z",
+  "uses": 0
+}

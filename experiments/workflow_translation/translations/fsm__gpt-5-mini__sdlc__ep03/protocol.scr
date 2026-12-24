@@ -1,0 +1,69 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Author, role QualityReviewer, role SecurityReviewer, role ArchReviewer, role ResponsibleAIReviewer, role Merger, role DevOps) {
+    Author ReviewRequest(String) from Author to QualityReviewer;
+    rec Round {
+        QualityReviewer Verdict(String) from QualityReviewer to Merger;
+        Author ReviewRequest(String) from Author to SecurityReviewer;
+        SecurityReviewer Verdict(String) from SecurityReviewer to Merger;
+        Author ReviewRequest(String) from Author to ArchReviewer;
+        ArchReviewer Verdict(String) from ArchReviewer to Merger;
+        Author ReviewRequest(String) from Author to ResponsibleAIReviewer;
+        ResponsibleAIReviewer Verdict(String) from ResponsibleAIReviewer to Merger;
+        choice at Merger {
+            MergerDecision(String) from Merger to Author;
+            MergerDecision(String) from Merger to QualityReviewer;
+            MergerDecision(String) from Merger to SecurityReviewer;
+            MergerDecision(String) from Merger to ArchReviewer;
+            MergerDecision(String) from Merger to ResponsibleAIReviewer;
+            MergerDecision(String) from Merger to DevOps;
+            choice at DevOps {
+                DeploymentConfirmation(String) from DevOps to Author;
+            } or {
+                DeploymentConfirmation(String) from DevOps to QualityReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to SecurityReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to ArchReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to ResponsibleAIReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to Merger;
+            } or {
+                DeploymentConfirmation(String) from DevOps to DevOps;
+            }
+        } or {
+            MergerDecision(String) from Merger to Author;
+            MergerDecision(String) from Merger to QualityReviewer;
+            MergerDecision(String) from Merger to SecurityReviewer;
+            MergerDecision(String) from Merger to ArchReviewer;
+            MergerDecision(String) from Merger to ResponsibleAIReviewer;
+            MergerDecision(String) from Merger to DevOps;
+            Author ReviewRequest(String) from Author to QualityReviewer;
+            continue Round;
+        } or {
+            MergerDecision(String) from Merger to Author;
+            MergerDecision(String) from Merger to QualityReviewer;
+            MergerDecision(String) from Merger to SecurityReviewer;
+            MergerDecision(String) from Merger to ArchReviewer;
+            MergerDecision(String) from Merger to ResponsibleAIReviewer;
+            MergerDecision(String) from Merger to DevOps;
+            choice at DevOps {
+                DeploymentConfirmation(String) from DevOps to Author;
+            } or {
+                DeploymentConfirmation(String) from DevOps to QualityReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to SecurityReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to ArchReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to ResponsibleAIReviewer;
+            } or {
+                DeploymentConfirmation(String) from DevOps to Merger;
+            } or {
+                DeploymentConfirmation(String) from DevOps to DevOps;
+            }
+        }
+    }
+}

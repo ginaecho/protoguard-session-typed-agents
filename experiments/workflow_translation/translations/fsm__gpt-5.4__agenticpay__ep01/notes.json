@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "The controller admits only the fixed eight-message sequence when all four required roles are declared.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The controller requires Buyer, Seller, Escrow, and Carrier to be declared; if any are missing, it reports a deadlock as complete before any message can be sent.",
+    "Payloads must be non-empty and satisfy per-message text checks for amount/payment, secured funds, goods/shipment, delivery or receipt evidence, and settlement completion."
+  ]
+}

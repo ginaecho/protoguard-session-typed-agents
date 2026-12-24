@@ -1,0 +1,10 @@
+# x is the payload of the message
+[Customer -> Clerk : Request]
+type: str
+require: len(x) > 10
+
+# the approver may approve only what the clerk marked as within policy
+[choice at Approver]
+when: contains(AskApproval.lower(), "within policy")
+require: Approve
+over: Reject

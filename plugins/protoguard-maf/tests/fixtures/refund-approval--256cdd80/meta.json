@@ -1,0 +1,60 @@
+{
+  "id": "refund-approval--256cdd80",
+  "task": "refund approval",
+  "roles": [
+    "Customer",
+    "SupportAgent",
+    "FinanceApprover"
+  ],
+  "protocol": "RefundApproval",
+  "sha256": "dd9d7ffdd3928da9acb57a7f10791495e39ce20a35e7c371e8cb0d15b0acb675",
+  "validated_by": "nuScr",
+  "origin": "workflow",
+  "created": "2026-10-16T07:14:25.347Z",
+  "last_used": "2026-10-16T07:14:25.418Z",
+  "uses": 1,
+  "intent": {
+    "values": [
+      "02",
+      "03",
+      "09",
+      "1",
+      "1.7",
+      "10",
+      "14",
+      "150",
+      "180",
+      "2",
+      "2026",
+      "28",
+      "3",
+      "4",
+      "4471",
+      "5",
+      "6"
+    ],
+    "rules": [
+      {
+        "text": "Under the policy, damaged goods reported within 14 days of delivery are eligible.",
+        "sentence": "Under the policy, damaged goods reported within 14 days of delivery are eligible."
+      },
+      {
+        "text": "The final answer always goes from SupportAgent to the Customer.",
+        "sentence": "The final answer always goes from SupportAgent to the Customer."
+      },
+      {
+        "text": "- \"a refund above 150 EUR must be approved by a finance approver before the customer is told the outcome\" (your prompt)",
+        "sentence": "- \"a refund above 150 EUR must be approved by a finance approver before the customer is told the outcome\" (your prompt)"
+      },
+      {
+        "text": "- \"the customer must get a final answer.\" (your prompt)",
+        "sentence": "- \"the customer must get a final answer.\" (your prompt)"
+      },
+      {
+        "text": "- \"A refund above 150 EUR must be approved by the finance approver before the customer is told the outcome.\" (return policy)",
+        "sentence": "- \"A refund above 150 EUR must be approved by the finance approver before the customer is told the outcome.\" (return policy)"
+      }
+    ]
+  },
+  "intent_tag": "56d0c3"
+}

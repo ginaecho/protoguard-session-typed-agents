@@ -1,0 +1,22 @@
+{
+ "case": "react18_migration",
+ "model": "gpt-5.6-sol",
+ "episode": 9,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       Auditor is reachable but not unavoidable from state 2"
+  },
+  {
+   "round": 2,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 2,
+ "tokens": 3522,
+ "faithful": true,
+ "coverage_missing": [],
+ "order_rules_broken": []
+}

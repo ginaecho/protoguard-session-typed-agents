@@ -1,0 +1,63 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(
+    role Commander,
+    role Auditor,
+    role DepSurgeon,
+    role ClassSurgeon,
+    role BatchingFixer,
+    role TestGuardian
+) {
+    RequestAudit(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+
+    FixDependencies(String) from Commander to DepSurgeon;
+    DependenciesFixed(String) from DepSurgeon to Commander;
+
+    MigrateClassComponents(String) from Commander to ClassSurgeon;
+    ClassComponentsMigrated(String) from ClassSurgeon to Commander;
+
+    FixBatching(String) from Commander to BatchingFixer;
+    BatchingFixed(String) from BatchingFixer to Commander;
+
+    rec Validation {
+        RunTestSuite(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            MigrationSignedOff(String) from Commander to Auditor;
+            DependencyWorkApproved(String) from Commander to DepSurgeon;
+            ClassWorkApproved(String) from Commander to ClassSurgeon;
+            BatchingWorkApproved(String) from Commander to BatchingFixer;
+            SignOffConfirmed(String) from Commander to TestGuardian;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            DependencyRegressionRecorded(String) from Commander to Auditor;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependencyRegressionFixed(String) from DepSurgeon to Commander;
+            ClassSurgeonNotified(String) from Commander to ClassSurgeon;
+            BatchingFixerNotified(String) from Commander to BatchingFixer;
+            DependencyRetestScheduled(String) from Commander to TestGuardian;
+            continue Validation;
+        } or {
+            ClassComponentRegression(String) from TestGuardian to Commander;
+            ClassRegressionRecorded(String) from Commander to Auditor;
+            DependencySurgeonNotified(String) from Commander to DepSurgeon;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassRegressionFixed(String) from ClassSurgeon to Commander;
+            BatchingFixerNotifiedOfClassRegression(String) from Commander to BatchingFixer;
+            ClassRetestScheduled(String) from Commander to TestGuardian;
+            continue Validation;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            BatchingRegressionRecorded(String) from Commander to Auditor;
+            DependencySurgeonNotifiedOfBatchingRegression(String) from Commander to DepSurgeon;
+            ClassSurgeonNotifiedOfBatchingRegression(String) from Commander to ClassSurgeon;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingRegressionFixed(String) from BatchingFixer to Commander;
+            BatchingRetestScheduled(String) from Commander to TestGuardian;
+            continue Validation;
+        }
+    }
+}

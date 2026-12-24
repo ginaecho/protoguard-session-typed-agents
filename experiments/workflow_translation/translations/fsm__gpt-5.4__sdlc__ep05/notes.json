@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller restricts accepted labels and phase transitions to this workflow, although its payload-dependent checks and configurable role set are outside the protocol.",
+  "reachable_end": false,
+  "stuck_state": "With the default empty roles list, the initial author_start_round state has no eligible sender and is not terminal.",
+  "left_out": [
+    "The configured roles list must contain the participants needed for each transition; role availability is not captured.",
+    "Payloads must be non-empty, start notices must describe readiness, verdicts must begin with OK or NO and include a factual reason, decision notices must match the verdict counts, and DevOps confirmations must describe the outcome.",
+    "The Merger's approval, revision, or rejection decision depends on counting actual NO verdicts; the protocol does not express that payload-based condition.",
+    "Exactly-once constraints and counters for starting reviewers, collecting verdicts, and notifying each participant are not enforced by the protocol itself."
+  ]
+}

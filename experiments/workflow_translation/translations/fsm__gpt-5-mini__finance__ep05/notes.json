@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller's eligibility gates serialize the required messages into an order that a Scribble protocol can describe.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload parsing, numeric constraints, and expense amount matching.",
+    "Payload prefix and content requirements for analyses, audits, approvals, and the final report.",
+    "Revenue threshold selection of HIGH versus STANDARD, and consistency of the path payloads across notifications.",
+    "Duplicate-message checks, configured role membership, and the max_messages limit."
+  ]
+}

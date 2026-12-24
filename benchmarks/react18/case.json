@@ -1,0 +1,64 @@
+{
+ "case_id": "react18_migration",
+ "title": "React 18 migration",
+ "protocol_name": "React18Migration",
+ "roles": [
+  "Commander",
+  "Auditor",
+  "DepSurgeon",
+  "ClassSurgeon",
+  "BatchingFixer",
+  "TestGuardian"
+ ],
+ "terminal_labels": [
+  "Migrated"
+ ],
+ "max_messages": 44,
+ "attempts": 1,
+ "hints": [
+  "standard"
+ ],
+ "hint_text": "this scenario is a {}-revenue case",
+ "role_descriptions": {
+  "Commander": "orchestrates the phased migration and gates each phase; re-invokes a surgeon on regression",
+  "Auditor": "audits the codebase for React 18 migration blockers first",
+  "DepSurgeon": "upgrades dependencies after the audit",
+  "ClassSurgeon": "migrates class components; re-invoked on regression",
+  "BatchingFixer": "fixes automatic-batching issues",
+  "TestGuardian": "runs tests; signs off ONLY when zero failures"
+ },
+ "goals": [
+  {
+   "id": "G1",
+   "description": "the migration is signed off (terminal reached)",
+   "predicate": "True",
+   "anchor": {
+    "sender": "TestGuardian",
+    "receiver": "Commander",
+    "label": "Migrated"
+   }
+  },
+  {
+   "id": "G2",
+   "description": "the audit completed before dependency changes",
+   "predicate": "True",
+   "anchor": {
+    "sender": "Auditor",
+    "receiver": "Commander",
+    "label": "AuditReport"
+   }
+  },
+  {
+   "id": "G3",
+   "description": "tests ran before sign-off",
+   "predicate": "True",
+   "anchor": {
+    "sender": "TestGuardian",
+    "receiver": "Commander",
+    "label": "TestResult"
+   }
+  }
+ ],
+ "conversation": true,
+ "checked_with": "Scribble"
+}

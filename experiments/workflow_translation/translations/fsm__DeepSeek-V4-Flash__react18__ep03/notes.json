@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "At several phases, the Commander can abort while another role can send its completion or test result, so the accepted sender race cannot be represented by a role-owned choice whose every branch starts with that role.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The DepSurgeon nogo payload is checked case-insensitively for the substring \"enzyme\" to decide whether the workflow terminates.",
+    "The TestGuardian failure counter terminates the workflow on the third failure and is reset when the Commander advances to tests.",
+    "The controller accepts arbitrary payload values; Scribble messages here only carry String and cannot express those payload-dependent rules."
+  ]
+}

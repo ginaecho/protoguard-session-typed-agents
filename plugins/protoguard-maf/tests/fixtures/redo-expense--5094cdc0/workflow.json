@@ -1,0 +1,66 @@
+{
+  "workflow_name": "RedoExpense",
+  "result": {
+    "from": "Finance",
+    "to": "Employee"
+  },
+  "rules": [],
+  "steps": [
+    {
+      "message": {
+        "from": "Employee",
+        "to": "Manager",
+        "label": "Expense",
+        "content": "the expense with its amount and purpose",
+        "fields": {
+          "amount": {
+            "type": "Money",
+            "source": "material"
+          }
+        },
+        "can_fail": false
+      }
+    },
+    {
+      "decision": {
+        "by": "Manager",
+        "branches": [
+          {
+            "when": "approves",
+            "steps": [
+              {
+                "message": {
+                  "from": "Manager",
+                  "to": "Finance",
+                  "label": "ManagerApproval",
+                  "content": "the approval with the amount"
+                }
+              },
+              {
+                "message": {
+                  "from": "Finance",
+                  "to": "Employee",
+                  "label": "Paid",
+                  "content": "the amount paid"
+                }
+              }
+            ]
+          },
+          {
+            "when": "declines, with the reason",
+            "steps": [
+              {
+                "message": {
+                  "from": "Manager",
+                  "to": "Employee",
+                  "label": "ManagerDecline",
+                  "content": "the decline with the reason"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "translatable": true,
+  "reason": "The eligible message sequences can be represented by ordered branches and loops, including the controller's accepted high- and standard-path notification destinations.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload validation: revenue must parse as a positive number and expense as a nonnegative number."
+  ]
+}

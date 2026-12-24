@@ -1,0 +1,197 @@
+{
+  "workflow_name": "TravelClaim",
+  "steps": [
+    {
+      "message": {
+        "from": "Traveller",
+        "to": "Coordinator",
+        "label": "Receipts",
+        "content": "the trip receipts: flight cost, hotel nightly rate and number of nights, meal costs",
+        "fields": {
+          "flight": {
+            "type": "Money",
+            "source": "material"
+          },
+          "nightly_rate": {
+            "type": "Money",
+            "source": "material"
+          },
+          "nights": {
+            "type": "Int",
+            "source": "material",
+            "conflict_check": "the number of hotel nights"
+          },
+          "meals": {
+            "type": "Money",
+            "source": "material"
+          }
+        }
+      }
+    },
+    {
+      "message": {
+        "from": "Coordinator",
+        "to": "Auditor",
+        "label": "Totals",
+        "content": "the nightly rate, the hotel total and the claim total, with the amounts they come from",
+        "fields": {
+          "nightly_rate": {
+            "type": "Money",
+            "source": "received"
+          },
+          "hotel_total": {
+            "type": "Money",
+            "source": "received"
+          },
+          "claim_total": {
+            "type": "Money",
+            "source": "received"
+          }
+        },
+        "checks": [
+          "Totals.nightly_rate == Receipts.nightly_rate",
+          "Totals.hotel_total == Receipts.nightly_rate * Receipts.nights",
+          "Totals.claim_total == Totals.hotel_total + Receipts.flight + Receipts.meals"
+        ]
+      }
+    },
+    {
+      "decision": {
+        "by": "Auditor",
+        "branches": [
+          {
+            "when": "the nightly rate is within the cap of 150 USD",
+            "if": "Totals.nightly_rate <= 150",
+            "steps": [
+              {
+                "message": {
+                  "from": "Auditor",
+                  "to": "Manager",
+                  "label": "AuditedClaim",
+                  "content": "the audited claim and its total",
+                  "fields": {
+                    "audited_total": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  },
+                  "checks": [
+                    "AuditedClaim.audited_total == Totals.claim_total"
+                  ]
+                }
+              },
+              {
+                "decision": {
+                  "by": "Manager",
+                  "branches": [
+                    {
+                      "when": "the claim is 2000 USD or less",
+                      "if": "AuditedClaim.audited_total <= 2000",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Manager",
+                            "to": "Finance",
+                            "label": "Approval",
+                            "content": "the approval with the approved total",
+                            "fields": {
+                              "approved_total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "Approval.approved_total == AuditedClaim.audited_total"
+                            ]
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Finance",
+                            "to": "Traveller",
+                            "label": "Payment",
+                            "content": "the payment notice with the amount paid",
+                            "fields": {
+                              "paid_total": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "Payment.paid_total == Approval.approved_total"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the claim is above 2000 USD",
+                      "if": "AuditedClaim.audited_total > 2000",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Manager",
+                            "to": "Traveller",
+                            "label": "Referral",
+                            "content": "the claim is above the Manager's authority, with the total"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the nightly rate is above the cap of 150 USD",
+            "if": "Totals.nightly_rate > 150",
+            "steps": [
+              {
+                "message": {
+                  "from": "Auditor",
+                  "to": "Traveller",
+                  "label": "CapExceeded",
+                  "content": "the claim is returned: the nightly rate is above the cap"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "from": "Finance",
+    "to": "Traveller"
+  },
+  "rules": [
+    {
+      "rule": "Finance pays the approved total and tells the Traveller the amount paid.",
+      "enforced_by": [
+        "Payment"
+      ],
+      "after": "Approval"
+    },
+    {
+      "rule": "The Manager approves claims of up to 2000 USD; a larger claim is referred back to the Traveller.",
+      "enforced_by": [
+        "Approval",
+        "Referral"
+      ],
+      "after": "AuditedClaim"
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "No role may invent or estimate a missing amount.",
+      "reason": "a content rule of every role; amounts are typed fields checked against the sender material or received messages"
+    }
+  ],
+  "not_outcomes": [
+    {
+      "label": "AuditedClaim",
+      "reason": "the Auditor passes a claim within the cap on to the Manager; the results are the Manager's approval or referral, the return for the cap, and the payment"
+    }
+  ]
+}

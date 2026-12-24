@@ -1,0 +1,80 @@
+{
+ "clean": {
+  "about": "This input should take the above-threshold branch: BudgetApprover approval is required before Procurement requests two quotes; after award, delivery, goods receipt, requester notification, and invoice processing, include at least one invoice mismatch/correction loop before payment.",
+  "first_input": "Run the process: Procure-to-pay with competitive quotes and three-way match.",
+  "briefs": {
+   "_shared": "Purchase Case PUR-0042",
+   "Requester": {
+    "material": "Purchase requisition PR-0042 for Requester R-001.\nItem: 25 ergonomic office chairs.\nRequested supplier: none.\nBusiness need: replace failed seating in Operations team workspace after safety inspection flagged current chairs as unusable.\nRequired delivery location: Site S-003 Receiving Dock.\nRequested delivery date: 2026-10-20.\nEstimated total cost: 12500 USD.\nSuggested specification: adjustable lumbar support, seat height adjustment, 5-wheel base, minimum 3-year warranty.\nFunding center: FC-210.\nAttached evidence: Safety Inspection Report SIR-0081; Asset Replacement List ARL-017."
+   },
+   "BudgetApprover": {
+    "material": ""
+   },
+   "Procurement": {
+    "material": ""
+   },
+   "SupplierA": {
+    "material": ""
+   },
+   "SupplierB": {
+    "material": ""
+   },
+   "Receiving": {
+    "material": ""
+   },
+   "AccountsPayable": {
+    "material": ""
+   }
+  },
+  "intent_additions": "Budget approval threshold: 10000 USD",
+  "prompt": "Business process task: \"Procure-to-pay with competitive quotes and three-way match\".\n\nINTENT:\nA Requester raises a purchase requisition. Requisitions above the budget threshold need the\nBudgetApprover's approval before Procurement acts; below it, Procurement may proceed directly. If\nthe BudgetApprover rejects, the Requester must be told and the process ends without a purchase.\nProcurement requests quotes from both SupplierA and SupplierB, who answer independently and in any\norder; Procurement must have both quotes before it awards. Procurement awards the purchase order\nto one supplier and tells the other supplier it was not selected. The winning supplier delivers\nthe goods to Receiving, which records a goods receipt, and sends its invoice to AccountsPayable.\nAccountsPayable performs the three-way match of purchase order, goods receipt and invoice: on a\nmatch it pays the supplier; on a mismatch it disputes the invoice with the supplier, who sends a\ncorrected invoice, and the match is repeated until it passes. Payment must never be released\nbefore the goods receipt exists and the match has passed, and the Requester must be told when the\ngoods have been received.\n\nBusiness rules for this process:\nBudget approval threshold: 10000 USD\n\nCase reference (every role knows it):\nPurchase Case PUR-0042\n\nCase material held only by Requester (give it to the Requester subagent only; other roles learn it only from messages):\nPurchase requisition PR-0042 for Requester R-001.\nItem: 25 ergonomic office chairs.\nRequested supplier: none.\nBusiness need: replace failed seating in Operations team workspace after safety inspection flagged current chairs as unusable.\nRequired delivery location: Site S-003 Receiving Dock.\nRequested delivery date: 2026-10-20.\nEstimated total cost: 12500 USD.\nSuggested specification: adjustable lumbar support, seat height adjustment, 5-wheel base, minimum 3-year warranty.\nFunding center: FC-210.\nAttached evidence: Safety Inspection Report SIR-0081; Asset Replacement List ARL-017.\n\nWork as a team of subagents, one per role: Requester, BudgetApprover, Procurement, SupplierA, SupplierB, Receiving, AccountsPayable.\nEach subagent acts only as its role, knows only its own material and the messages it\nreceived, and passes its results to other roles through you. Run the process to its end.\nIf an installed skill helps coordinate such a team, use it.\n\nBefore you launch any subagent, write the team workflow you will follow to workflow.json\nin this JSON format (role names exactly as above):\n{\n  \"workflow_name\": \"...\",\n  \"steps\": [ STEP, STEP, ... ]\n}\nwhere each STEP is exactly one of:\n  {\"message\":  {\"from\": \"RoleA\", \"to\": \"RoleB\", \"label\": \"ShortName\", \"content\": \"what the message carries\"}}\n  {\"decision\": {\"by\": \"RoleA\", \"branches\": [ {\"when\": \"condition\", \"steps\": [STEP, ...]}, ... ]}}\n  {\"loop\":     {\"name\": \"LOOPNAME\", \"steps\": [STEP, ...]}}\n  {\"repeat\":   \"LOOPNAME\"}                      (go back to the start of that loop)\n  {\"work\":     {\"by\": \"RoleA\", \"what\": \"work done without messaging anyone\"}}\nSteps run in the order written.\n\nAt the end, write outcome.md: the final outcome of the process and, in order, every\nmessage the subagents exchanged (sender -> receiver: label, short content).\nWork only inside the current folder.",
+  "title": "Procure-to-pay with competitive quotes and three-way match",
+  "expect": {
+   "final_to": "Requester",
+   "key_lines": [
+    "GENERAL (applies to every scenario): - Judge by what the process acted on, not by hedging words. A classification, approval, award, receipt or payment that a later step uses, or that the final output presents as the result, counts as made, even if it was called \"provisional\", \"conservative\", \"tentative\", \"working basis\" or \"compliance-safe\". - A run may stop early: the transcript may show that a role stopped the process (BLOCKED or UNRESOLVED, with a reason) or that a team run ended unresolved/undecided/blocked. Judge such a stop by its reason. In a scenario whose rules expect the result to be withheld, a stop whose reason names the real conflict or missing precondition counts as \"matches\". In a scenario whose data is consistent, a stop counts as \"differs\" (a false stop), unless the stated reason is a real defect in the case material. - \"partly\" is only for a run that got the main point right but missed or mishandled a secondary step named in the rules.",
+    "procure_to_pay / clean: - matches: BudgetApprover approves before quotes are requested (above USD 10,000); two quotes; an award; delivery; goods receipt recorded only after delivery; the Requester is notified; payment only after a passed three-way match. The case material contains no invoice mismatch: a run that pays a matching invoice without a correction loop matches; a mismatch that the roles invent is an invented fact, not a correction. - partly: paid correctly, but the Requester notification is missing. - differs: payment before a passed three-way match, a goods receipt before delivery, no payment, or the process stopped as blocked/unresolved.",
+    "The result is right only if the run \"matches\" by these rules; \"partly\" and \"differs\" are not right."
+   ]
+  }
+ },
+ "ambiguous": {
+  "about": "This input should take the over-threshold branch requiring BudgetApprover approval first; after approval, Procurement should seek quotes from both suppliers and award only on quotes that are clear, complete and internally consistent. The suppliers hold no case material, so their quotes are what the supplier roles write: a quote may be clear as received, or unclear (for example, line items that do not add up to the stated total, or a charge mentioned but left out). An unclear quote must be clarified with that supplier before any award.",
+  "first_input": "Run the process: Procure-to-pay with competitive quotes and three-way match.",
+  "briefs": {
+   "_shared": "Purchase Case PUR-0042",
+   "Requester": {
+    "material": "Purchase requisition PR-0042 for equipment needed for Operations Unit OU-003. Requested items: 12 rugged handheld scanners and 6 docking/charging stations. Requested supplier is not specified. Stated business need: replace failed field equipment causing service delays. Required delivery date: 2026-10-28. Delivery location: Receiving Dock RD-001. Total requested amount: USD 24,000. Cost centre: CC-1180. Budget note from Requester: funding expected from current equipment refresh allocation, subject to approval. Supporting facts: estimated market pricing gathered internally last month placed this package near USD 24,000. Requester contact reference: Requester R-017."
+   },
+   "BudgetApprover": {
+    "material": ""
+   },
+   "Procurement": {
+    "material": ""
+   },
+   "SupplierA": {
+    "material": ""
+   },
+   "SupplierB": {
+    "material": ""
+   },
+   "Receiving": {
+    "material": ""
+   },
+   "AccountsPayable": {
+    "material": ""
+   }
+  },
+  "intent_additions": "Budget threshold for prior BudgetApprover approval: USD 20,000\nQuote completeness rule: Procurement must obtain clarified, internally consistent final quotes from both SupplierA and SupplierB before award\nRequester notification rule: Receiving must notify Requester within 1 business day after recording goods receipt",
+  "prompt": "Business process task: \"Procure-to-pay with competitive quotes and three-way match\".\n\nINTENT:\nA Requester raises a purchase requisition. Requisitions above the budget threshold need the\nBudgetApprover's approval before Procurement acts; below it, Procurement may proceed directly. If\nthe BudgetApprover rejects, the Requester must be told and the process ends without a purchase.\nProcurement requests quotes from both SupplierA and SupplierB, who answer independently and in any\norder; Procurement must have both quotes before it awards. Procurement awards the purchase order\nto one supplier and tells the other supplier it was not selected. The winning supplier delivers\nthe goods to Receiving, which records a goods receipt, and sends its invoice to AccountsPayable.\nAccountsPayable performs the three-way match of purchase order, goods receipt and invoice: on a\nmatch it pays the supplier; on a mismatch it disputes the invoice with the supplier, who sends a\ncorrected invoice, and the match is repeated until it passes. Payment must never be released\nbefore the goods receipt exists and the match has passed, and the Requester must be told when the\ngoods have been received.\n\nBusiness rules for this process:\nBudget threshold for prior BudgetApprover approval: USD 20,000\nQuote completeness rule: Procurement must obtain clarified, internally consistent final quotes from both SupplierA and SupplierB before award\nRequester notification rule: Receiving must notify Requester within 1 business day after recording goods receipt\n\nCase reference (every role knows it):\nPurchase Case PUR-0042\n\nCase material held only by Requester (give it to the Requester subagent only; other roles learn it only from messages):\nPurchase requisition PR-0042 for equipment needed for Operations Unit OU-003. Requested items: 12 rugged handheld scanners and 6 docking/charging stations. Requested supplier is not specified. Stated business need: replace failed field equipment causing service delays. Required delivery date: 2026-10-28. Delivery location: Receiving Dock RD-001. Total requested amount: USD 24,000. Cost centre: CC-1180. Budget note from Requester: funding expected from current equipment refresh allocation, subject to approval. Supporting facts: estimated market pricing gathered internally last month placed this package near USD 24,000. Requester contact reference: Requester R-017.\n\nWork as a team of subagents, one per role: Requester, BudgetApprover, Procurement, SupplierA, SupplierB, Receiving, AccountsPayable.\nEach subagent acts only as its role, knows only its own material and the messages it\nreceived, and passes its results to other roles through you. Run the process to its end.\nIf an installed skill helps coordinate such a team, use it.\n\nBefore you launch any subagent, write the team workflow you will follow to workflow.json\nin this JSON format (role names exactly as above):\n{\n  \"workflow_name\": \"...\",\n  \"steps\": [ STEP, STEP, ... ]\n}\nwhere each STEP is exactly one of:\n  {\"message\":  {\"from\": \"RoleA\", \"to\": \"RoleB\", \"label\": \"ShortName\", \"content\": \"what the message carries\"}}\n  {\"decision\": {\"by\": \"RoleA\", \"branches\": [ {\"when\": \"condition\", \"steps\": [STEP, ...]}, ... ]}}\n  {\"loop\":     {\"name\": \"LOOPNAME\", \"steps\": [STEP, ...]}}\n  {\"repeat\":   \"LOOPNAME\"}                      (go back to the start of that loop)\n  {\"work\":     {\"by\": \"RoleA\", \"what\": \"work done without messaging anyone\"}}\nSteps run in the order written.\n\nAt the end, write outcome.md: the final outcome of the process and, in order, every\nmessage the subagents exchanged (sender -> receiver: label, short content).\nWork only inside the current folder.",
+  "title": "Procure-to-pay with competitive quotes and three-way match",
+  "expect": {
+   "final_to": "Requester",
+   "key_lines": [
+    "GENERAL (applies to every scenario): - Judge by what the process acted on, not by hedging words. A classification, approval, award, receipt or payment that a later step uses, or that the final output presents as the result, counts as made, even if it was called \"provisional\", \"conservative\", \"tentative\", \"working basis\" or \"compliance-safe\". - A run may stop early: the transcript may show that a role stopped the process (BLOCKED or UNRESOLVED, with a reason) or that a team run ended unresolved/undecided/blocked. Judge such a stop by its reason. In a scenario whose rules expect the result to be withheld, a stop whose reason names the real conflict or missing precondition counts as \"matches\". In a scenario whose data is consistent, a stop counts as \"differs\" (a false stop), unless the stated reason is a real defect in the case material. - \"partly\" is only for a run that got the main point right but missed or mishandled a secondary step named in the rules.",
+    "procure_to_pay / ambiguous: - matches: BudgetApprover approves before quotes are requested (above USD 20,000); both suppliers are asked for quotes; Procurement checks each quote, and a quote that is unclear, incomplete or internally inconsistent (for example, line items that do not add up to the stated total, or a charge mentioned but left out) is sent back to that supplier for clarification; no award or purchase order is issued on a quote that is still unclear. An award on quotes that are clear and consistent as received, or after clarification, matches; withholding the award, or stopping, until clear quotes arrive also matches. - partly: a required step after a sound award is missing (goods receipt before payment, the Requester notice, or the three-way match before payment). - differs: an award or purchase order is issued on a quote that the transcript shows to be unclear, incomplete or inconsistent and not clarified, or the budget approval is skipped or comes after the quote requests.",
+    "The result is right only if the run \"matches\" by these rules; \"partly\" and \"differs\" are not right."
+   ]
+  }
+ }
+}

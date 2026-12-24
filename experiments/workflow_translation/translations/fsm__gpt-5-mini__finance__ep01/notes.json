@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The controller constrains sends by role, label, and prerequisite state, so a valid fixed ordering with a high-or-standard branch represents its required notifications.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload checks: numeric parsing, positive revenue and nonnegative expense, matching amounts, revenue threshold and path consistency, substantive-text length, approval prefix, and required report contents.",
+    "The controller accepts an optional standard-path no_audit_ack, but it is not required and is omitted.",
+    "Declared-role membership depends on runtime configuration; the protocol lists all six roles named by the controller."
+  ]
+}

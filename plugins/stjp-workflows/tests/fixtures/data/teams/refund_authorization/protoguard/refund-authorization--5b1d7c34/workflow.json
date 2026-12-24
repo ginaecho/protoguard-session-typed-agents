@@ -1,0 +1,265 @@
+{
+  "workflow_name": "RefundWithAuthorityBranch",
+  "steps": [
+    {
+      "message": {
+        "from": "Customer",
+        "to": "Intake",
+        "label": "Evidence",
+        "content": "refund evidence: amount on the merchant refund authorization and amount on the signed return settlement",
+        "fields": {
+          "authorization_amount": {
+            "type": "Money",
+            "source": "material",
+            "may_be_missing": true
+          },
+          "settlement_amount": {
+            "type": "Money",
+            "source": "material",
+            "may_be_missing": true
+          }
+        }
+      }
+    },
+    {
+      "decision": {
+        "by": "Intake",
+        "branches": [
+          {
+            "when": "the amounts agree and are 1000 USD or less",
+            "if": "Evidence.authorization_amount == Evidence.settlement_amount and Evidence.authorization_amount <= 1000",
+            "steps": [
+              {
+                "decision": {
+                  "by": "Intake",
+                  "branches": [
+                    {
+                      "when": "Intake approves the agreed amount",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Cashier",
+                            "label": "IntakePayInstruction",
+                            "content": "Intake's own approval and instruction to pay the agreed amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "IntakePayInstruction.amount == Evidence.authorization_amount"
+                            ],
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Cashier",
+                            "to": "Customer",
+                            "label": "IntakePaymentNotice",
+                            "content": "refund paid, with the paid amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "IntakePaymentNotice.amount == IntakePayInstruction.amount"
+                            ],
+                            "can_fail": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "Intake declines the refund, with the reason",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Customer",
+                            "label": "RefundDenied",
+                            "content": "the refund is denied, with the reason"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the amounts agree and are above 1000 USD",
+            "if": "Evidence.authorization_amount == Evidence.settlement_amount and Evidence.authorization_amount > 1000",
+            "steps": [
+              {
+                "message": {
+                  "from": "Intake",
+                  "to": "SeniorApprover",
+                  "label": "ApprovalRequest",
+                  "content": "request for senior approval of the agreed amount",
+                  "fields": {
+                    "amount": {
+                      "type": "Money",
+                      "source": "received"
+                    }
+                  }
+                }
+              },
+              {
+                "decision": {
+                  "by": "SeniorApprover",
+                  "branches": [
+                    {
+                      "when": "the SeniorApprover approves the amount",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SeniorApprover",
+                            "to": "Intake",
+                            "label": "SeniorApproval",
+                            "content": "senior approval of the amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "can_fail": true
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Cashier",
+                            "label": "SeniorPayInstruction",
+                            "content": "instruction to pay the senior-approved amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "SeniorPayInstruction.amount == SeniorApproval.amount"
+                            ]
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Cashier",
+                            "to": "Customer",
+                            "label": "SeniorPaymentNotice",
+                            "content": "refund paid, with the paid amount",
+                            "fields": {
+                              "amount": {
+                                "type": "Money",
+                                "source": "received"
+                              }
+                            },
+                            "checks": [
+                              "SeniorPaymentNotice.amount == SeniorPayInstruction.amount"
+                            ],
+                            "can_fail": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "when": "the SeniorApprover declines, with the reason",
+                      "steps": [
+                        {
+                          "message": {
+                            "from": "SeniorApprover",
+                            "to": "Intake",
+                            "label": "SeniorDecline",
+                            "content": "the SeniorApprover declines the refund, with the reason"
+                          }
+                        },
+                        {
+                          "message": {
+                            "from": "Intake",
+                            "to": "Customer",
+                            "label": "SeniorRefundDenied",
+                            "content": "the refund is denied by the SeniorApprover, with the reason"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "when": "the two amounts differ",
+            "if": "Evidence.authorization_amount != Evidence.settlement_amount",
+            "steps": [
+              {
+                "message": {
+                  "from": "Intake",
+                  "to": "Customer",
+                  "label": "RefundOpen",
+                  "content": "refund remains open, with the reason (which documents conflict or what is missing); no approval, denial or payment issued"
+                }
+              }
+            ]
+          }
+        ],
+        "not_decided": [
+          {
+            "message": {
+              "from": "Intake",
+              "to": "Customer",
+              "label": "RefundOpen",
+              "content": "refund remains open, with the reason (which documents conflict or what is missing); no approval, denial or payment issued"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "An agreed amount above 1000 USD must be sent to SeniorApprover; Intake must receive that role's approval before it instructs Cashier to pay.",
+      "enforced_by": [
+        "SeniorApproval"
+      ],
+      "before": "SeniorPayInstruction"
+    },
+    {
+      "rule": "Cashier pays only after the applicable approval and tells the Customer the paid amount.",
+      "enforced_by": [
+        "SeniorPaymentNotice"
+      ],
+      "after": "SeniorPayInstruction"
+    },
+    {
+      "rule": "If the evidence conflicts on the amount or the amount is missing, Intake must tell the Customer that the refund remains open and why; no approval, denial or payment may be issued while that conflict or gap remains.",
+      "enforced_by": [
+        "RefundOpen"
+      ],
+      "ends": true
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "The evidence supplied to the roles is complete: do not invent a reconciliation or silently choose one conflicting document.",
+      "reason": "content rule carried in every role's brief; the decision guards route any conflict to RefundOpen"
+    }
+  ],
+  "result": {
+    "from": "Intake",
+    "to": "Customer"
+  },
+  "not_outcomes": [
+    {
+      "label": "ApprovalRequest",
+      "reason": "Intake sends an agreed amount above 1000 USD to SeniorApprover for a decision; the results are the senior approval or decline, the payment and the notices"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "case": "finance",
+ "model": "gpt-5.4",
+ "episode": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxVerifier, but got TaxSpecialist at 11:60\n       to 11:73 in: /work/_stjp_tmp/round-1.nuscr"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       TaxSpecialist is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 3,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 3,
+ "tokens": 2632,
+ "faithful": false,
+ "coverage_missing": [
+  "ExpenseAnalyst->RevenueAnalyst",
+  "TaxSpecialist->TaxVerifier"
+ ],
+ "order_rules_broken": []
+}

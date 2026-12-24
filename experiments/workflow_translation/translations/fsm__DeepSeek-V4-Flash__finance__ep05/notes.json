@@ -1,0 +1,12 @@
+{
+  "translatable": true,
+  "reason": "The controller enforces a state-dependent message order that can be represented as a global protocol, while its data-dependent details cannot.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload rules, including parsing revenue as a float, the 50000 threshold, and the fallback to the standard path.",
+    "The path-announcement counter counts any three accepted revenue_path messages, even repeated destinations; the protocol serializes three messages but cannot enforce the counter semantics.",
+    "evaluate can accept further revenue_path messages after announcement, and audit_request is accepted for a high path but is not required before an audit_report or completion; these non-required messages are omitted.",
+    "The controller's state flags, duplicate-send checks, and role-eligibility rules are not payload-level protocol constraints."
+  ]
+}

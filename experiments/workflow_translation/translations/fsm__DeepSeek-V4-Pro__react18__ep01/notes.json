@@ -1,0 +1,11 @@
+{
+  "translatable": true,
+  "reason": "The accepted-message sequence is role-ordered and can be represented with choices and recursion, although payload-dependent branches and rejection effects cannot be encoded.",
+  "reachable_end": false,
+  "stuck_state": "After TestGuardian reports zero failures, tests_pass is true but signed_off is false; Commander is the only eligible role, yet sign_off cannot be accepted because Commander cannot message itself and other recipients route it as an invalid task.",
+  "left_out": [
+    "Payload checks and outcome predicates: audit keyword evidence, dependency GO/NO-GO parsing, class-surgery and batching success heuristics, and test-failure extraction/count.",
+    "The controller's phase flags, next-phase index, duplicate-report checks, and state changes caused by rejected reports.",
+    "sign_off is never accepted: sending it to Commander is rejected as a self-send, while sending it to another role is rejected as a task label."
+  ]
+}

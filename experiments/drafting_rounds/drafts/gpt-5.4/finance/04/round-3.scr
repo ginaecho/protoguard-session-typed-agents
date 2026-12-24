@@ -1,0 +1,25 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol QuarterlyFinanceReport(role Fetcher, role RevenueAnalyst, role ExpenseAnalyst, role Writer, role TaxVerifier, role TaxSpecialist) {
+    RevenueData(String) from Fetcher to RevenueAnalyst;
+    ExpenseData(String) from Fetcher to ExpenseAnalyst;
+    TaxSpecialistAvailability(String) from TaxSpecialist to RevenueAnalyst;
+    choice at RevenueAnalyst {
+        StandardRevenueAnalysis(String) from RevenueAnalyst to TaxVerifier;
+        RevenueApproval(String) from TaxVerifier to RevenueAnalyst;
+        ApprovedRevenueAnalysis(String) from RevenueAnalyst to Writer;
+        ExpenseAnalysis(String) from ExpenseAnalyst to Writer;
+        FinalQuarterlyReport(String) from Writer to Fetcher;
+    } or {
+        HighRevenueAnalysis(String) from RevenueAnalyst to TaxVerifier;
+        TaxSpecialistAuditRequest(String) from RevenueAnalyst to TaxSpecialist;
+        TaxSpecialistAuditResult(String) from TaxSpecialist to RevenueAnalyst;
+        AuditedRevenueAnalysis(String) from RevenueAnalyst to TaxVerifier;
+        RevenueApproval(String) from TaxVerifier to RevenueAnalyst;
+        ApprovedRevenueAnalysis(String) from RevenueAnalyst to Writer;
+        ExpenseAnalysis(String) from ExpenseAnalyst to Writer;
+        FinalQuarterlyReport(String) from Writer to Fetcher;
+    }
+}

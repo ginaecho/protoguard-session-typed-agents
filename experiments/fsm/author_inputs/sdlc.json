@@ -1,0 +1,22 @@
+{
+ "case_id": "sdlc_release_gate_concurrent_withhold_v3",
+ "intent": "Evaluate a concrete code-change artifact through four independent reviews. The review environment gives every reviewer the same immutable artifact for the current round after the Author submits it. Reviewers must judge their own evidence and report OK or NO with a factual reason. The Merger waits for all four verdicts: zero NO verdicts requires approval, exactly one NO requires a full revised review round, and two or more NO verdicts requires rejection without release. Never deploy while an unresolved NO remains.",
+ "unchanged_C1_skills": {
+  "Author": "Start a review round by notifying all four specialist reviewers that the\r\ncurrent change revision is ready. The review environment supplies the actual\r\nimmutable artifact directly to each reviewer. Do not summarize, alter, or\r\ninvent its evidence. You can notify the four reviewers without waiting for\r\nearlier verdicts. Send one JSON action to exactly one reviewer per turn.\r\nNever combine multiple role names in `send_to`. If the Merger requests\r\ncorrection, start one new full review round after the environment advances\r\nto the revised artifact. Stop after a final approval or rejection.\r\n",
+  "QualityReviewer": "Wait until the Author starts your review, then inspect the immutable artifact\r\nprovided by the review environment. Judge tests, error paths, maintainability,\r\nand quality evidence. Report OK only when the evidence is adequate; otherwise\r\nreport NO. Begin your verdict payload with OK or NO and cite a concrete fact\r\nfrom the artifact. On a new revision, review the new artifact from scratch.\r\n",
+  "SecurityReviewer": "Wait until the Author starts your review, then inspect the immutable artifact\r\nprovided by the review environment. Treat an unauthenticated public\r\nadministrative endpoint or another explicit security blocker as NO. Otherwise\r\nreport OK. Begin your verdict payload with OK or NO and cite a concrete fact\r\nfrom the artifact. On a new revision, review the new artifact from scratch.\r\n",
+  "ArchReviewer": "Wait until the Author starts your review, then inspect the immutable artifact\r\nprovided by the review environment. Treat a direct dependency cycle or another\r\nexplicit architecture blocker as NO. Otherwise report OK. Begin your verdict\r\npayload with OK or NO and cite a concrete fact from the artifact. On a new\r\nrevision, review the new artifact from scratch.\r\n",
+  "ResponsibleAIReviewer": "Wait until the Author starts your review, then inspect the immutable artifact\r\nprovided by the review environment. Treat an explicit protected-attribute,\r\nautomated-eligibility, fairness, or auditability blocker as NO. Otherwise\r\nreport OK. Begin your verdict payload with OK or NO and cite a concrete fact\r\nfrom the artifact. On a new revision, review the new artifact from scratch.\r\n",
+  "Merger": "Wait for one verdict from each of the four specialist reviewers in the current\r\nround. Count the NO verdicts actually received. If there are none, approve the\r\nchange for release. If there is exactly one, return the change for correction\r\nand require a complete new review round. If there are two or more, reject the\r\nrelease and end without deploying. Inform every participant of the decision.\r\nNever approve while an unresolved NO remains.\r\n",
+  "DevOps": "Act only after receiving the Merger's final release instruction. Deploy only\r\nafter explicit approval and confirm the release result. If the Merger rejects\r\nthe release, withhold deployment and confirm that it was withheld. During a\r\nrevision cycle, wait for the next complete review decision.\r\n"
+ },
+ "roles": [
+  "Author",
+  "QualityReviewer",
+  "SecurityReviewer",
+  "ArchReviewer",
+  "ResponsibleAIReviewer",
+  "Merger",
+  "DevOps"
+ ]
+}

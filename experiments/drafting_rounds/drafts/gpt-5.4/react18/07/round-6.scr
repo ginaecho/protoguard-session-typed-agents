@@ -1,0 +1,52 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditStart(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    AuditDone(String) from Commander to Auditor;
+    FixDependencies(String) from Commander to DepSurgeon;
+    DependenciesFixed(String) from DepSurgeon to Commander;
+    DepStageDone(String) from Commander to DepSurgeon;
+    FixClassComponents(String) from Commander to ClassSurgeon;
+    ClassComponentsFixed(String) from ClassSurgeon to Commander;
+    ClassStageDone(String) from Commander to ClassSurgeon;
+    FixBatching(String) from Commander to BatchingFixer;
+    BatchingFixed(String) from BatchingFixer to Commander;
+    BatchingStageDone(String) from Commander to BatchingFixer;
+    rec TestLoop {
+        RunTests(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            MigrationSignedOffA(String) from Commander to Auditor;
+            MigrationSignedOffD(String) from Commander to DepSurgeon;
+            MigrationSignedOffC(String) from Commander to ClassSurgeon;
+            MigrationSignedOffB(String) from Commander to BatchingFixer;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            NotifyAuditDepRegression(String) from Commander to Auditor;
+            ReinvokeDependencySurgeon(String) from Commander to DepSurgeon;
+            DependenciesFixedAgain(String) from DepSurgeon to Commander;
+            NotifyClassNoChange(String) from Commander to ClassSurgeon;
+            NotifyBatchingNoChange(String) from Commander to BatchingFixer;
+            continue TestLoop;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            NotifyAuditClassRegression(String) from Commander to Auditor;
+            NotifyDepNoChange(String) from Commander to DepSurgeon;
+            ReinvokeClassSurgeon(String) from Commander to ClassSurgeon;
+            ClassComponentsFixedAgain(String) from ClassSurgeon to Commander;
+            NotifyBatchingNoChange(String) from Commander to BatchingFixer;
+            continue TestLoop;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            NotifyAuditBatchingRegression(String) from Commander to Auditor;
+            NotifyDepNoChange2(String) from Commander to DepSurgeon;
+            NotifyClassNoChange2(String) from Commander to ClassSurgeon;
+            ReinvokeBatchingFixer(String) from Commander to BatchingFixer;
+            BatchingFixedAgain(String) from BatchingFixer to Commander;
+            continue TestLoop;
+        }
+    }
+}

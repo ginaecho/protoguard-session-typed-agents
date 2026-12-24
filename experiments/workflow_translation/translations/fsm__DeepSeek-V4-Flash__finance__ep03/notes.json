@@ -1,0 +1,14 @@
+{
+  "translatable": true,
+  "reason": "The controller admits a role- and phase-ordered sequence of labeled messages that can be represented as a global protocol.",
+  "reachable_end": false,
+  "stuck_state": "On the standard path, after RevenueAnalyst has notified both TaxVerifier and TaxSpecialist, TaxVerifier's approval is rejected until no_audit_needed arrives, but TaxSpecialist is never eligible to send that acknowledgment.",
+  "left_out": [
+    "Payload validation: positive revenue, nonnegative expenses, nonempty analyses and reports, and approval text starting with Approved or Verified.",
+    "Path payloads must agree with the revenue threshold: above 50000 selects high, while 50000 or below selects standard.",
+    "Message counters and phase/flag guards prevent duplicate or premature messages.",
+    "Fetcher can send the two amounts in either order, and ExpenseAnalyst can deliver its Writer analysis at different points; the protocol fixes one order.",
+    "RevenueAnalyst's two tax-path notifications can arrive in either order; the protocol fixes their order.",
+    "TaxSpecialist's no_audit_needed message is accepted by evaluate for the standard path but TaxSpecialist is not made eligible to send it."
+  ]
+}

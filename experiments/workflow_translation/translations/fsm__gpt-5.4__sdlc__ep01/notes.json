@@ -1,0 +1,13 @@
+{
+  "translatable": true,
+  "reason": "With all named roles present, its staged review, decision, notification, and revision-round flow can be represented as a global protocol.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The controller permits the four Author starts, four reviewer verdicts, and six Merger notifications in different orders; the protocol fixes one order.",
+    "It accepts any non-empty label for Author starts and any label for reviewer verdicts, while checking the decision and DevOps label sets.",
+    "evaluate checks that payloads are text and reviewer payloads begin with OK or NO; the stricter Author, reviewer-evidence, and decision-payload instructions in action_request are not enforced.",
+    "Merger's approve, revise, or reject decision depends on the count of NO verdicts (zero, one, or at least two).",
+    "The controller checks role membership, per-round duplicate recipients and verdicts, and recipient eligibility; it does not use max_messages."
+  ]
+}

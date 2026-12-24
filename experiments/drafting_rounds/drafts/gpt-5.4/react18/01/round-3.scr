@@ -1,0 +1,48 @@
+module workflow;
+
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol React18Migration(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+    AuditRequest(String) from Commander to Auditor;
+    AuditReport(String) from Auditor to Commander;
+    DepFixRequest(String) from Commander to DepSurgeon;
+    DepFixDone(String) from DepSurgeon to Commander;
+    ClassFixRequest(String) from Commander to ClassSurgeon;
+    ClassFixDone(String) from ClassSurgeon to Commander;
+    BatchingFixRequest(String) from Commander to BatchingFixer;
+    BatchingFixDone(String) from BatchingFixer to Commander;
+    rec TestCycle {
+        RunTests(String) from Commander to TestGuardian;
+        choice at TestGuardian {
+            TestsPassed(String) from TestGuardian to Commander;
+            FinalizeAudit(String) from Commander to Auditor;
+            DepStable(String) from Commander to DepSurgeon;
+            ClassStable(String) from Commander to ClassSurgeon;
+            BatchingStable(String) from Commander to BatchingFixer;
+        } or {
+            DependencyRegression(String) from TestGuardian to Commander;
+            ReinvokeDep(String) from Commander to DepSurgeon;
+            DepRepaired(String) from DepSurgeon to Commander;
+            AuditCheckpointDep(String) from Commander to Auditor;
+            NotifyClassStableAfterDep(String) from Commander to ClassSurgeon;
+            NotifyBatchingStableAfterDep(String) from Commander to BatchingFixer;
+            continue TestCycle;
+        } or {
+            ClassRegression(String) from TestGuardian to Commander;
+            NotifyDepStableAfterClass(String) from Commander to DepSurgeon;
+            ReinvokeClass(String) from Commander to ClassSurgeon;
+            ClassRepaired(String) from ClassSurgeon to Commander;
+            AuditCheckpointClass(String) from Commander to Auditor;
+            NotifyBatchingStableAfterClass(String) from Commander to BatchingFixer;
+            continue TestCycle;
+        } or {
+            BatchingRegression(String) from TestGuardian to Commander;
+            NotifyDepStableAfterBatch(String) from Commander to DepSurgeon;
+            NotifyClassStableAfterBatch(String) from Commander to ClassSurgeon;
+            ReinvokeBatching(String) from Commander to BatchingFixer;
+            BatchingRepaired(String) from BatchingFixer to Commander;
+            AuditCheckpointBatching(String) from Commander to Auditor;
+            continue TestCycle;
+        }
+    }
+}

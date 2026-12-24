@@ -1,0 +1,62 @@
+module workflow;
+data <java> "java.lang.String" from "rt.jar" as String;
+
+global protocol Workflow(role Commander, role Auditor, role DepSurgeon, role ClassSurgeon, role BatchingFixer, role TestGuardian) {
+  rec Audit {
+    choice at Commander {
+      audit_request(String) from Commander to Auditor;
+      continue Audit;
+    } or {
+      audit_request(String) from Commander to Auditor;
+      rec Dependencies {
+        choice at Commander {
+          deps_request(String) from Commander to DepSurgeon;
+          continue Dependencies;
+        } or {
+          deps_request(String) from Commander to DepSurgeon;
+          rec ClassSurgery {
+            choice at Commander {
+              class_surgery_request(String) from Commander to ClassSurgeon;
+              continue ClassSurgery;
+            } or {
+              class_surgery_request(String) from Commander to ClassSurgeon;
+              rec Batching {
+                choice at Commander {
+                  batching_request(String) from Commander to BatchingFixer;
+                  continue Batching;
+                } or {
+                  batching_request(String) from Commander to BatchingFixer;
+                  rec Tests {
+                    choice at Commander {
+                      test_request(String) from Commander to TestGuardian;
+                      continue Tests;
+                    } or {
+                      test_request(String) from Commander to TestGuardian;
+                      continue Batching;
+                    } or {
+                      test_request(String) from Commander to TestGuardian;
+                      continue ClassSurgery;
+                    } or {
+                      test_request(String) from Commander to TestGuardian;
+                      rec FinalValidation {
+                        choice at Commander {
+                          signoff(String) from Commander to TestGuardian;
+                          continue FinalValidation;
+                        } or {
+                          signoff(String) from Commander to TestGuardian;
+                          continue ClassSurgery;
+                        } or {
+                          signoff(String) from Commander to TestGuardian;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

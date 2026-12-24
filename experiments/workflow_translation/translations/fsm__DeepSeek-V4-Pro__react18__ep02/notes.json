@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The evaluator accepts a dependency no-go report even after a go report, while the commander may already start class surgery, so the competing next senders cannot be represented by a role-owned Scribble choice.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "evaluate accepts duplicate completion reports after eligible_roles has removed the completed worker",
+    "DepSurgeon can report dep_surgeon_no_go after dep_surgeon_go and reset the phase to audit",
+    "re-invocation counters and their limit of three",
+    "payload contents are not validated"
+  ]
+}

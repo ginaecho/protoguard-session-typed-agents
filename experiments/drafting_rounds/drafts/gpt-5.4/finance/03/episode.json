@@ -1,0 +1,49 @@
+{
+ "case": "finance",
+ "model": "gpt-5.4",
+ "episode": 3,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxSpecialist, but got TaxVerifier at 11:64\n       to 11:75 in: /work/_stjp_tmp/round-1.nuscr"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxSpecialist, but got TaxVerifier at 11:64\n       to 11:75 in: /work/_stjp_tmp/round-2.nuscr"
+  },
+  {
+   "round": 3,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxSpecialist, but got TaxVerifier at 12:64\n       to 12:75 in: /work/_stjp_tmp/round-3.nuscr"
+  },
+  {
+   "round": 4,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxSpecialist, but got TaxVerifier at 12:64\n       to 12:75 in: /work/_stjp_tmp/round-4.nuscr"
+  },
+  {
+   "round": 5,
+   "accepted": false,
+   "nuscr_message": "check: User error: Expecting role TaxSpecialist, but got TaxVerifier at 12:64\n       to 12:75 in: /work/_stjp_tmp/round-5.nuscr"
+  },
+  {
+   "round": 6,
+   "accepted": true,
+   "nuscr_message": ""
+  }
+ ],
+ "valid_at_round": 6,
+ "tokens": 7315,
+ "faithful": false,
+ "coverage_missing": [
+  "ExpenseAnalyst->RevenueAnalyst",
+  "RevenueAnalyst->TaxVerifier",
+  "RevenueAnalyst->Writer",
+  "TaxVerifier->RevenueAnalyst"
+ ],
+ "order_rules_broken": [
+  "S2"
+ ]
+}

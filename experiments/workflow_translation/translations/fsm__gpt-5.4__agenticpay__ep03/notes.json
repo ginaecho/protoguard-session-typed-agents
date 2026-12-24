@@ -1,0 +1,10 @@
+{
+  "translatable": true,
+  "reason": "With all four required roles configured, each accepted message forces the next step in the eight-message chain to the controller's finished state.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Payload text must satisfy label-specific keyword and amount checks.",
+    "The configured role list must contain Buyer, Seller, Escrow, and Carrier; otherwise the controller rejects messages and reports a terminal deadlock."
+  ]
+}

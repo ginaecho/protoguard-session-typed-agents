@@ -1,0 +1,50 @@
+{
+ "case": "sdlc_release_gate_concurrent_withhold_v3",
+ "model": "gpt-5.4",
+ "episode": 8,
+ "rounds": [
+  {
+   "round": 1,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 2,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       DevOps is reachable but not unavoidable from state 0"
+  },
+  {
+   "round": 3,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       ArchReviewer is reachable but not unavoidable from state 13"
+  },
+  {
+   "round": 4,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 6"
+  },
+  {
+   "round": 5,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 6,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 7,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 7"
+  },
+  {
+   "round": 8,
+   "accepted": false,
+   "nuscr_message": "check: User error: Balance check failed: global type is not balanced: role\n       QualityReviewer is reachable but not unavoidable from state 8"
+  }
+ ],
+ "valid_at_round": null,
+ "tokens": 52751,
+ "faithful": null
+}
