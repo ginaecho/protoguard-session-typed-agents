@@ -37,15 +37,8 @@ Then start your assistant with the plugin:
 claude --plugin-dir ./plugins/stjp-workflows
 ```
 
-Or install it permanently. For Copilot, write `copilot` in place of `claude`:
-
-```bash
-claude plugin marketplace add ginaecho/protoguard-session-typed-agents
-```
-
-```bash
-claude plugin install stjp-workflows@protoguard
-```
+For GitHub Copilot CLI, write `copilot` in place of `claude`. The plugin is loaded for that session, so
+use the same command each time.
 
 ## Use it
 
