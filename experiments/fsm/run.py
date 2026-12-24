@@ -2,6 +2,8 @@
 
     python experiments/fsm/run.py replay
         offline: send the recorded messages through the shipped controllers again
+    python experiments/fsm/run.py reviews
+        offline: how many controllers meet eight obligations of a correct coordinator (a review of the source by an LLM)
     python experiments/fsm/run.py run --benchmark finance --model gpt-5.4 --controller experiments/fsm/controllers/gpt-5.4/finance/ep01.py
         run one trial with a model (see the main README for the API settings)
     python experiments/fsm/run.py write --benchmark finance --model gpt-5.4 --out my_controller.py
@@ -173,6 +175,20 @@ def replay() -> int:
     return int(good != total)
 
 
+def reviews() -> int:
+    """Count the recorded source reviews of the 80 controllers."""
+    checklist = json.loads((HERE / "controller_checklist.json").read_text(encoding="utf-8"))["obligations"]
+    with gzip.open(HERE / "traces" / "controller_reviews.jsonl.gz", "rt", encoding="utf-8") as file:
+        found = [json.loads(json.loads(line)["files"]["review.json"]) for line in file]
+    print(f"{'':<6}{'pass':>6}{'fail':>6}{'other':>7}  obligation")
+    for key, text in checklist.items():
+        verdicts = [r["decisions"][key] for r in found]
+        print(f"{key:<6}{verdicts.count('pass'):>6}{verdicts.count('fail'):>6}"
+              f"{len(verdicts) - verdicts.count('pass') - verdicts.count('fail'):>7}  {text}")
+    print(f"{sum(r['passes_all'] for r in found)} of {len(found)} controllers meet all eight obligations.")
+    return 0
+
+
 def write_controller(benchmark: str, model: str, out: Path) -> int:
     """Up to eight drafts. The model sees only syntax and interface errors, never a grade."""
     case = Case.load(benchmark)
@@ -205,6 +221,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("replay")
+    commands.add_parser("reviews")
     for name in ("run", "write"):
         p = commands.add_parser(name)
         p.add_argument("--benchmark", required=True, choices=["finance", "agenticpay", "react18", "sdlc"])
@@ -218,6 +235,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "replay":
         return replay()
+    if args.command == "reviews":
+        return reviews()
     if args.command == "write":
         return write_controller(args.benchmark, args.model, args.out)
     result = run_trial(Case.load(args.benchmark), args.controller.resolve(), ChatModel(args.model, conversation=True),

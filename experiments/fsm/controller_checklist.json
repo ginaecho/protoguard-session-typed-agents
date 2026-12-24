@@ -1,0 +1,13 @@
+{
+ "about": "Eight obligations of a correct coordinator. An LLM (GPT-5.4) read the source of each of the 80 C1-FSM controllers three times, without the author's name, the cost or any run result. An obligation passes or fails when two of the three opinions agree; otherwise it is not assessable. A controller meets the checklist when no obligation fails or is not assessable. This is a reading of the source by a model, not a proof.",
+ "obligations": {
+  "C01": "Required senders are eligible only on permitted reachable paths.",
+  "C02": "Awaited messages have reachable matching producers and peers.",
+  "C03": "Fan-in uses distinct required evidence for the active branch and revision.",
+  "C04": "No closed nonterminal wait cycle under cooperative valid responses.",
+  "C05": "Required branches and information for affected roles are available.",
+  "C06": "Value and policy guards implement the stated predicates and boundaries.",
+  "C07": "Completion requires all terminal obligations; a deadlock is not business completion.",
+  "C08": "Applicable stale and duplicate operations cannot supply new evidence."
+ }
+}

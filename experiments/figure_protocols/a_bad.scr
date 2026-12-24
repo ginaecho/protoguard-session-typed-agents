@@ -1,0 +1,11 @@
+module a_bad;
+
+global protocol Migration(role Commander, role ClassSurgeon, role TestGuardian) {
+    choice at Commander {
+        Rework() from Commander to ClassSurgeon;
+    } or {
+        SignOff() from Commander to TestGuardian;
+    }
+    Reworked() from ClassSurgeon to Commander;
+    Migrated() from TestGuardian to Commander;
+}

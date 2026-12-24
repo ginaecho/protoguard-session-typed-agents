@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller forwards any truthy label and destination from the currently scheduled role, so its accepted messages have no finite protocol label set.",
+  "reachable_end": false,
+  "stuck_state": "When io.roles is empty, role_order is empty and turn_node returns without asking any role or setting done.",
+  "left_out": [
+    "The round-robin next_index and per-role attempts counter.",
+    "parse_error, WAIT, and missing-label or missing-destination handling.",
+    "Whether io.deliver accepts an action and the payload it carries.",
+    "Completion depends only on the label SettlementComplete, regardless of sender or destination."
+  ]
+}

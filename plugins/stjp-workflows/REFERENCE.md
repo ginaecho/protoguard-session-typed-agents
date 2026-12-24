@@ -2,6 +2,20 @@
 
 How the plugin works in detail. Start with the [README](README.md).
 
+## Contents
+
+- [What a role reads](#what-a-role-reads)
+- [Tools and processes as roles](#tools-and-processes-as-roles)
+  - [Linking a role to a real tool or process](#linking-a-role-to-a-real-tool-or-process)
+  - [Live connections](#live-connections)
+- [How a run looks](#how-a-run-looks)
+  - [The gate, the retries and where a run goes back to](#the-gate-the-retries-and-where-a-run-goes-back-to)
+- [The intent check (`--intent`)](#the-intent-check---intent)
+- [Typed facts (fields, sources, conditions, conflict check)](#typed-facts-fields-sources-conditions-conflict-check)
+- [Validate the interaction of existing code (any language)](#validate-the-interaction-of-existing-code-any-language)
+- [A result is final](#a-result-is-final)
+- [Optional: the confidence gate](#optional-the-confidence-gate)
+
 ## What a role reads
 
 A role is called only when the scheduler says it may send. Each call carries two texts, and nothing

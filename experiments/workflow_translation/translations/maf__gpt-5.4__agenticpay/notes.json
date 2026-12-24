@@ -1,0 +1,13 @@
+{
+  "translatable": false,
+  "reason": "The controller allows an unbounded set of delivered labels and does not require the message sender to match the role whose turn it is, so no finite Scribble protocol describes its accepted traces.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "Turn selection cycles through Seller, Carrier, Buyer, and Escrow, but a turn may produce no delivered message.",
+    "Delivery requires no parse error, a truthy send_to value, a label other than WAIT, and a successful io.deliver call.",
+    "The controller does not validate the label, sender, receiver, or payload before attempting delivery.",
+    "Completion depends only on the last result being delivered with label SettlementComplete, sender Escrow, and receiver Buyer.",
+    "The turn_count, index, and max_iterations limit of 2000 are controller state, not message-order constraints."
+  ]
+}

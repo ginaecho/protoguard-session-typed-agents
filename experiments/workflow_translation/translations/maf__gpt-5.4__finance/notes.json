@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts any successfully delivered, non-parse-error proposal from the currently scheduled role without validating its label, recipient, or content, so there is no fixed set of messages to encode.",
+  "reachable_end": false,
+  "stuck_state": "When io.roles is empty, the scheduler sets next_role to null and ask_role sends no message, so the workflow loops without reaching its finished state.",
+  "left_out": [
+    "The controller uses a dynamic role list and schedules its roles in round-robin order.",
+    "A proposal is recorded only when it is a dictionary without parse_error and io.deliver returns true.",
+    "Completion is detected by a Writer-to-Fetcher event whose label contains \"report\" or whose payload contains \"quarterly report\" or \"finance report\", case-insensitively.",
+    "The workflow has a max_iterations limit of 2000."
+  ]
+}

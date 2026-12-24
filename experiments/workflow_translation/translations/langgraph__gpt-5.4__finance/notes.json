@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller lets the role selected by its runtime round-robin deliver any nonempty label other than WAIT to any truthy recipient, so it does not enforce a fixed set or order of messages.",
+  "reachable_end": true,
+  "stuck_state": null,
+  "left_out": [
+    "The round-robin role sequence is supplied at runtime through io.roles, rather than fixed by this controller.",
+    "Delivery requires a dict action without parse_error, a truthy send_to value, a nonempty trimmed label other than WAIT, and a successful io.deliver call.",
+    "The runtime protocol cannot express the controller's payload-dependent advice: revenue parsing, the $50,000 path, approval wording, and the recommended input dependencies.",
+    "Completion is detected by a Writer-to-Fetcher message whose label contains 'report' or whose payload contains 'quarterly report' or 'finance report'; this can be sent without the advised prerequisites."
+  ]
+}

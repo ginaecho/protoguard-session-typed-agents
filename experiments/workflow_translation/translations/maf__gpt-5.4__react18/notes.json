@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller delegates delivery acceptance without checking that the proposal sender matches the role it asked or restricting the message label to a finite set.",
+  "reachable_end": true,
+  "left_out": [
+    "Proposal checks for parse_error, a truthy send_to value, and a label other than WAIT.",
+    "The delegated io.deliver acceptance result, which is not defined in this file.",
+    "Role-specific evidence checks based on label and payload text, including keyword and substring matches.",
+    "The latest test message, the last-20-message repair-role selection, and the 2000-iteration limit.",
+    "The recognized final labels and sign-off text checks, including the requirement for passing-test evidence."
+  ]
+}

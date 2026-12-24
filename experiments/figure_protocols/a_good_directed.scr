@@ -1,0 +1,15 @@
+module a_good_directed;
+
+// a_good.scr with the two notices to ClassSurgeon first in both branches. The official nuScr build
+// accepts a choice only if every branch starts with a message to the same role.
+global protocol Migration(role Commander, role ClassSurgeon, role TestGuardian) {
+    choice at Commander {
+        Rework() from Commander to ClassSurgeon;
+        SkipSignOff() from Commander to TestGuardian;
+        Reworked() from ClassSurgeon to Commander;
+    } or {
+        SkipRework() from Commander to ClassSurgeon;
+        SignOff() from Commander to TestGuardian;
+        Migrated() from TestGuardian to Commander;
+    }
+}

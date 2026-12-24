@@ -11,6 +11,15 @@ enforces it while the agents run.
 3. **Run.** The scheduler asks only roles that may act. The gate delivers only messages that the
    protocol allows. A refused role reads why and tries again. The ledger records everything.
 
+## Contents
+
+- [Install](#install)
+- [Use it](#use-it)
+- [Try it from the command line](#try-it-from-the-command-line)
+- [See it side by side](#see-it-side-by-side)
+- [Use it with Microsoft Agent Framework](#use-it-with-microsoft-agent-framework)
+- [More](#more)
+
 ## Install
 
 You need Node.js 18 or later, and Claude Code or GitHub Copilot CLI, signed in.

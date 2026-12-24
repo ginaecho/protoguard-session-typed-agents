@@ -3,6 +3,7 @@
   demo                       the same recorded team under C3, C4 and C5 (offline, no key)
   run <benchmark>            run a team with a model, or offline with --model recorded
   check <benchmark|folder>   validate the protocol with nuScr and compare the contracts
+  draft <folder>             a model drafts protocol.scr from intent.md, guided by nuScr's diagnostics
   compile <folder>           make contracts, guards and prompts for your own team
   replay [benchmark ...]     replay the paper's recorded trials through the contracts
   traces <file.jsonl.gz>     list the trials in a trace file; --show one, or --unpack all as files
@@ -96,8 +97,8 @@ def cmd_check(args) -> int:
     for name in args.benchmark or sorted(p.name for p in BENCHMARKS.iterdir() if (p / "case.json").exists()):
         case = Case.load(name)
         if case.meta.get("checked_with"):
-            print(f"{case.path.name}: skipped; this protocol was checked with {case.meta['checked_with']} "
-                  "(see benchmarks/README.md)")
+            print(f"{case.path.name}: skipped; the paper validated this protocol with a research version of nuScr and "
+                  f"with {case.meta['checked_with']}; the official nuScr build needs one more message (docs/protocols.md)")
             continue
         try:
             contracts = compiler.project(case.path / "protocol.scr")
@@ -111,6 +112,23 @@ def cmd_check(args) -> int:
         print(f"{case.path.name}: accepted by nuScr; contracts.json and guards.json "
               + ("match the protocol" if same else "are OUT OF DATE"))
     return int(failed)
+
+
+def cmd_draft(args) -> int:
+    from . import drafting
+    from .models import ChatModel
+    folder = Path(args.folder)
+    intent = (folder / "intent.md").read_text(encoding="utf-8")
+    roles = args.roles or json.loads((folder / "case.json").read_text(encoding="utf-8"))["roles"]
+    protocol, history = drafting.draft(intent, list(roles), ChatModel(args.model, conversation=True), args.rounds)
+    target = folder / ("protocol.draft.scr" if (folder / "protocol.scr").exists() else "protocol.scr")
+    if protocol is None:
+        print(f"nuScr accepted none of the {len(history)} drafts; the last one is in {target.with_suffix('.rejected')}")
+        target.with_suffix(".rejected").write_text(history[-1]["protocol"], encoding="utf-8")
+        return 1
+    target.write_text(protocol, encoding="utf-8")
+    print(f"wrote {target}. nuScr checks the structure, not your intent: read the protocol before you compile it.")
+    return 0
 
 
 def cmd_compile(args) -> int:
@@ -191,6 +209,12 @@ def main(argv=None) -> int:
     p = commands.add_parser("check")
     p.add_argument("benchmark", nargs="*")
     p.set_defaults(run=cmd_check)
+    p = commands.add_parser("draft")
+    p.add_argument("folder", help="a folder with intent.md; the roles come from --roles or its case.json")
+    p.add_argument("--model", required=True)
+    p.add_argument("--roles", nargs="+")
+    p.add_argument("--rounds", type=int, default=8)
+    p.set_defaults(run=cmd_draft)
     p = commands.add_parser("compile")
     p.add_argument("folder")
     p.set_defaults(run=cmd_compile)

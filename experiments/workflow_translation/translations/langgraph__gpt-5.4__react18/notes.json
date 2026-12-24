@@ -1,0 +1,12 @@
+{
+  "translatable": false,
+  "reason": "The controller accepts any non-WAIT label from the scheduled role when the action has a recipient, so it does not define a finite set of message labels for a Scribble protocol.",
+  "reachable_end": true,
+  "left_out": [
+    "The available roles and their order depend on io.roles.",
+    "Actions with a parse error, the label WAIT, or no send_to are not delivered.",
+    "Whether a message was delivered depends on io.deliver(action).",
+    "Test-pass and final-signoff status are inferred from substring matches in accumulated message labels and payloads.",
+    "TestGuardian retry roles are inferred from substring matches and are requeued only when present in io.roles."
+  ]
+}

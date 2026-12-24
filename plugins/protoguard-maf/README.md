@@ -6,6 +6,15 @@ only the messages each role's contract allows, delivers each message only to its
 keeps the ledger. Each role is an ordinary MAF agent: an `Agent` on any chat client, a Foundry
 agent, or an agent with tools.
 
+## Contents
+
+- [Install](#install)
+- [Use](#use)
+- [Use with agents you already have](#use-with-agents-you-already-have)
+- [Tools and processes as roles](#tools-and-processes-as-roles)
+- [Checks](#checks)
+- [Not in this package yet](#not-in-this-package-yet)
+
 ## Install
 
 Requires Python 3.10 or later and `agent-framework-core` 1.2 or later.

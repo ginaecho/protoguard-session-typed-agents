@@ -1,0 +1,13 @@
+module b_good;
+
+global protocol Release(role Merger, role Author, role DevOps) {
+    choice at Merger {
+        ApprovedAuthor() from Merger to Author;
+        Deploy() from Merger to DevOps;
+        Deployed() from DevOps to Merger;
+    } or {
+        RejectedAuthor() from Merger to Author;
+        NoDeploy() from Merger to DevOps;
+        Withheld() from DevOps to Merger;
+    }
+}

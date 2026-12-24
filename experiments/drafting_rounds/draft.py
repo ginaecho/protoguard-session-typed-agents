@@ -7,88 +7,48 @@
 """
 import argparse
 import json
-import re
 import sys
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[1]), str(HERE.parent)]
-from protoguard import compiler  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1]))
+from protoguard import drafting  # noqa: E402
 from protoguard.case import Case  # noqa: E402
 from protoguard.models import ChatModel  # noqa: E402
-from scribble_normalize import normalize  # noqa: E402
-
-SYSTEM = """You write multiparty protocols in Scribble for a team of agents.
-Return one complete Scribble file and nothing else.
-
-Syntax:
-  module workflow;
-  data <java> "java.lang.String" from "rt.jar" as String;
-  global protocol Name(role A, role B, role C) {
-      Label(String) from A to B;
-      choice at A {
-          OptionOne(String) from A to B;
-          ...
-      } or {
-          OptionTwo(String) from A to B;
-          ...
-      }
-      rec Loop { ...; continue Loop; }
-  }
-
-Rules:
-- Use exactly the roles you are given.
-- In a choice, the first message of every branch is sent by the role that chooses, and the branches
-  begin with different labels.
-- Do not write anything after a choice or a rec block inside the same block.
-- Every message has one sender and one receiver.
-"""
-
-
-def check(text: str) -> str:
-    """'' if nuScr accepts the draft, else its diagnostic. Text after a choice is first moved into the branches."""
-    path = HERE / ".draft.scr"
-    try:
-        path.write_text(normalize(text)[0], encoding="utf-8")
-        compiler.project(path)
-        return ""
-    except compiler.InvalidProtocol as error:
-        return str(error)
-    except (ValueError, AttributeError, IndexError) as error:
-        return f"The file could not be read as a Scribble global protocol: {error}"
-    finally:
-        path.unlink(missing_ok=True)
-
+sys.path.insert(0, str(HERE))
+from intent_rules import rules_failed  # noqa: E402
 
 def run(benchmark: str, model: str) -> int:
-    case, author = Case.load(benchmark), ChatModel(model, conversation=True)
+    case = Case.load(benchmark)
     task = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))[benchmark]
-    message = f"Task intent:\n{task}\n\nRoles: {', '.join(case.roles)}\n\nWrite the Scribble global protocol for this team."
     folder = Path("results") / "drafting_rounds" / model.replace("/", "_") / f"{benchmark}-{int(time.time())}"
     folder.mkdir(parents=True)
-    for number in range(1, 9):
-        reply = author("author", SYSTEM, message)[0]
-        fenced = re.search(r"```[a-zA-Z]*\n(.*?)```", reply, re.S)
-        draft = (fenced[1] if fenced else reply).strip() + "\n"
-        (folder / f"round-{number}.scr").write_text(draft, encoding="utf-8")
-        diagnostic = check(draft)
-        print(f"round {number}: " + (f"rejected: {' '.join(diagnostic.split())[:150]}" if diagnostic else f"accepted  ->  {folder}"))
-        if not diagnostic:
-            return 0
-        message = ("The protocol checker rejected this protocol:\n" + diagnostic[:900]
-                   + "\n\nReturn the complete corrected Scribble file.")
-    return 1
+    protocol, history = drafting.draft(task, case.roles, ChatModel(model, conversation=True))
+    for r in history:
+        (folder / f"round-{r['round']}.scr").write_text(r["protocol"], encoding="utf-8")
+    print(f"drafts in {folder}")
+    return 0 if protocol else 1
 
 
 def table() -> int:
-    print(f"{'Accepted within':<28}" + "".join(f"{f'{n} round' + 's' * (n > 1):>10}" for n in (1, 2, 3, 4, 8)))
+    print(f"{'Accepted within':<28}" + "".join(f"{f'{n} round' + 's' * (n > 1):>10}" for n in (1, 2, 3, 4, 8))
+          + "   meets the intent rules")
+    accepted = checked = kept = 0
     for model in ("gpt-5.4", "gpt-5.6-sol"):
         for benchmark in ("finance", "agenticpay", "react18", "sdlc"):
-            episodes = [json.loads(p.read_text(encoding="utf-8"))["valid_at_round"]
-                        for p in sorted((HERE / "drafts" / model / benchmark).glob("*/episode.json"))]
+            folders = sorted((HERE / "drafts" / model / benchmark).glob("*/episode.json"))
+            episodes = [json.loads(p.read_text(encoding="utf-8"))["valid_at_round"] for p in folders]
+            accepted += sum(bool(e) for e in episodes)
+            intent = "not checked"
+            if benchmark in ("finance", "sdlc"):
+                good = [not rules_failed(benchmark, (p.parent / f"round-{e}.scr").read_text(encoding="utf-8"))
+                        for p, e in zip(folders, episodes) if e]
+                checked, kept, intent = checked + len(good), kept + sum(good), f"{sum(good)} of {len(good)} accepted"
             print(f"{model + ' ' + benchmark:<28}" + "".join(
-                f"{sum(bool(e) and e <= n for e in episodes):>7}/{len(episodes)}" for n in (1, 2, 3, 4, 8)))
+                f"{sum(bool(e) and e <= n for e in episodes):>7}/{len(episodes)}" for n in (1, 2, 3, 4, 8)) + f"   {intent}")
+    print(f"\nnuScr accepted a draft in {accepted} of 80 episodes. Of the {checked} accepted Finance and SDLC protocols, "
+          f"{kept} meet every rule read from the intent (intent_rules.py).")
     return 0
 
 

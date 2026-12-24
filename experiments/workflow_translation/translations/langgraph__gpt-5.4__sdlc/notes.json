@@ -1,0 +1,11 @@
+{
+  "translatable": false,
+  "reason": "The controller round-robins through io.roles but delivers any business send that passes a basic filter, so it does not enforce a fixed message order.",
+  "reachable_end": true,
+  "left_out": [
+    "The role list is supplied dynamically as io.roles; END is reached only when that list is empty, while a non-empty list loops forever.",
+    "The scheduler selects roles using turn_index modulo the number of roles.",
+    "A send is delivered only when it is not a parse error, send_to is truthy, and label is not missing, empty, or WAIT; delivery must also return truthy.",
+    "The review-round, verdict, payload-prefix, correction, and final-outcome checks supply prompt evidence and instructions but do not gate delivery."
+  ]
+}

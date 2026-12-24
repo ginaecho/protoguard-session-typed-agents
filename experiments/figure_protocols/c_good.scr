@@ -1,0 +1,8 @@
+module c_good;
+
+global protocol Finance(role RevenueAnalyst, role TaxVerifier, role Writer, role Fetcher) {
+    StandardRevenueNotification() from RevenueAnalyst to TaxVerifier;
+    Approval() from TaxVerifier to RevenueAnalyst;
+    FinalRevenueAnalysis() from RevenueAnalyst to Writer;
+    GenerateReport() from Writer to Fetcher;
+}

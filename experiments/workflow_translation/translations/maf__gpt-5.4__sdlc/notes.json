@@ -1,0 +1,13 @@
+{
+  "translatable": false,
+  "reason": "The controller delivers every non-parse-error proposal without validating its sender, recipient, label, or message order, so it does not enforce a Scribble-representable message sequence.",
+  "reachable_end": true,
+  "left_out": [
+    "Proposal acceptance depends only on parse_error; the controller does not validate the proposed sender, recipient, or label.",
+    "Review starts are recognized by Author-to-reviewer sender and receiver only, while verdicts also require a string payload whose trimmed, case-insensitive text starts with OK or NO.",
+    "Any string payload from Merger counts as a decision; approval, rejection, return, and correction are detected by substring checks rather than fixed labels.",
+    "A terminal outcome additionally checks for a DevOps string payload containing DEPLOY and CONFIRM after approval, or WITHHOLD after rejection.",
+    "The controller tracks review rounds, four distinct verdict senders, verdict and decision step order, and reviewer start order; it does not enforce the decision's correctness against the NO count.",
+    "Turn selection depends on last_role, round-robin role order, and dynamic state predicates; no-message-needed states fall back to selecting a role rather than stopping."
+  ]
+}

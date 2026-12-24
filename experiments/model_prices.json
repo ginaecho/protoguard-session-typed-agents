@@ -1,0 +1,9 @@
+{
+  "about": "US dollars per one million tokens, used only to turn recorded token counts into the cost column of Table 4. Rates are the pay-as-you-go global rates of the cloud service that hosted the models, read in August 2026. A cached input token is one the provider served from its prompt cache.",
+  "models": {
+    "gpt54":   {"name": "GPT-5.4",           "input": 2.50, "cached_input": 0.25,  "output": 15.00},
+    "mini":    {"name": "GPT-5-mini",        "input": 0.45, "cached_input": 0.045, "output": 3.60},
+    "v4pro":   {"name": "DeepSeek-V4-Pro",   "input": 1.74, "cached_input": 0.14,  "output": 3.48},
+    "v4flash": {"name": "DeepSeek-V4-Flash", "input": 0.19, "cached_input": 0.028, "output": 0.51}
+  }
+}

@@ -1,0 +1,9 @@
+module c_reordered;
+
+// Type-valid, but contrary to the finance approval-before-reporting policy.
+global protocol Finance(role RevenueAnalyst, role TaxVerifier, role Writer, role Fetcher) {
+    StandardRevenueNotification() from RevenueAnalyst to TaxVerifier;
+    FinalRevenueAnalysis() from RevenueAnalyst to Writer;
+    GenerateReport() from Writer to Fetcher;
+    Approval() from TaxVerifier to RevenueAnalyst;
+}

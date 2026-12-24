@@ -100,3 +100,30 @@ def test_nuscr_accepts_the_protocol_and_projects_the_same_contracts(folder):
 def test_nuscr_rejects_a_missing_branch_notice():
     with pytest.raises(compiler.InvalidProtocol):
         compiler.project(ROOT / "experiments" / "defective_protocols" / "protocols" / "sdlc_bad_devops_not_told.scr")
+
+
+@needs_nuscr
+def test_a_rejected_draft_is_repaired_with_the_diagnostic_of_nuscr():
+    from protoguard import drafting
+    bad = (ROOT / "experiments" / "figure_protocols" / "b_bad.scr").read_text(encoding="utf-8")
+    good = (ROOT / "experiments" / "figure_protocols" / "b_good.scr").read_text(encoding="utf-8")
+    asked = []
+
+    def model(role, system, message):
+        asked.append(message)
+        return (bad if len(asked) == 1 else f"```scribble\n{good}```"), 0, 0
+    protocol, rounds = drafting.draft("release a change", ["Merger", "Author", "DevOps"], model, log=lambda line: None)
+    assert protocol == good and [bool(r["diagnostic"]) for r in rounds] == [True, False]
+    assert "Unable to merge" in asked[1]      # the second request carries what nuScr said about the first draft
+
+
+def test_the_tables_of_the_paper_are_rebuilt_from_the_recorded_trials():
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import tables
+    cell, seconds = tables.cells()
+    rate = {c: sum(t["gcr"] / t["n"] for (_, _, k), t in cell.items() if k == c) / 16 for c in tables.CONFIGS}
+    assert [round(100 * rate[c], 1) for c in tables.CONFIGS] == [4.1, 82.6, 76.7, 98.0, 98.9]
+    catastrophes = {b: sum(t["cat"] for (name, _, c), t in cell.items() if name == b and c == "C1") for b in tables.BENCHMARKS}
+    assert catastrophes == {"finance": 25, "agenticpay": 98, "react18": 91, "sdlc": 1}
+    assert all(t["cat"] == 0 for (_, _, c), t in cell.items() if c == "C5")
+    assert len(seconds) == 80 and all(seconds.values())
