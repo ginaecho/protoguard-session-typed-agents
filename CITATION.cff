@@ -15,7 +15,7 @@ identifiers:
     value: 10.5281/zenodo.21629711
     description: "Version 1.0.0, released as Session-Typed Skills."
 license: MIT
-version: 2.0.0
+version: 1.0.1-alpha
 date-released: "2026-12-31"
 keywords:
   - multiparty session types
@@ -58,3 +58,5 @@ preferred-citation:
       affiliation: "Department of Computer Science, University of Oxford"
   collection-title: "International Conference on Learning Representations (ICLR)"
   year: 2027
+  status: in-press
+  notes: "Accepted at ICLR 2027. Not yet published in the proceedings."
