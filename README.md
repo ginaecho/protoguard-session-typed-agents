@@ -15,7 +15,7 @@ role. At run time, plain code does the rest: a **monitor** follows every contrac
 a message that breaks the protocol before it is delivered, and a **scheduler** calls only the roles
 that may act.
 
-This repository holds the [paper](paper/main_arxiv.pdf) (ICLR 2027), its code, its benchmarks and its recorded trials.
+This repository holds the [paper](https://arxiv.org/pdf/2612.48936) (ICLR 2027), its code, its benchmarks and its recorded trials.
 
 ## Contents
 
