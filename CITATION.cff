@@ -59,4 +59,9 @@ preferred-citation:
   collection-title: "International Conference on Learning Representations (ICLR)"
   year: 2027
   status: in-press
+  url: "https://arxiv.org/abs/2612.48936"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.48936"
+      description: "The arXiv preprint of the paper."
   notes: "Accepted at ICLR 2027. Not yet published in the proceedings."
