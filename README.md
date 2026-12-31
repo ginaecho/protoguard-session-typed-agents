@@ -2,6 +2,8 @@
 
 **Safe and token-efficient LLM agent interaction through formal protocols.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21629710.svg)](https://doi.org/10.5281/zenodo.21629710)
+
 <p align="center">
   <img src="assets/protoguard_governance_loop.gif" width="900"
        alt="ProtoGuard coordinates three agents, two processes and two tools. The gate blocks attempts to deliver a result before the checks and the approval are done.">
@@ -27,6 +29,7 @@ This repository holds the [paper](paper/main_arxiv.pdf) (ICLR 2027), its code, i
 - [Build your own team](#build-your-own-team)
 - [What it guarantees](#what-it-guarantees)
 - [Tests](#tests)
+- [Citation](#citation)
 - [License](#license)
 
 ## What is in this repository
@@ -197,6 +200,13 @@ pip install pytest
 ```bash
 python -m pytest tests
 ```
+
+## Citation
+
+Cite the paper. [`CITATION.cff`](CITATION.cff) holds the entry, and GitHub shows it under
+**Cite this repository**. Every release is archived on Zenodo under the DOI
+[10.5281/zenodo.21629710](https://doi.org/10.5281/zenodo.21629710), which resolves to the latest
+version. Version 1.0.0 was released under the name Session-Typed Skills.
 
 ## License
 

@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below. The DOI archives the software itself."
+type: software
+title: "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction through Formal Protocols"
+authors:
+  - family-names: Chen
+    given-names: Tzu-Chun
+    alias: ginaecho
+repository-code: "https://github.com/ginaecho/protoguard-session-typed-agents"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21629710
+    description: "Every archived version on Zenodo. It resolves to the latest one."
+  - type: doi
+    value: 10.5281/zenodo.21629711
+    description: "Version 1.0.0, released as Session-Typed Skills."
+license: MIT
+version: 2.0.0
+date-released: "2026-12-31"
+keywords:
+  - multiparty session types
+  - multi-agent systems
+  - LLM agents
+  - protocol verification
+  - deadlock freedom
+  - runtime monitoring
+  - runtime enforcement
+abstract: >-
+  ProtoGuard checks how a team of LLM agents works together before it runs, and
+  enforces it while it runs. An LLM drafts a global protocol as a multiparty
+  session type. nuScr validates it and projects one local contract for each
+  role. At run time a monitor follows every contract, a gate stops a message
+  that breaks the protocol before it is delivered, and a scheduler calls only
+  the roles that may act. This archive holds the code, the four benchmarks, the
+  recorded trials and the paper. Version 1.0.0 was released as Session-Typed
+  Skills.
+preferred-citation:
+  type: conference-paper
+  title: "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction through Formal Protocols"
+  authors:
+    - family-names: Chen
+      given-names: Tzu-Chun
+      affiliation: "Microsoft Frontier Co."
+    - family-names: Hamayun
+      given-names: Sibtain
+      affiliation: "Microsoft Frontier Co."
+    - family-names: Hou
+      given-names: Ping
+      affiliation: "Department of Computer Science, University of Oxford"
+    - family-names: Li
+      given-names: Yang
+      affiliation: "Department of Computer Science, University of Oxford"
+    - family-names: Nguyen
+      given-names: Trang Thi
+      affiliation: "Microsoft Frontier Co."
+    - family-names: Yoshida
+      given-names: Nobuko
+      affiliation: "Department of Computer Science, University of Oxford"
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  year: 2027
